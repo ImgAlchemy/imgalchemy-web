@@ -116,7 +116,7 @@ export const hubs: SeoContent['hubs'] = {
     faq: [
       {
         q: 'Kann ich hier ein animiertes GIF erstellen?',
-        a: 'Noch nicht: ImgAlchemy erstellt Standbilder im GIF-Format. Ist das Ausgangsbild animiert, bleibt nur das erste Bild erhalten.',
+        a: 'Ja, aus einer anderen Animation: Ein animiertes WebP oder PNG wird zu einem animierten GIF mit denselben Frames und demselben Tempo. Einzelne Fotos zu einer Animation zu verbinden ist noch nicht möglich.',
       },
       {
         q: 'Wie viele Farben kann ein GIF haben?',
@@ -131,7 +131,7 @@ export const hubs: SeoContent['hubs'] = {
         a: 'Teilweise. Ein GIF-Pixel ist entweder ganz transparent oder ganz deckend, weiche Schatten und geglättete Kanten werden also hart.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   jxl: {
     title: 'In JPEG XL umwandeln – JXL-Konverter',

@@ -26,6 +26,8 @@ import {
 export type ConversionProblem =
   | 'corrupt'
   | 'tooLarge'
+  /** Too many frames for their size. */
+  | 'animationTooLarge'
   | 'unsupported'
   | 'internal'
   /** PSD without its flattened image, or in a color mode we don't read. */
@@ -77,10 +79,12 @@ export type Conversion =
       format: FormatId;
       /** Pages in a multi-page input (TIFF): only the first one was converted. */
       pages?: number;
-      /** Frames in an animated input (GIF): only the first one was kept. */
+      /** Frames in an animated input: only the first one was kept… */
       frames?: number;
       /** RAW: size of the camera's built-in JPEG preview that was converted. */
       preview?: { width: number; height: number };
+      /** …or the result is animated: frames it has. */
+      animatedFrames?: number;
       /** Output size in pixels, when a tool resized the image. */
       width?: number;
       height?: number;
@@ -109,6 +113,8 @@ export interface QueueItem {
   /** Format the extension claims, when it differs. */
   claimed: FormatId | null;
   large: boolean;
+  /** Several frames (GIF, WebP, PNG). */
+  animated?: boolean;
   /** Object URL for the thumbnail, when the browser can show the format. */
   previewUrl: string | null;
   width: number | null;
@@ -144,6 +150,7 @@ export const NO_TRANSFORM: Transform = { resize: null, maxBytes: null };
 
 export interface QueueState {
   items: QueueItem[];
+  documents: File[];
   rejected: RejectedFile[];
   /** The format the user picked; null = smart default (see `targetFor`). */
   target: FormatId | null;
@@ -331,6 +338,7 @@ export function downloadNames(
 const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   CORRUPT_FILE: 'corrupt',
   TOO_MANY_PIXELS: 'tooLarge',
+  ANIMATION_TOO_LARGE: 'animationTooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
   NO_COMPOSITE: 'noComposite',
   COLOR_MODE: 'colorMode',
@@ -476,6 +484,7 @@ export const useQueue = create<QueueState>()((set, get) => {
                   ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
                   ...(result.preview ? { preview: result.preview } : {}),
+                  ...(result.animatedFrames ? { animatedFrames: result.animatedFrames } : {}),
                   ...(resize ? { width: result.width, height: result.height } : {}),
                   ...(result.targetMissed ? { targetMissed: true } : {}),
                   ...(result.kept ? { kept: result.kept } : {}),
@@ -668,6 +677,7 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   return {
     items: [],
+    documents: [],
     rejected: [],
     target: null,
     settings: stored.settings,
@@ -836,8 +846,17 @@ export const useQueue = create<QueueState>()((set, get) => {
       );
       const items: QueueItem[] = [];
       const rejected: RejectedFile[] = [];
+      const documents: File[] = [];
       for (const { file, info } of results) {
         const id = crypto.randomUUID();
+        if (
+          info.ok
+            ? info.format === 'pdf'
+            : file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
+        ) {
+          documents.push(file);
+          continue;
+        }
         if (!info.ok) {
           rejected.push({ id, name: file.name, reason: info.reason });
           continue;
@@ -848,6 +867,7 @@ export const useQueue = create<QueueState>()((set, get) => {
           format: info.format,
           claimed: info.claimed,
           large: info.large,
+          ...(info.animated ? { animated: true } : {}),
           previewUrl: info.displayable ? URL.createObjectURL(file) : null,
           width: null,
           height: null,
@@ -856,7 +876,11 @@ export const useQueue = create<QueueState>()((set, get) => {
           where: null,
         });
       }
-      set((s) => ({ items: [...s.items, ...items], rejected: [...s.rejected, ...rejected] }));
+      set((s) => ({
+        items: [...s.items, ...items],
+        documents: [...s.documents, ...documents],
+        rejected: [...s.rejected, ...rejected],
+      }));
     },
 
     setDimensions: (id, width, height) =>
@@ -887,7 +911,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         revoke(item.previewUrl);
         revoke(outputUrl(item));
       }
-      set({ items: [], rejected: [] });
+      set({ items: [], documents: [], rejected: [] });
     },
 
     dismissRejected: () => set({ rejected: [] }),

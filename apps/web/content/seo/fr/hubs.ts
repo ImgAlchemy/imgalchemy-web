@@ -116,7 +116,7 @@ export const hubs: SeoContent['hubs'] = {
     faq: [
       {
         q: 'Peut-on créer un GIF animé ici ?',
-        a: 'Pas encore : ImgAlchemy crée des GIF fixes. Si l’image de départ est animée, seule sa première image est conservée.',
+        a: 'Oui, à partir d’une autre animation : un WebP ou un PNG animé devient un GIF animé, avec les mêmes images et le même rythme. Assembler des photos séparées n’est pas encore possible.',
       },
       {
         q: 'Combien de couleurs un GIF peut-il contenir ?',
@@ -131,7 +131,7 @@ export const hubs: SeoContent['hubs'] = {
         a: 'En partie. Un pixel de GIF est soit totalement transparent, soit totalement opaque : les ombres douces et les contours lissés deviennent nets.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   jxl: {
     title: 'Convertir en JPEG XL — convertisseur JXL',

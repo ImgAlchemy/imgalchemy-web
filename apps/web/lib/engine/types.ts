@@ -25,10 +25,12 @@ export interface ConvertResult {
   height: number;
   /** Pages in the input when it has several (multi-page TIFF): only the first is converted. */
   pages?: number;
-  /** Frames in an animated input (GIF): only the first is converted. */
+  /** Frames in an animated input (GIF, WebP, PNG): only the first is converted… */
   frames?: number;
   /** RAW: size of the camera's built-in JPEG preview, which is what was converted. */
   preview?: { width: number; height: number };
+  /** …or the output is animated too: frames it has. */
+  animatedFrames?: number;
   /** A target file size was asked for and even the lowest quality is above it. */
   targetMissed?: boolean;
   /** Metadata was to be kept: what the output really has (empty: the input had none). */
@@ -40,6 +42,8 @@ export type EngineErrorCode =
   | 'CORRUPT_FILE'
   | 'UNSUPPORTED_PAIR'
   | 'TOO_MANY_PIXELS'
+  /** Too many frames for their size. */
+  | 'ANIMATION_TOO_LARGE'
   | 'INTERNAL'
   /** PSD saved without its flattened image ("Maximize compatibility" off). */
   | 'NO_COMPOSITE'

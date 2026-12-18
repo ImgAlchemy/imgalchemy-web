@@ -6,10 +6,25 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+- Install the converter, reopen it offline and share images on Android.
+
 - Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
+- Crop, rotate and flip batches in the browser.
+
+### Animations
+
+- Animated GIF, WebP and PNG (APNG) are converted with all their frames, timing and loop count,
+  between these three formats and on the device. Other outputs keep the first frame, and the file
+  card says which one happened. The result plays on the card.
+- Settings for animated files: number of plays, speed from ×0.5 to ×2, and dropping every other
+  frame. Resize and the target size work on animations; a GIF gets fewer colors, then fewer
+  frames, until it fits.
+- GIF output has optional dithering, and is exact when the image has few enough colors.
+- New pages: `/optimize-gif` and `/apng-to-gif`.
 
 ### Converter
 
+- Render selected PDF pages locally with PDF.js.
 - Compare a converted image with its original, full screen: a divider to drag, zoom up to 400 %, and
   the quality of that file alone, with the new size and look right away.
 - Add an image from a link: type or paste its address, and the browser downloads it straight from

@@ -41,6 +41,33 @@ const effort = (value: number, max: number, min = 0): OptionDef => ({
   labelKey: 'options.effort',
 });
 
+/** Outputs that keep animations (GIF, WebP, APNG). */
+const animation: OptionDef[] = [
+  {
+    key: 'loop',
+    type: 'select',
+    choices: ['source', 'forever', '1', '2', '3', '5', '10'],
+    default: 'source',
+    labelKey: 'options.loop',
+    animationOnly: true,
+  },
+  {
+    key: 'speed',
+    type: 'select',
+    choices: ['0.5', '0.75', '1', '1.25', '1.5', '2'],
+    default: '1',
+    labelKey: 'options.speed',
+    animationOnly: true,
+  },
+  {
+    key: 'dropFrames',
+    type: 'boolean',
+    default: false,
+    labelKey: 'options.dropFrames',
+    animationOnly: true,
+  },
+];
+
 const background: OptionDef = {
   key: 'background',
   type: 'color',
@@ -84,14 +111,21 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
   png: {
     id: 'png',
     label: 'PNG',
-    extensions: ['png'],
-    slugAliases: [],
-    mime: ['image/png'],
+    extensions: ['png', 'apng'],
+    slugAliases: ['apng'],
+    mime: ['image/png', 'image/apng'],
     color: '#3b82f6',
     magic: [hex(0, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])],
     decode: ['native', 'wasm', 'server'],
     encode: ['native', 'wasm', 'server'],
-    features: { ...NO_FEATURES, transparency: true, lossless: true, metadata: true },
+    // Animation: APNG, shown by every current browser.
+    features: {
+      ...NO_FEATURES,
+      transparency: true,
+      animation: true,
+      lossless: true,
+      metadata: true,
+    },
     options: [
       {
         key: 'compressionLevel',
@@ -104,6 +138,7 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
       },
       { key: 'optimize', type: 'boolean', default: false, labelKey: 'options.optimize' },
       { key: 'palette', type: 'boolean', default: false, labelKey: 'options.palette' },
+      ...animation,
     ],
     seo: { popularAsSource: true, popularAsTarget: true },
   },
@@ -125,7 +160,7 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
       lossless: true,
       metadata: true,
     },
-    options: [quality(80), lossless, effort(4, 6)],
+    options: [quality(80), lossless, effort(4, 6), ...animation],
     seo: { popularAsSource: true, popularAsTarget: true },
   },
   avif: {
@@ -167,8 +202,8 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['image/gif'],
     color: '#eab308',
     magic: [ascii(0, 'GIF87a'), ascii(0, 'GIF89a')],
-    // Native decoding gives the first frame; animations are read by the server. Static GIF
-    // output in the worker with gifenc (MIT); animated output on the server only.
+    // Native decoding gives the first frame; the worker reads the others itself and writes GIFs,
+    // still or animated, with gifenc (MIT).
     decode: ['native', 'server'],
     encode: ['wasm', 'server'],
     features: { ...NO_FEATURES, transparency: true, animation: true, lossless: true },
@@ -183,6 +218,7 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
         labelKey: 'options.colors',
       },
       { key: 'dithering', type: 'boolean', default: true, labelKey: 'options.dithering' },
+      ...animation,
     ],
     seo: { popularAsSource: true, popularAsTarget: true },
   },
@@ -380,7 +416,7 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['application/pdf'],
     color: '#e11d48',
     magic: [ascii(0, '%PDF-')],
-    decode: ['server'],
+    decode: ['wasm', 'server'],
     // Written on the device (one JPEG per page, apps/web/lib/engine/local/pdf.ts).
     encode: ['wasm', 'server'],
     features: { ...NO_FEATURES, transparency: true, multiPage: true, metadata: true },

@@ -2,7 +2,7 @@ import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
 import { EngineError, type LocalEngine } from '../types.ts';
 import { encodeBmp } from './bmp.ts';
-import { encodeGif, gifFrameCount } from './gif.ts';
+import { encodeGif } from './gif.ts';
 import { buildIco, parseIcoSizes } from './ico.ts';
 import { type Pixels, flattenAlpha } from './pixels.ts';
 import { decodeTiff } from './tiff.ts';
@@ -51,8 +51,6 @@ export interface Decoded {
   preview?: { width: number; height: number };
   /** Number of pages in the file, when the decoder knows (multi-page TIFF). */
   pages?: number;
-  /** More than one frame (animated GIF): only the first one is kept. */
-  frames?: number;
 }
 
 /**
@@ -82,12 +80,7 @@ export async function decode(input: ArrayBuffer, from: FormatId, mime: string): 
     return { pixels, preview: { width: pixels.width, height: pixels.height } };
   }
   try {
-    const pixels = await decodeNative(input, from, mime);
-    if (from === 'gif') {
-      const frames = gifFrameCount(new Uint8Array(input));
-      return frames > 1 ? { pixels, frames } : { pixels };
-    }
-    return { pixels };
+    return { pixels: await decodeNative(input, from, mime) };
   } catch (error) {
     if (error instanceof EngineError && error.code === 'TOO_MANY_PIXELS') throw error;
     const wasm = (
@@ -226,7 +219,7 @@ export async function encode(
       });
     }
     case 'gif':
-      return encodeGif(img, num(options.colors, 256));
+      return encodeGif(img, num(options.colors, 256), options.dithering !== false);
     case 'bmp':
       flattenAlpha(img, options.background);
       return encodeBmp(img).buffer;

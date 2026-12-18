@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { useQueue } from '@/lib/store.ts';
 
+const PdfPages = dynamic(() => import('./PdfPages.tsx').then((m) => m.PdfPages), { ssr: false });
 const loadBody = () => import('./QueueBody.tsx').then((m) => m.QueueBody);
 
 /**
@@ -17,6 +18,7 @@ const QueueBody = dynamic(loadBody, { ssr: false });
 
 export function FileQueue() {
   const t = useTranslations();
+  const documents = useQueue((s) => s.documents);
   const count = useQueue((s) => s.items.length);
   const [announcement, setAnnouncement] = useState('');
   const previousCount = useRef(0);
@@ -42,6 +44,9 @@ export function FileQueue() {
       <p aria-live="polite" className="sr-only">
         {announcement}
       </p>
+      {documents.map((file, i) => (
+        <PdfPages key={file.name + file.lastModified + i} file={file} />
+      ))}
       {count > 0 && <QueueBody />}
     </>
   );

@@ -46,8 +46,22 @@ export type OptionDef =
       default: number;
       labelKey: string;
     }
-  | { key: string; type: 'boolean'; default: boolean; labelKey: string }
-  | { key: string; type: 'select'; choices: string[]; default: string; labelKey: string }
+  | {
+      key: string;
+      type: 'boolean';
+      default: boolean;
+      labelKey: string;
+      /** Only does something when the input is animated. */
+      animationOnly?: boolean;
+    }
+  | {
+      key: string;
+      type: 'select';
+      choices: string[];
+      default: string;
+      labelKey: string;
+      animationOnly?: boolean;
+    }
   | { key: string; type: 'color'; default: string; labelKey: string };
 
 export interface FormatDef {

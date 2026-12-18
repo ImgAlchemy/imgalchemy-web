@@ -116,6 +116,7 @@ export function stopAnalytics(id: string = GA_ID) {
 }
 
 function send(name: string, params: Record<string, unknown>) {
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
   if (!started || !window.gtag) return;
   window.gtag('event', name, params);
 }

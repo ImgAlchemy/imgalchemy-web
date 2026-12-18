@@ -1,17 +1,49 @@
 {
+  "updateApp": "Update verfügbar · Neu laden",
   "metadata": {
     "title": "ImgAlchemy — Kostenloser, privater Bildkonverter",
     "description": "Wandle jedes Bild in jedes Format um: HEIC, WebP, AVIF, PNG, JPG und mehr. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
   },
+  "pages": {
+    "range": "Seiten (leer für alle)",
+    "color": "Hintergrund",
+    "render": "Seiten umwandeln",
+    "remove": "PDF entfernen",
+    "invalid": "Ungültiger Seitenbereich",
+    "locked": "Passwortgeschützte PDF zuerst entsperren.",
+    "failed": "PDF überprüfen oder Auflösung reduzieren."
+  },
   "a11y": {
     "skipToContent": "Zum Inhalt springen"
+  },
+  "edit": {
+    "crop": "Bilder zuschneiden",
+    "rotate": "Bilder drehen",
+    "pick": "Fotos auswählen",
+    "keys": "Pfeiltasten zum Bewegen, Umschalt + Pfeiltasten für die Größe",
+    "left": "Nach links drehen",
+    "right": "Nach rechts drehen",
+    "horizontal": "Horizontal spiegeln",
+    "vertical": "Vertikal spiegeln",
+    "batch": "Alle bearbeiten",
+    "ratio": "Verhältnis",
+    "free": "Frei",
+    "width": "Breite",
+    "height": "Höhe",
+    "same": "Alle mit diesem Verhältnis zentrieren",
+    "source": "Originalformat",
+    "export": "Exportieren",
+    "error": "Bildverarbeitung fehlgeschlagen",
+    "q": "Wo werden Fotos bearbeitet?",
+    "a": "Bilder im Browser zuschneiden, drehen und spiegeln. Die Bilder bleiben auf deinem Gerät."
   },
   "header": {
     "home": "ImgAlchemy Startseite",
     "actions": {
       "converter": "Umwandeln",
       "compress": "Komprimieren",
-      "resize": "Größe ändern"
+      "resize": "Größe ändern",
+      "optimizeGif": "GIF optimieren"
     },
     "nav": {
       "label": "Hauptmenü",
@@ -19,7 +51,8 @@
       "converter": "Bildkonverter",
       "formats": "Formate",
       "compress": "Bilder komprimieren",
-      "resize": "Bildgröße ändern"
+      "resize": "Bildgröße ändern",
+      "optimizeGif": "GIFs optimieren"
     }
   },
   "language": {
@@ -160,7 +193,7 @@
     "larger": "{percent} größer",
     "largerTip": "Größer als das Original: Versuche ein anderes Format oder eine niedrigere Qualität.",
     "firstPage": "Nur die erste Seite wurde umgewandelt (die Datei hat {pages} Seiten).",
-    "firstFrame": "Animiertes GIF: Nur das erste Bild wurde übernommen.",
+    "firstFrame": "Animiertes Bild: Nur das erste Bild wurde übernommen.",
     "deletedFromServer": "Von unserem Server gelöscht.",
     "problem": {
       "corrupt": "Diese Datei scheint beschädigt zu sein und konnte nicht gelesen werden.",
@@ -177,9 +210,11 @@
       "soon": "Die Umwandlung von {from} in {to} kommt bald.",
       "noComposite": "Diese PSD wurde ohne ihr reduziertes Gesamtbild gespeichert. Aktiviere in Photoshop „Kompatibilität maximieren“ und speichere sie erneut.",
       "colorMode": "Diese PSD verwendet einen Farbmodus, der hier nicht gelesen werden kann. Wandle sie in Photoshop in RGB um und speichere sie erneut.",
-      "noPreview": "Diese RAW-Datei enthält keine JPEG-Vorschau und kann hier nicht umgewandelt werden."
+      "noPreview": "Diese RAW-Datei enthält keine JPEG-Vorschau und kann hier nicht umgewandelt werden.",
+      "animationTooLarge": "Diese Animation hat für ihre Größe zu viele Frames, um sie auf diesem Gerät umzuwandeln."
     },
     "targetMissed": "Auch bei der niedrigsten Qualität noch über der Zielgröße: Wähl eine größere Zielgröße oder verkleinere das Bild.",
+    "animated": "Animation erhalten: {frames, plural, one {# Frame} other {# Frames}}.",
     "kept": {
       "list": "Behalten: {details}",
       "nothing": "Das Original enthält keine dieser Angaben.",
@@ -237,10 +272,18 @@
     "colors": "Farben",
     "pageSize": "Seitenformat",
     "marginMm": "Rand (mm)",
+    "dithering": "Dithering",
+    "loop": "Wiedergaben",
+    "speed": "Geschwindigkeit",
+    "dropFrames": "Jeden zweiten Frame weglassen",
     "pageSizes": {
       "fit": "Bildgröße",
       "a4": "A4",
       "letter": "US Letter"
+    },
+    "loops": {
+      "source": "Wie im Original",
+      "forever": "Endlos"
     }
   },
   "cloud": {
@@ -395,9 +438,17 @@
     "compress": {
       "title": "Zielgröße pro Bild",
       "custom": "Andere (KB)",
-      "hint": "Jedes Bild bekommt die beste Qualität, die in diese Größe passt. Funktioniert mit JPG, WebP und AVIF.",
+      "hint": "Jedes Bild bekommt die beste Qualität, die in diese Größe passt. Funktioniert mit JPG, WebP, AVIF und GIF.",
       "invalid": "Gib eine ganze Zahl zwischen 1 und {max, number} KB ein. Das Ziel bleibt bei {current}.",
-      "notLossy": "Dieses Format hat keine Qualität zum Senken: Wähl unten JPG, WebP oder AVIF, um eine Größe anzupeilen."
+      "notLossy": "Dieses Format hat keine Qualität zum Senken: Wähl unten JPG, WebP, AVIF oder GIF, um eine Größe anzupeilen."
+    },
+    "optimizeGif": {
+      "title": "GIF-Einstellungen",
+      "width": "Breite",
+      "original": "Original",
+      "size": "Maximale Dateigröße",
+      "noLimit": "Keine Grenze",
+      "hint": "Um eine Dateigröße zu erreichen, entfällt zuerst das Dithering, dann Farben, dann Frames. Die Proportionen bleiben immer erhalten."
     }
   },
   "compare": {

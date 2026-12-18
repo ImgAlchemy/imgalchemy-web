@@ -1,17 +1,49 @@
 {
+  "updateApp": "Mise à jour disponible · Recharger",
   "metadata": {
     "title": "ImgAlchemy — Convertisseur d'images gratuit et privé",
     "description": "Convertissez vos images dans le format de votre choix : HEIC, WebP, AVIF, PNG, JPG et plus. Gratuit, sans inscription, vos fichiers restent chez vous."
   },
+  "pages": {
+    "range": "Pages (vide pour toutes)",
+    "color": "Fond",
+    "render": "Convertir les pages",
+    "remove": "Retirer le PDF",
+    "invalid": "Plage de pages incorrecte",
+    "locked": "PDF protégé par mot de passe. Déverrouillez-le.",
+    "failed": "Lecture impossible. Vérifiez le PDF ou réduisez la résolution."
+  },
   "a11y": {
     "skipToContent": "Aller au contenu"
+  },
+  "edit": {
+    "crop": "Rogner des images",
+    "rotate": "Pivoter des images",
+    "pick": "Choisir des photos",
+    "keys": "Flèches pour déplacer, Maj + flèches pour redimensionner",
+    "left": "Tourner à gauche",
+    "right": "Tourner à droite",
+    "horizontal": "Retourner horizontalement",
+    "vertical": "Retourner verticalement",
+    "batch": "Transformer tout le lot",
+    "ratio": "Proportions",
+    "free": "Libre",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "same": "Tout centrer avec ces proportions",
+    "source": "Format original",
+    "export": "Exporter",
+    "error": "Traitement impossible",
+    "q": "Où les images sont-elles modifiées ?",
+    "a": "Rognez, pivotez et retournez vos photos dans le navigateur. Les images restent sur cet appareil."
   },
   "header": {
     "home": "Accueil ImgAlchemy",
     "actions": {
       "converter": "Convertir",
       "compress": "Compresser",
-      "resize": "Redimensionner"
+      "resize": "Redimensionner",
+      "optimizeGif": "Optimiser un GIF"
     },
     "nav": {
       "label": "Principal",
@@ -19,7 +51,8 @@
       "converter": "Convertisseur d'images",
       "formats": "Formats",
       "compress": "Compresser des images",
-      "resize": "Redimensionner des images"
+      "resize": "Redimensionner des images",
+      "optimizeGif": "Optimiser des GIF"
     }
   },
   "language": {
@@ -160,7 +193,7 @@
     "larger": "{percent} plus lourd",
     "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
     "firstPage": "Seule la première page a été convertie (le fichier en compte {pages}).",
-    "firstFrame": "GIF animé : seule la première image a été conservée.",
+    "firstFrame": "Image animée : seule la première image a été conservée.",
     "deletedFromServer": "Supprimé de notre serveur.",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
@@ -177,9 +210,11 @@
       "soon": "La conversion de {from} en {to} arrive bientôt.",
       "noComposite": "Ce PSD a été enregistré sans son image aplatie. Dans Photoshop, activez « Maximiser la compatibilité », puis enregistrez-le à nouveau.",
       "colorMode": "Ce PSD utilise un mode de couleur que nous ne savons pas lire ici. Passez-le en RVB dans Photoshop, puis enregistrez-le à nouveau.",
-      "noPreview": "Ce fichier RAW ne contient pas d’aperçu JPEG : il ne peut pas être converti ici."
+      "noPreview": "Ce fichier RAW ne contient pas d’aperçu JPEG : il ne peut pas être converti ici.",
+      "animationTooLarge": "Cette animation compte trop d’images pour sa taille : elle ne peut pas être convertie sur cet appareil."
     },
     "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image.",
+    "animated": "Animation conservée : {frames, plural, one {# image} many {# images} other {# images}}.",
     "kept": {
       "list": "Gardé : {details}",
       "nothing": "L'original ne contient aucune de ces informations.",
@@ -237,10 +272,18 @@
     "colors": "Couleurs",
     "pageSize": "Format de page",
     "marginMm": "Marge (mm)",
+    "dithering": "Tramage",
+    "loop": "Lectures",
+    "speed": "Vitesse",
+    "dropFrames": "Retirer une image sur deux",
     "pageSizes": {
       "fit": "Taille de l’image",
       "a4": "A4",
       "letter": "Lettre US"
+    },
+    "loops": {
+      "source": "Comme l’original",
+      "forever": "En boucle"
     }
   },
   "cloud": {
@@ -395,9 +438,17 @@
     "compress": {
       "title": "Taille visée par image",
       "custom": "Autre (Ko)",
-      "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP et AVIF.",
+      "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP, AVIF et GIF.",
       "invalid": "Saisissez un nombre entier de 1 à {max, number} Ko. La cible reste à {current}.",
-      "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP ou AVIF plus bas pour viser une taille."
+      "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP, AVIF ou GIF plus bas pour viser une taille."
+    },
+    "optimizeGif": {
+      "title": "Réglages du GIF",
+      "width": "Largeur",
+      "original": "D’origine",
+      "size": "Poids maximum",
+      "noLimit": "Sans limite",
+      "hint": "Pour atteindre un poids, le tramage est retiré d’abord, puis des couleurs, puis des images. Les proportions sont toujours gardées."
     }
   },
   "compare": {

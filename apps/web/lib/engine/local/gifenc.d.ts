@@ -32,6 +32,8 @@ declare module 'gifenc' {
         transparentIndex?: number;
         delay?: number;
         repeat?: number;
+        /** GIF disposal method; by default cleared when there is transparency. */
+        dispose?: number;
       },
     ): void;
     finish(): void;

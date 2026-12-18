@@ -1,11 +1,14 @@
 # Third-party licenses
 
+PDF.js (pdfjs-dist, Mozilla, Apache-2.0) is served locally on demand. The distribution license and bundled font and WASM notices ship under /pdfjs/.
+
 Libraries that ship to the browser with ImgAlchemy, with their license. Each license text is in
 the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly also include the
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
 JPEG previews in camera RAW files are found by ImgAlchemy’s own code, without a RAW library.
+The crop editor uses native Canvas APIs.
 The comparison view is ImgAlchemy’s own code, without a third-party library.
 Metadata (EXIF and XMP) is read and written by ImgAlchemy’s own code, without a third-party library.
 
@@ -26,7 +29,7 @@ Before adding a codec, add it here and check its license (see the project spec, 
 | [ag-psd](https://github.com/Agamnentzar/ag-psd)                | 34.2.6  | MIT          | PSD decode (flattened image)                   | —                                        |
 | [base64-js](https://github.com/beatgammit/base64-js)           | 1.5.1   | MIT          | dependency of ag-psd                           | —                                        |
 | [pako](https://github.com/nodeca/pako)                         | 2.1.0   | MIT AND Zlib | deflate data inside PSD (dependency of ag-psd) | zlib port                                |
-| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | static GIF encode                              | —                                        |
+| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | GIF encode (animated too)                      | —                                        |
 | [libheif-js](https://github.com/catdad-experiments/libheif-js) | 1.23.5  | LGPL-3.0     | HEIC/HEIF decode (browsers other than Safari)  | libheif + libde265 (LGPL-3.0)            |
 
 libheif-js is LGPL-3.0. It is used unmodified, as its own lazily loaded chunk (fetched only when a
@@ -86,11 +89,11 @@ Decisions for step 10 (no GPL code in the image):
 
 ## Not used, on purpose
 
-| Library                        | Why                                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later. |
-| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                     |
-| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                       |
+| Library                        | Why                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). GIF output, still or animated, uses gifenc.       |
+| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server. |
+| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                   |
 
 ## Local image tools
 
@@ -99,3 +102,5 @@ Decisions for step 10 (no GPL code in the image):
 - [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), Xintao Wang, BSD-3-Clause. Unmodified 256 px FP32 ONNX exports by Tomoali for [general](https://huggingface.co/Tomoali/realesr-general-x4v3-onnx) and [anime](https://huggingface.co/Tomoali/realesr-animevideov3-onnx). License at /inference/esr-license.txt.
 
 The build manifest in apps/web/scripts/inference.mjs pins model and license checksums. No model is downloaded from an external host by visitors.
+
+The offline service worker uses native browser APIs without an additional library.

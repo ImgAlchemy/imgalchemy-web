@@ -4,6 +4,8 @@
 
 # ImgAlchemy
 
+Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
+
 _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**
@@ -18,6 +20,8 @@ _Turn any image into any format. Private, instant, free._
 </picture>
 
 </div>
+
+Drop a PDF to render selected pages locally with PDF.js. Set the background and resolution, then download images individually or in a ZIP.
 
 ImgAlchemy converts images between formats right in your browser: HEIC, WebP, AVIF, PNG, JPG,
 GIF, TIFF, BMP, SVG, ICO, JPEG XL and more. Files are converted on your device and never
@@ -53,10 +57,10 @@ German, Portuguese and Arabic.
 
 ## Formats
 
-| On your device | Formats                                                                                                                                        |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Read           | JPG, PNG, WebP, AVIF, GIF (first frame), BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC, PSD (flattened image), camera RAW (built-in preview) |
-| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                                                                       |
+| On your device | Formats                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Read           | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC, PDF, PSD (flattened image), camera RAW (built-in preview) |
+| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                                                              |
 
 PSD files need the flattened image Photoshop saves with “Maximize compatibility” (on by default).
 Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2) are converted from the largest JPEG
@@ -143,3 +147,7 @@ Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
 Use /remove-background for transparent cutouts and brush corrections. Use /upscale for 2× and 4× enlargement with photo and illustration models. Pick one or more browser-readable images. Save each result before advancing. Outputs are limited to 8,000 pixels per side and 32 megapixels. Time estimates vary with the hardware.
 
 Development and production builds fetch and verify the assets listed in apps/web/scripts/inference.mjs. Deploy the entire static export, including /inference/. The browser requests the runtime and selected model only after starting a job. WebGPU falls back to WASM. Model storage depends on browser cache availability.
+
+### Offline use
+
+Install from Chrome or use Add to Home Screen in iOS Safari. Open the converter and use each codec online first. Visited pages and loaded codecs remain available while browser storage lasts. Android supports sharing images into the installed app. iOS Safari requires picking the files manually.

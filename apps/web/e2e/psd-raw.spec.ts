@@ -4,6 +4,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { type Page, expect, test } from '@playwright/test';
 import { writePsdUint8Array } from 'ag-psd';
 
+import { CLOUD } from './flags.ts';
 import { cr3, nef, raf } from './raw-files.ts';
 
 const api = (name: string) =>
@@ -95,9 +96,17 @@ test('a RAW result can be compared with its preview', async ({ page }) => {
     .toEqual([48, 64]);
 });
 
-test('a RAW file without a preview says so', async ({ page }) => {
+test('a RAW file without a preview explains the local limit or requests cloud consent', async ({
+  page,
+}) => {
   await page.goto('/dng-to-jpg');
   await upload(page, 'sensor.dng', api('sunset.dng'));
+  if (CLOUD) {
+    await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
+    await page.getByRole('button', { name: 'Skip this file' }).click();
+    await expect(page.getByText('Skipped: needs our secure server')).toBeVisible();
+    return;
+  }
   await expect(
     page.getByText("This RAW file has no JPEG preview inside, so it can't be converted here."),
   ).toBeVisible();

@@ -32,7 +32,7 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['png', 'ico', {}, 'wasm'],
   ['tiff', 'jpg', {}, 'wasm'],
   ['png', 'bmp', {}, 'wasm'],
-  ['gif', 'gif', { animated: true }, 'server'],
+  ['gif', 'gif', { animated: true }, 'wasm'],
   ['png', 'gif', {}, 'wasm'],
   ['gif', 'ico', { animated: true }, 'wasm'],
   ['raw', 'jpg', {}, 'wasm'],
@@ -40,12 +40,14 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   // Only the server can do it
   ['raw', 'tiff', {}, 'server'],
   ['png', 'avif', { bitDepth: 10 }, 'server'],
-  ['gif', 'webp', { animated: true }, 'server'],
-  ['webp', 'gif', { animated: true }, 'server'],
+  ['gif', 'webp', { animated: true }, 'wasm'],
+  ['webp', 'gif', { animated: true }, 'wasm'],
+  ['png', 'gif', { animated: true }, 'wasm'],
+  ['gif', 'avif', { animated: true }, 'server'],
   ['jpg', 'heic', {}, null],
   ['jpg', 'tiff', {}, 'server'],
   ['heic', 'tiff', {}, 'server'],
-  ['pdf', 'jpg', {}, 'server'],
+  ['pdf', 'jpg', {}, 'wasm'],
   ['jpg', 'pdf', {}, 'wasm'],
   ['svg', 'pdf', {}, 'wasm'],
   ['tga', 'png', {}, 'server'],
@@ -91,6 +93,7 @@ describe('keepsAnimation()', () => {
     expect(keepsAnimation('gif', 'webp', { animated: true })).toBe(true);
     expect(keepsAnimation('gif', 'webp', {})).toBe(false);
     expect(keepsAnimation('gif', 'jpg', { animated: true })).toBe(false);
-    expect(keepsAnimation('png', 'gif', { animated: true })).toBe(false);
+    expect(keepsAnimation('png', 'gif', { animated: true })).toBe(true);
+    expect(keepsAnimation('bmp', 'gif', { animated: true })).toBe(false);
   });
 });

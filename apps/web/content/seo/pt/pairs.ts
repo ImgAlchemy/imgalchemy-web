@@ -122,14 +122,14 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Posso converter WebP animado em PNG?',
-        a: 'Você recebe um PNG do primeiro quadro. O PNG não tem animação com suporte amplo; para imagens animadas, converta WebP em GIF.',
+        a: 'Sim: você recebe um PNG animado (APNG), que todos os navegadores atuais reproduzem. Alguns aplicativos mostram só o primeiro quadro, então escolha GIF na dúvida.',
       },
       {
         q: 'A conversão acontece no meu computador?',
         a: 'Sim. Seu navegador decodifica o WebP e grava o PNG localmente; o arquivo nunca é enviado.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'png-to-jpg': {
     title: 'Converter PNG em JPG — grátis e privado',
@@ -450,7 +450,7 @@ export const pairs: SeoContent['pairs'] = {
       'Para converter GIF em WebP, solte os arquivos GIF no ImgAlchemy e baixe as imagens WebP. É grátis e roda no seu dispositivo.',
     explainer: [
       'O GIF é de 1987. Ele é limitado a 256 cores por quadro e comprime mal, por isso arquivos GIF costumam ser surpreendentemente pesados. O WebP suporta milhões de cores e transparência completa, e normalmente é bem mais leve.',
-      'No momento, o ImgAlchemy converte em WebP o primeiro quadro de um GIF. Para GIFs estáticos, como logos antigos, botões e gráficos simples, é tudo de que você precisa: o WebP fica igual ou melhor e mais leve. Em um GIF animado, o resultado é uma imagem estática do primeiro quadro, e o cartão do arquivo avisa; manter as animações está previsto no nosso servidor seguro.',
+      'Animações continuam sendo animações: todos os quadros são convertidos, com a duração de cada um e o número de repetições do original. O ImgAlchemy guarda apenas a parte que muda de um quadro para o outro, e o WebP costuma pesar metade do GIF ou menos. Em Configurações, você pode mudar a velocidade, o número de reproduções ou remover um a cada dois quadros para deixar o arquivo ainda mais leve. GIFs estáticos, como logos antigos e botões, também são convertidos sem problemas.',
       'Todos os navegadores atuais exibem WebP, então as imagens convertidas podem ir direto para um site. Para gráficos de cores chapadas com texto, ative o modo sem perdas em Configurações para manter as bordas nítidas.',
       'Botões, selos e banners antigos em GIF são bons candidatos: o WebP mantém a aparência, aceita bordas semitransparentes e carrega mais rápido em conexões móveis.',
     ],
@@ -461,7 +461,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Converter GIF em WebP mantém a animação?',
-        a: 'Ainda não: o primeiro quadro é convertido, e o cartão do arquivo avisa quando um GIF era animado.',
+        a: 'Sim. Todos os quadros, a duração e as repetições são mantidos, e o cartão do arquivo mostra quantos quadros o WebP tem.',
       },
       {
         q: 'O WebP mantém a transparência do GIF?',
@@ -472,7 +472,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Sim, todos os navegadores atuais exibem WebP, e imagens mais leves deixam as páginas mais rápidas.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'webp-to-gif': {
     title: 'Converter WebP em GIF — grátis e privado',
@@ -483,7 +483,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'O GIF é antigo e limitado, mas alguns lugares ainda não aceitam outra coisa: aplicativos de mensagem e fóruns que aceitam GIF mas não WebP, sistemas de gerenciamento de conteúdo antigos, newsletters por e-mail e programas anteriores ao WebP. Converter WebP em GIF é uma questão de compatibilidade.',
       'O principal limite é a cor. Um GIF tem no máximo 256 cores, então o ImgAlchemy monta a melhor paleta possível para a sua imagem; fotos podem mostrar algumas faixas nos degradês, enquanto logos, ícones e ilustrações chapadas são convertidos sem problemas. Você pode reduzir o número de cores em Configurações para deixar o arquivo menor.',
-      'A transparência é mantida, mas o GIF só conhece pixels totalmente transparentes ou totalmente opacos, então bordas suaves ficam duras. Por enquanto, um WebP animado vira um GIF estático do primeiro quadro. Para fotos que você vai compartilhar bastante, converter WebP em JPG gera um resultado mais bonito e menor.',
+      'A transparência é mantida, mas o GIF só conhece pixels totalmente transparentes ou totalmente opacos, então bordas suaves ficam duras. Um WebP animado vira um GIF animado com os mesmos quadros e o mesmo ritmo, em geral mais pesado: reduza as cores ou remova um a cada dois quadros para aliviar. Para fotos que você vai compartilhar bastante, converter WebP em JPG gera um resultado mais bonito e menor.',
       'Para figurinhas e gráficos simples com poucas cores, o GIF costuma ficar leve e idêntico ao WebP.',
     ],
     faq: [
@@ -493,7 +493,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Converter WebP em GIF mantém a animação?',
-        a: 'Ainda não. Você recebe um GIF estático do primeiro quadro.',
+        a: 'Sim. Um WebP animado gera um GIF animado com os mesmos quadros, o mesmo ritmo e o mesmo número de repetições.',
       },
       {
         q: 'Como deixar o GIF menor?',
@@ -504,7 +504,39 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Sim, mas o GIF só tem transparência total ou nenhuma, então bordas semitransparentes ficam sólidas ou transparentes.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'apng-to-gif': {
+    title: 'Converter APNG em GIF — grátis e privado',
+    description:
+      'Converta PNGs animados em GIFs que funcionam em todo lugar, com todos os quadros e o mesmo ritmo. Grátis, no navegador, sem upload.',
+    answer:
+      'Para converter APNG em GIF, solte os PNGs animados no ImgAlchemy e baixe os GIFs. Todos os quadros são mantidos, é grátis e os arquivos ficam no seu dispositivo.',
+    explainer: [
+      'O APNG é a versão animada do PNG. Ele mostra milhões de cores e transparência suave, e todos os navegadores atuais o reproduzem. Em outros lugares a história muda: programas de e-mail, pacotes de escritório, celulares antigos e vários aplicativos de conversa mostram só o primeiro quadro, parado. O GIF é a animação que todo mundo entende.',
+      'O ImgAlchemy lê cada quadro do APNG, com posição, duração e mesclagem, e grava um GIF no mesmo ritmo. Uma única paleta de até 256 cores é escolhida para a animação inteira, para que os tons não pisquem de um quadro para o outro, e o pontilhamento sugere as nuances que faltam.',
+      'Duas coisas mudam. Pixels semitransparentes ficam transparentes ou opacos, porque o GIF não tem meio-termo, e uma animação com fotos ou degradês pode ficar mais pesada. Para aliviar, diminua o número de cores, remova um a cada dois quadros ou defina um tamanho máximo na página Otimizar GIF.',
+      'Figurinhas animadas, gravações de tela salvas em APNG, indicadores de carregamento e emojis exportados de programas de design são os casos mais comuns. Um PNG comum, sem animação, também funciona e gera um GIF estático.',
+    ],
+    faq: [
+      {
+        q: 'Qual é a diferença entre APNG e GIF?',
+        a: 'O APNG tem milhões de cores e transparência suave; o GIF tem 256 cores e transparência total ou nenhuma. Em compensação, muito mais aplicativos entendem o GIF.',
+      },
+      {
+        q: 'Como saber se o meu PNG é animado?',
+        a: 'Abra o arquivo no navegador: um APNG se mexe. Depois da conversão, o cartão do arquivo também mostra quantos quadros foram mantidos.',
+      },
+      {
+        q: 'O GIF vai ficar maior que o APNG?',
+        a: 'Às vezes, principalmente com fotos e degradês. Desenhos chapados com poucas cores costumam ficar menores.',
+      },
+      {
+        q: 'A velocidade da animação é mantida?',
+        a: 'Sim, quadro a quadro. Você também pode deixá-la mais lenta ou mais rápida, de ×0,5 a ×2, em Configurações.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jfif-to-jpg': {
     title: 'Converter JFIF em JPG — grátis e privado',
@@ -759,36 +791,66 @@ export const pairs: SeoContent['pairs'] = {
     updated: '2026-12-18',
   },
   'pdf-to-jpg': {
-    title: 'Converter PDF em JPG — grátis, 1ª página',
+    title: 'PDF para JPG',
     description:
-      'Transforme a primeira página de um PDF em uma imagem JPG, de graça. Renderizada no nosso servidor seguro e excluída em até uma hora.',
+      'Converta páginas do PDF em imagens JPG no navegador. Escolha a resolução e a cor de fundo.',
     answer:
-      'Para converter PDF em JPG, solte o PDF no ImgAlchemy, autorize o uso do nosso servidor seguro e baixe o JPG da primeira página. É grátis e o arquivo é excluído em até uma hora.',
+      'Converta páginas do PDF em imagens JPG no navegador. Escolha a resolução e a cor de fundo.',
     explainer: [
-      'O PDF é feito para documentos, não para imagens. Quando você precisa de uma imagem de uma página, para postar um folheto nas redes sociais, colocar uma página em uma apresentação, mostrar a prévia de um documento ou enviá-lo onde só se aceitam imagens, o JPG é o formato certo.',
-      'Nosso servidor renderiza a página com o PDFium, o motor de PDF do navegador Chrome, a 150 pontos por polegada, o que gera uma imagem nítida para tela e documentos, e depois a salva como JPG. Texto, gráficos vetoriais e fotos da página são renderizados como aparecem em um leitor de PDF.',
-      'Por enquanto só a primeira página é convertida; a exportação completa de várias páginas está prevista. Os arquivos só são enviados com a sua autorização, são excluídos em até uma hora, e os limites gratuitos são de 20 conversões na nuvem por dia e 50 MB por arquivo.',
-      'Para páginas com muito texto ou desenhos de linhas, escolha PNG como formato de saída: as letras ficam mais nítidas e o arquivo muitas vezes é menor que um JPG.',
+      'JPG economiza espaço em páginas com fotografias. Deixe o campo vazio para converter o PDF inteiro em JPG ou digite 1-3,5 para obter as três primeiras páginas e a quinta. O nome de cada imagem JPG inclui o número da página original para facilitar a busca mesmo quando você deixa um capítulo de fora.',
+      'Comece com 150 DPI para ler o arquivo JPG na tela. Escolha 72 DPI para miniaturas ou 300 DPI para imprimir detalhes finos. Ao dobrar a resolução, a quantidade de pixels por página aumenta quatro vezes. Teste uma página antes de converter um relatório longo em JPG.',
+      'Baixe cada arquivo JPG separadamente ou salve o ZIP quando a conversão terminar. Abra uma página no tamanho real para conferir a cor do fundo e as letras pequenas antes de compartilhar o restante das imagens JPG. O navegador cria as imagens JPG localmente. Desbloqueie os documentos protegidos primeiro.',
     ],
     faq: [
       {
-        q: 'Posso converter todas as páginas de um PDF em JPG?',
-        a: 'Ainda não: a primeira página é convertida. A exportação de todas as páginas está prevista.',
+        q: 'Quais páginas serão convertidas em JPG?',
+        a: 'Deixe o campo vazio para converter o PDF inteiro em JPG ou digite 1-3,5 para obter as três primeiras páginas e a quinta.',
       },
       {
-        q: 'Qual é a resolução do JPG?',
-        a: 'A página é renderizada a 150 DPI. Uma página A4 gera uma imagem de cerca de 1240×1754 pixels.',
+        q: 'Qual resolução usar para JPG?',
+        a: 'Comece com 150 DPI para ler o arquivo JPG na tela.',
       },
       {
-        q: 'É seguro enviar um PDF?',
-        a: 'Os arquivos só são enviados com a sua autorização, convertidos na hora e excluídos em até uma hora. Se puder, evite enviar documentos confidenciais para qualquer serviço on-line.',
+        q: 'Como baixar várias imagens JPG?',
+        a: 'Baixe cada arquivo JPG separadamente ou salve o ZIP quando a conversão terminar.',
       },
       {
-        q: 'É melhor converter o PDF em PNG?',
-        a: 'Para páginas cheias de texto e diagramas, o PNG deixa as letras mais nítidas: escolha PNG como formato de saída no conversor.',
+        q: 'Preciso enviar o PDF para criar um JPG?',
+        a: 'O navegador cria as imagens JPG localmente.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF para PNG',
+    description:
+      'Converta páginas do PDF em imagens PNG no navegador. Escolha a resolução e a cor de fundo.',
+    answer:
+      'Converta páginas do PDF em imagens PNG no navegador. Escolha a resolução e a cor de fundo.',
+    explainer: [
+      'PNG preserva os contornos das letras e dos desenhos. Deixe o campo vazio para converter o PDF inteiro em PNG ou digite 1-3,5 para obter as três primeiras páginas e a quinta. O nome de cada imagem PNG inclui o número da página original para facilitar a busca mesmo quando você deixa um capítulo de fora.',
+      'Comece com 150 DPI para ler o arquivo PNG na tela. Escolha 72 DPI para miniaturas ou 300 DPI para imprimir detalhes finos. Ao dobrar a resolução, a quantidade de pixels por página aumenta quatro vezes. Teste uma página antes de converter um relatório longo em PNG.',
+      'Baixe cada arquivo PNG separadamente ou salve o ZIP quando a conversão terminar. Abra uma página no tamanho real para conferir a cor do fundo e as letras pequenas antes de compartilhar o restante das imagens PNG. O navegador cria as imagens PNG localmente. Desbloqueie os documentos protegidos primeiro.',
+    ],
+    faq: [
+      {
+        q: 'Quais páginas serão convertidas em PNG?',
+        a: 'Deixe o campo vazio para converter o PDF inteiro em PNG ou digite 1-3,5 para obter as três primeiras páginas e a quinta.',
+      },
+      {
+        q: 'Qual resolução usar para PNG?',
+        a: 'Comece com 150 DPI para ler o arquivo PNG na tela.',
+      },
+      {
+        q: 'Como baixar várias imagens PNG?',
+        a: 'Baixe cada arquivo PNG separadamente ou salve o ZIP quando a conversão terminar.',
+      },
+      {
+        q: 'Preciso enviar o PDF para criar um PNG?',
+        a: 'O navegador cria as imagens PNG localmente.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'Converter JPEG XL em JPG — grátis e privado',
@@ -895,7 +957,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF e PNG são formatos sem perdas, mas o PNG foi criado nos anos 1990 justamente para substituir o GIF. Ele não tem o limite de 256 cores, aceita bordas suaves e semitransparentes, e editores de imagem, pacotes de escritório e ferramentas de design lidam muito melhor com ele.',
       'Converter um GIF em PNG mantém cada pixel exatamente igual: nenhuma qualidade é perdida e as áreas transparentes continuam transparentes. É o caminho certo para editar um gráfico GIF antigo, colocá-lo num documento ou reaproveitá-lo como figurinha ou sobreposição. O PNG muitas vezes fica até um pouco menor, porque sua compressão é mais eficiente.',
-      'O ImgAlchemy converte o primeiro quadro de um GIF. Num GIF animado, você recebe uma imagem fixa desse quadro, e o cartão do arquivo avisa que ele era animado; é um jeito prático de tirar uma miniatura ou uma capa de uma animação.',
+      'Um GIF animado vira um PNG animado, também chamado de APNG: mesmos quadros, mesmo ritmo, e todos os navegadores reproduzem. Aplicativos que não conhecem o APNG mostram o primeiro quadro como uma imagem comum. Para tirar de propósito uma imagem fixa de uma animação, converta o GIF em JPG: só o primeiro quadro é usado.',
       'Botões de sites antigos, cliparts e diagramas salvos em GIF são os candidatos típicos: em PNG, eles abrem em qualquer lugar e podem ser editados sem perder nada.',
     ],
     faq: [
@@ -905,7 +967,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'O que acontece com um GIF animado convertido em PNG?',
-        a: 'Você recebe o primeiro quadro como PNG fixo, e o cartão do arquivo informa que o GIF era animado.',
+        a: 'Ele continua animado: o resultado é um APNG com todos os quadros. Aplicativos sem suporte a APNG mostram só o primeiro.',
       },
       {
         q: 'O PNG mantém o fundo transparente do meu GIF?',
@@ -916,7 +978,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'O PNG não tem limite de 256 cores e todo editor o aceita, então você pode retocar, mudar cores e salvar de novo sem perder qualidade.',
       },
     ],
-    updated: '2026-12-05',
+    updated: '2026-12-18',
   },
   'ico-to-png': {
     title: 'Converter ICO em PNG — grátis e privado',
