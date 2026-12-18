@@ -5,6 +5,7 @@ the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly 
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
+The comparison view is ImgAlchemy’s own code, without a third-party library.
 
 Before adding a codec, add it here and check its license (see the project spec, §18.3).
 

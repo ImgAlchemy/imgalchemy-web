@@ -123,7 +123,10 @@
     "retryShort": "Reintentar",
     "badgeDevice": "En tu dispositivo",
     "badgeCloud": "Nube segura",
-    "deleteFromServer": "Eliminar {name} de nuestro servidor ahora"
+    "deleteFromServer": "Eliminar {name} de nuestro servidor ahora",
+    "compare": "Comparar {name} con el original",
+    "compareShort": "Comparar",
+    "ownQuality": "Calidad {quality}, solo para este archivo."
   },
   "rejected": {
     "title": "{count, plural, one {No se pudo añadir # archivo} other {No se pudieron añadir # archivos}}",
@@ -349,5 +352,23 @@
       "invalid": "Introduce un número entero entre 1 y {max, number} KB. El objetivo sigue siendo {current}.",
       "notLossy": "Este formato no tiene calidad que bajar: elige JPG, WebP o AVIF abajo para apuntar a un tamaño."
     }
+  },
+  "compare": {
+    "title": "Comparar",
+    "close": "Cerrar la comparación",
+    "original": "Original",
+    "result": "Convertida",
+    "divider": "Separador entre el original y la imagen convertida",
+    "dividerValue": "{percent} del original",
+    "stage": "Imagen: las flechas la mueven, + y − cambian el zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "fit": "Ajustar",
+    "qualityHint": "Solo cambia este archivo.",
+    "loading": "Cargando las imágenes…",
+    "failed": "Estas imágenes no se pueden mostrar aquí, pero puedes descargar el resultado.",
+    "updating": "Convirtiendo de nuevo…",
+    "updateFailed": "No se pudo aplicar la nueva calidad. Prueba con otra."
   }
 }

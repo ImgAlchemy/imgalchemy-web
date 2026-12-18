@@ -16,6 +16,19 @@
   --font-sans: var(--font-noto-arabic), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Behind transparent images in the comparison view. */
+.checkerboard {
+  background: repeating-conic-gradient(#e4e4e7 0% 25%, #fafafa 0% 50%) 0 0 / 20px 20px;
+}
+.dark .checkerboard {
+  background-image: repeating-conic-gradient(#27272a 0% 25%, #18181b 0% 50%);
+}
+
+/* The page stays still behind a full-screen view. */
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
 /* Format chip colors come from the registry as inline CSS variables. */
 .format-chip {
   background-color: color-mix(in srgb, var(--chip) 14%, transparent);

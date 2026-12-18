@@ -38,6 +38,8 @@ German, Portuguese and Arabic.
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
   [resize](https://imgalchemy.com/resize) with a first-image size preview, a width and height swap button and presets for Instagram, Full HD and 4K.
+- **Comparison**: see a converted image next to its original, full screen, with a divider and zoom
+  up to 400 %, and change the quality of that file alone.
 - **Downloads**: compare total sizes before and after conversion, then download individual
   results or a ZIP of the files that are ready.
 - **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom
