@@ -6,6 +6,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+- Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
+
 ### Converter
 
 - Compare a converted image with its original, full screen: a divider to drag, zoom up to 400 %, and

@@ -342,6 +342,27 @@
     "more": "Privacy policy",
     "label": "Cookie consent"
   },
+  "studio": {
+    "next": "Save PNG and process next image",
+    "keyboard": "Keyboard brush",
+    "cut": "Remove background",
+    "up": "Upscale image",
+    "cutInfo": "Cut out a subject locally and refine its edges with a brush.",
+    "upInfo": "Enlarge photos and illustrations by 2× or 4× on your device.",
+    "model": "Model",
+    "photo": "Photo",
+    "art": "Illustration",
+    "load": "On first use, download the model ({size} MB) and runtime (about {runtime} MB). Images stay on this device.",
+    "time": "Estimated time ≈ {seconds} s, depending on your device.",
+    "working": "Processing",
+    "limit": "Output limit is 8,000 px per side and 32 megapixels.",
+    "failed": "Processing failed. Check your connection or try a smaller JPEG, PNG or WebP to reduce memory use.",
+    "erase": "Erase",
+    "restore": "Restore",
+    "brush": "Brush radius",
+    "color": "Background color",
+    "compare": "Original on the left, result on the right"
+  },
   "tools": {
     "resize": {
       "title": "Resize",

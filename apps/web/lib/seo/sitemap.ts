@@ -33,6 +33,11 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
   };
   const pages: SitemapPage[] = [
     { path: '/', locales: [...LOCALE_CODES], lastModified: HOME_UPDATED },
+    ...['/remove-background', '/upscale'].map((path) => ({
+      path,
+      locales: [...LOCALE_CODES],
+      lastModified: '2026-12-18',
+    })),
     { path: '/formats', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
     // v1: pages of conversions that need the server are noindex and stay out (lib/flags.ts).
     ...LIVE_PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),

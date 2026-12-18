@@ -342,6 +342,27 @@
     "more": "Politique de confidentialité",
     "label": "Consentement aux cookies"
   },
+  "studio": {
+    "next": "Enregistrer le PNG et traiter l’image suivante",
+    "keyboard": "Pinceau au clavier",
+    "cut": "Supprimer le fond",
+    "up": "Agrandir une image",
+    "cutInfo": "Détourez le sujet sur votre appareil et retouchez les contours au pinceau.",
+    "upInfo": "Agrandissez vos photos et illustrations ×2 ou ×4 sur votre appareil.",
+    "model": "Modèle",
+    "photo": "Photo",
+    "art": "Illustration",
+    "load": "Au premier usage, téléchargement du modèle ({size} Mo) et du moteur (environ {runtime} Mo). Vos images restent sur votre appareil.",
+    "time": "Durée estimée ≈ {seconds} s, selon votre appareil.",
+    "working": "Traitement",
+    "limit": "Limite de sortie de 8 000 px par côté et 32 mégapixels.",
+    "failed": "Échec du traitement. Vérifiez la connexion ou essayez un fichier JPEG, PNG ou WebP plus petit pour réduire la mémoire utilisée.",
+    "erase": "Effacer",
+    "restore": "Restaurer",
+    "brush": "Rayon du pinceau",
+    "color": "Couleur du fond",
+    "compare": "Original à gauche, résultat à droite"
+  },
   "tools": {
     "resize": {
       "title": "Redimensionner",
