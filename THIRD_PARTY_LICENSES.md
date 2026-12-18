@@ -86,3 +86,11 @@ Decisions for step 10 (no GPL code in the image):
 | gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later. |
 | JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                     |
 | x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                       |
+
+## Local image tools
+
+- [ONNX Runtime Web 1.22.0](https://github.com/microsoft/onnxruntime/tree/v1.22.0), MIT, Microsoft. Runtime files and license served from /inference/.
+- [U²-Net small](https://github.com/xuebinqin/U-2-Net), Xuebin Qin et al., Apache-2.0. Unmodified u2netp.onnx from the rembg release. License at /inference/u2net-license.txt.
+- [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), Xintao Wang, BSD-3-Clause. Unmodified 256 px FP32 ONNX exports by Tomoali for [general](https://huggingface.co/Tomoali/realesr-general-x4v3-onnx) and [anime](https://huggingface.co/Tomoali/realesr-animevideov3-onnx). License at /inference/esr-license.txt.
+
+The build manifest in apps/web/scripts/inference.mjs pins model and license checksums. No model is downloaded from an external host by visitors.

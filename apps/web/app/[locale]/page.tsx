@@ -50,6 +50,14 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         </p>
       </div>
       <Converter />
+      <div className="flex flex-wrap justify-center gap-2">
+        <Link className={pillClass} href="/remove-background">
+          {t('studio.cut')}
+        </Link>
+        <Link className={pillClass} href="/upscale">
+          {t('studio.up')}
+        </Link>
+      </div>
       {popular.length > 0 && (
         // Below the tool (spec §3 rule 12): links to the pair pages, crawlable without JavaScript.
         <div className="mt-4 w-full">

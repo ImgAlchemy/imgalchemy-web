@@ -339,6 +339,27 @@
     "more": "Datenschutzerklärung",
     "label": "Cookie-Einwilligung"
   },
+  "studio": {
+    "next": "PNG speichern und nächstes Bild bearbeiten",
+    "keyboard": "Pinsel per Tastatur",
+    "cut": "Hintergrund entfernen",
+    "up": "Bild vergrößern",
+    "cutInfo": "Motiv lokal freistellen und die Kanten mit dem Pinsel bearbeiten.",
+    "upInfo": "Fotos und Illustrationen auf deinem Gerät zwei- oder vierfach vergrößern.",
+    "model": "Modell",
+    "photo": "Foto",
+    "art": "Illustration",
+    "load": "Beim ersten Mal werden Modell ({size} MB) und Laufzeitumgebung (ca. {runtime} MB) geladen. Bilder bleiben auf deinem Gerät.",
+    "time": "Geschätzte Zeit ≈ {seconds} s, je nach Gerät.",
+    "working": "Verarbeitung",
+    "limit": "Maximal 8.000 px pro Seite und 32 Megapixel.",
+    "failed": "Verarbeitung fehlgeschlagen. Prüfe die Verbindung oder wähle eine kleinere JPEG-, PNG- oder WebP-Datei, um Speicher zu sparen.",
+    "erase": "Löschen",
+    "restore": "Wiederherstellen",
+    "brush": "Pinselradius",
+    "color": "Hintergrundfarbe",
+    "compare": "Links Original, rechts Ergebnis"
+  },
   "tools": {
     "resize": {
       "title": "Größe ändern",

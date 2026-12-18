@@ -4,6 +4,7 @@ packages:
 
 # Install scripts: pnpm blocks them unless listed here (true = run, false = skip silently).
 allowBuilds:
+  protobufjs: false
   esbuild: true
   # Pulled by next-intl's message extractor (unused); both ship prebuilt binaries.
   '@parcel/watcher': false

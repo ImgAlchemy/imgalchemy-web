@@ -339,6 +339,27 @@
     "more": "Política de privacidad",
     "label": "Consentimiento de cookies"
   },
+  "studio": {
+    "next": "Guardar PNG y procesar la siguiente imagen",
+    "keyboard": "Pincel con teclado",
+    "cut": "Quitar fondo",
+    "up": "Ampliar imagen",
+    "cutInfo": "Recorta el sujeto en tu dispositivo y retoca los bordes con el pincel.",
+    "upInfo": "Amplía fotos e ilustraciones 2 o 4 veces en tu dispositivo.",
+    "model": "Modelo",
+    "photo": "Foto",
+    "art": "Ilustración",
+    "load": "La primera vez se descargan el modelo ({size} MB) y el motor (unos {runtime} MB). Las imágenes quedan en tu dispositivo.",
+    "time": "Tiempo estimado ≈ {seconds} s según tu dispositivo.",
+    "working": "Procesando",
+    "limit": "Límite de 8000 px por lado y 32 megapíxeles.",
+    "failed": "Error de procesamiento. Revisa la conexión o prueba un JPEG, PNG o WebP más pequeño para ahorrar memoria.",
+    "erase": "Borrar",
+    "restore": "Restaurar",
+    "brush": "Radio del pincel",
+    "color": "Color de fondo",
+    "compare": "Original a la izquierda, resultado a la derecha"
+  },
   "tools": {
     "resize": {
       "title": "Cambiar tamaño",
