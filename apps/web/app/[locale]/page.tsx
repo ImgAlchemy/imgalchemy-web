@@ -25,6 +25,13 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
   const { pairs, home } = await seoContent(locale as Locale);
   const popular = LIVE_PAIRS.filter((p) => pairs[p.slug]);
 
+  const links = popular.map((p) => (
+    <li key={p.slug}>
+      <Link href={`/${p.slug}`} className={pillClass}>
+        {t('seo.pairLink', { from: p.fromLabel, to: p.toLabel })}
+      </Link>
+    </li>
+  ));
   return (
     <div className="mx-auto flex w-full max-w-3xl flex-col items-center gap-5 px-4 py-6 sm:py-10">
       <JsonLd
@@ -34,7 +41,7 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         ]}
       />
       <div className="flex flex-col items-center gap-2 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+        <h1 className="text-3xl font-bold tracking-tight text-balance sm:text-5xl">
           {t('home.hero.title')}
         </h1>
         <p className="text-pretty text-zinc-600 dark:text-zinc-400">{t('home.hero.subtitle')}</p>
@@ -45,17 +52,17 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
       <Converter />
       {popular.length > 0 && (
         // Below the tool (spec §3 rule 12): links to the pair pages, crawlable without JavaScript.
-        <div className="mt-10 w-full">
+        <div className="mt-4 w-full">
           <Section id="popular" title={t('seo.popular')}>
-            <LinkGrid>
-              {popular.map((p) => (
-                <li key={p.slug}>
-                  <Link href={`/${p.slug}`} className={pillClass}>
-                    {t('seo.pairLink', { from: p.fromLabel, to: p.toLabel })}
-                  </Link>
-                </li>
-              ))}
-            </LinkGrid>
+            <LinkGrid>{links.slice(0, 8)}</LinkGrid>
+            {popular.length > 8 && (
+              <details>
+                <summary className="cursor-pointer py-3 text-sm font-semibold text-accent dark:text-violet-300">
+                  {t('seo.moreConversions')} (+{popular.length - 8})
+                </summary>
+                <LinkGrid>{links.slice(8)}</LinkGrid>
+              </details>
+            )}
           </Section>
         </div>
       )}

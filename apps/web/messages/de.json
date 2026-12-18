@@ -8,6 +8,7 @@
   },
   "header": {
     "home": "ImgAlchemy Startseite",
+    "actions": { "converter": "Umwandeln", "compress": "Komprimieren", "resize": "Größe ändern" },
     "nav": {
       "label": "Hauptmenü",
       "tools": "Werkzeuge",
@@ -41,8 +42,8 @@
   },
   "home": {
     "hero": {
-      "title": "Wandle jedes Bild in jedes Format um",
-      "subtitle": "HEIC, WebP, AVIF, PNG, JPG und mehr. Deine Dateien verlassen nie dein Gerät.",
+      "title": "Bildkonverter",
+      "subtitle": "Wandle einzelne Bilder oder mehrere HEIC-, WebP-, AVIF-, PNG- oder JPG-Dateien auf einmal um.",
       "free": "Kostenlos · Ohne Anmeldung · Ohne Werbung"
     }
   },
@@ -67,7 +68,6 @@
   "dropzone": {
     "title": "Bilder hier ablegen",
     "dropping": "Loslassen, um deine Bilder hinzuzufügen",
-    "or": "oder",
     "choose": "Bilder auswählen",
     "chooseFolder": "Ordner auswählen",
     "paste": "Du kannst ein Bild auch mit {shortcut} einfügen.",
@@ -205,6 +205,7 @@
     "compare": "Wie unterscheiden sich {from} und {to}?",
     "faq": "Häufige Fragen",
     "related": "Ähnliche Umwandlungen",
+    "moreConversions": "Weitere Konvertierungen",
     "popular": "Beliebte Umwandlungen",
     "updated": "Zuletzt aktualisiert: {date}",
     "pairLink": "{from} in {to}",

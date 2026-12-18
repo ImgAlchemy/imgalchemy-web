@@ -72,16 +72,16 @@ export default async function FormatsPage({ params }: PageProps<'/[locale]/forma
           <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
             {listFormats().map((f) => (
               <tr key={f.id}>
-                <th scope="row" className="px-4 py-3 text-start font-medium">
+                <th
+                  scope="row"
+                  className="sticky start-0 bg-white px-4 py-3 text-start font-medium dark:bg-zinc-950"
+                >
                   <span
                     className="format-chip rounded-md px-2 py-0.5 font-mono text-xs font-semibold whitespace-nowrap"
                     style={{ '--chip': f.color } as CSSProperties}
                   >
                     {guides[f.id] ? (
-                      <Link
-                        href={`/formats/${f.id}`}
-                        className="underline-offset-2 hover:underline"
-                      >
+                      <Link href={`/formats/${f.id}`} className="underline underline-offset-2">
                         {f.label}
                       </Link>
                     ) : (

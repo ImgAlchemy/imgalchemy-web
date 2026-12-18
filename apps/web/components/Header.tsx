@@ -22,7 +22,26 @@ export async function Header() {
           <span className="hidden text-lg tracking-tight sm:inline">ImgAlchemy</span>
         </Link>
         <nav aria-label={t('header.nav.label')} className="flex items-center">
-          <ToolsMenu />
+          <div className="lg:hidden">
+            <ToolsMenu />
+          </div>
+          <div className="hidden lg:flex">
+            {(
+              [
+                ['/', t('header.actions.converter')],
+                ['/compress', t('header.actions.compress')],
+                ['/resize', t('header.actions.resize')],
+              ] as const
+            ).map(([href, label]) => (
+              <Link
+                key={href}
+                href={href}
+                className="flex min-h-11 items-center rounded-lg px-3 text-sm font-medium hover:bg-violet-100 dark:hover:bg-violet-950"
+              >
+                {label}
+              </Link>
+            ))}
+          </div>
           <Link
             href="/formats"
             className="flex min-h-11 items-center rounded-lg px-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent sm:px-3 dark:text-zinc-300 dark:hover:bg-zinc-800"

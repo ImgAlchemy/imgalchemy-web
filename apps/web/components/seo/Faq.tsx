@@ -11,14 +11,14 @@ export function Faq({
       <h2 id="faq-title" className="text-xl font-semibold">
         {title}
       </h2>
-      <dl className="mt-4 flex flex-col gap-4">
+      <div className="mt-4 divide-y divide-zinc-200 dark:divide-zinc-700">
         {items.map(({ q, a }) => (
-          <div key={q}>
-            <dt className="font-medium">{q}</dt>
-            <dd className="mt-1 text-zinc-700 dark:text-zinc-300">{a}</dd>
-          </div>
+          <details key={q}>
+            <summary className="cursor-pointer py-4 font-semibold">{q}</summary>
+            <p className="pb-5 leading-relaxed text-zinc-700 dark:text-zinc-300">{a}</p>
+          </details>
         ))}
-      </dl>
+      </div>
     </section>
   );
 }

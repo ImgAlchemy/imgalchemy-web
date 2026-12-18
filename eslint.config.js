@@ -9,6 +9,7 @@ export default [
       '**/out/',
       '**/dist/',
       '**/coverage/',
+      'apps/web/test-results/',
       '**/next-env.d.ts',
     ],
   },
