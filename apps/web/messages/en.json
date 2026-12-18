@@ -344,6 +344,7 @@
       "title": "Target size per image",
       "custom": "Other (KB)",
       "hint": "Each image gets the best quality that fits. Works with JPG, WebP and AVIF.",
+      "invalid": "Enter a whole number from 1 to {max, number} KB. The target is still {current}.",
       "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
     }
   }

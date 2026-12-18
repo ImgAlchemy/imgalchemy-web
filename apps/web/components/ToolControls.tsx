@@ -1,7 +1,7 @@
 'use client';
 
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 
 import { formatBytes } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
@@ -27,6 +27,7 @@ const DEFAULT_RESIZE: ResizeSpec = {
   withoutEnlargement: true,
 };
 const DEFAULT_KB = 200;
+const MAX_KB = 100_000;
 const RESIZE_KEY = 'imgalchemy:resize';
 const COMPRESS_KEY = 'imgalchemy:compressKb';
 
@@ -188,19 +189,23 @@ function CompressControls() {
   const setTransform = useQueue((s) => s.setTransform);
   const target = useQueue(targetFor);
   const maxBytes = useQueue((s) => s.transform.maxBytes);
+  // Keep incomplete edits out of the conversion queue and local storage.
+  const [draft, setDraft] = useState<string | null>(null);
   const kb = maxBytes ? Math.round(maxBytes / 1000) : DEFAULT_KB;
 
   useEffect(() => {
     const stored = readJson<number>(COMPRESS_KEY);
-    const value = typeof stored === 'number' && stored >= 1 ? Math.round(stored) : DEFAULT_KB;
+    const value =
+      typeof stored === 'number' && Number.isInteger(stored) && stored >= 1 && stored <= MAX_KB
+        ? stored
+        : DEFAULT_KB;
     setTransform({ maxBytes: value * 1000 });
   }, [setTransform]);
 
   const apply = (value: number) => {
-    if (!Number.isFinite(value) || value < 1) return;
-    const clean = Math.min(100_000, Math.round(value));
-    setTransform({ maxBytes: clean * 1000 });
-    writeJson(COMPRESS_KEY, clean);
+    setDraft(null);
+    setTransform({ maxBytes: value * 1000 });
+    writeJson(COMPRESS_KEY, value);
   };
 
   return (
@@ -227,13 +232,28 @@ function CompressControls() {
             type="number"
             inputMode="numeric"
             min={1}
-            max={100000}
-            value={kb}
-            onChange={(e) => apply(Number(e.target.value))}
+            max={MAX_KB}
+            required
+            value={draft ?? kb}
+            aria-invalid={draft !== null}
+            aria-describedby={draft !== null ? `${id}-error` : undefined}
+            onChange={({ currentTarget }) => {
+              if (currentTarget.validity.valid) apply(currentTarget.valueAsNumber);
+              else setDraft(currentTarget.value);
+            }}
+            onBlur={() => setDraft(null)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' || event.key === 'Enter') setDraft(null);
+            }}
             className={`${fieldClass} w-28 tabular-nums`}
           />
         </div>
       </div>
+      {draft !== null && (
+        <p id={`${id}-error`} role="status" className="text-sm text-amber-900 dark:text-amber-200">
+          {t('tools.compress.invalid', { max: MAX_KB, current: formatBytes(kb * 1000, locale) })}
+        </p>
+      )}
       <p className="text-xs text-zinc-600 dark:text-zinc-400">
         {LOSSY.has(target) ? t('tools.compress.hint') : t('tools.compress.notLossy')}
       </p>

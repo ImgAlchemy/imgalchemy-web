@@ -344,6 +344,7 @@
       "title": "Tamaño objetivo por imagen",
       "custom": "Otro (KB)",
       "hint": "Cada imagen recibe la mejor calidad que cabe en ese tamaño. Funciona con JPG, WebP y AVIF.",
+      "invalid": "Introduce un número entero entre 1 y {max, number} KB. El objetivo sigue siendo {current}.",
       "notLossy": "Este formato no tiene calidad que bajar: elige JPG, WebP o AVIF abajo para apuntar a un tamaño."
     }
   }
