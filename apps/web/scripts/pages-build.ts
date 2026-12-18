@@ -9,7 +9,7 @@
  * - _routes.json runs the language Function (functions/_middleware.ts) on unprefixed pages only.
  * Run by `pnpm build`, after `next build`.
  */
-import { cp, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { cp, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -54,6 +54,7 @@ await writeFile(
   path.join(out, '_headers'),
   [
     rule('/*', pageHeaders()),
+    rule('/sw.js', [{ key: 'Cache-Control', value: 'no-cache' }]),
     // The pages.dev addresses serve the same site: only imgalchemy.com may be indexed.
     rule('https://:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
     rule('https://:version.:project.pages.dev/*', [{ key: 'X-Robots-Tag', value: 'noindex' }]),
@@ -85,6 +86,8 @@ await writeFile(
       include: ['/*'],
       exclude: [
         '/_next/*',
+        '/sw.js',
+        '/share',
         '/og/*',
         '/icons/*',
         ...LOCALE_CODES.filter((l) => l !== DEFAULT_LOCALE).flatMap((l) => [`/${l}`, `/${l}/*`]),
@@ -97,3 +100,20 @@ await writeFile(
 );
 
 process.stdout.write('pages-build: out/ is ready for Cloudflare Pages.\n');
+
+// Cache the converter shell before the first offline launch. Codecs stay on demand.
+const html = await readFile(path.join(out, 'index.html'), 'utf8');
+const shell = [
+  ...new Set(
+    ['/', ...html.matchAll(/\b(?:src|href)="(\/_next\/static\/[^"]+)"/g)].map((entry) =>
+      typeof entry === 'string' ? entry : entry[1],
+    ),
+  ),
+];
+const worker = await readFile(path.join(root, 'scripts/offline.js'), 'utf8');
+await writeFile(
+  path.join(out, 'sw.js'),
+  worker
+    .replace('BUILD_ID', (await readFile(path.join(root, '.next/BUILD_ID'), 'utf8')).trim())
+    .replace(/['"]SHELL['"]/, JSON.stringify(shell).slice(1, -1)),
+);
