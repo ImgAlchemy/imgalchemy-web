@@ -8,6 +8,7 @@ export const inter = Inter({
 });
 
 export const jetbrainsMono = JetBrains_Mono({
+  preload: false,
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
   display: 'swap',

@@ -3,6 +3,7 @@ import type { FormatId } from '@imgalchemy/formats';
 import { DropZone } from './DropZone.tsx';
 import { FileQueue } from './FileQueue.tsx';
 import { PresetTarget } from './PresetTarget.tsx';
+import { Prints } from './Prints.tsx';
 import { RejectedNotice } from './RejectedNotice.tsx';
 import { type Tool, ToolControls } from './ToolControls.tsx';
 
@@ -22,7 +23,9 @@ export function Converter({
     <div className="flex w-full flex-col items-center gap-5">
       {target && <PresetTarget format={target} />}
       {tool && <ToolControls tool={tool} />}
-      <DropZone where={where} />
+      <DropZone where={where}>
+        <Prints />
+      </DropZone>
       <RejectedNotice />
       <FileQueue />
     </div>

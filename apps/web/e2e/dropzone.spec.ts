@@ -152,3 +152,22 @@ test.describe('French', () => {
     await expect(page.getByText('1 200 × 900').or(page.getByText('1 200 × 900'))).toBeVisible();
   });
 });
+
+test('keyboard reveals formats and the picker stays usable after adding a file', async ({
+  page,
+}) => {
+  const zone = page.getByRole('region', { name: 'Drop your images here' });
+  const formats = zone.locator('summary');
+  await formats.focus();
+  await page.keyboard.press('Enter');
+  await expect(zone.getByText(/^Accepted:/)).toBeVisible();
+  const height = await zone.evaluate((element) => element.clientHeight);
+  await page.getByTestId('file-input').setInputFiles({
+    name: 'sky.png',
+    mimeType: 'image/png',
+    buffer: await makeImage(page, 'image/png', 24, 24),
+  });
+  await expect(zone).toHaveAttribute('data-compact', 'true');
+  expect(await zone.evaluate((element) => element.clientHeight)).toBeLessThan(height);
+  await expect(zone.getByRole('button', { name: 'Choose images' })).toBeEnabled();
+});

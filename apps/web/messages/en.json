@@ -8,6 +8,7 @@
   },
   "header": {
     "home": "ImgAlchemy home",
+    "actions": { "converter": "Convert", "compress": "Compress", "resize": "Resize" },
     "nav": {
       "label": "Main",
       "tools": "Tools",
@@ -41,8 +42,8 @@
   },
   "home": {
     "hero": {
-      "title": "Turn any image into any format",
-      "subtitle": "Convert HEIC, WebP, AVIF, PNG, JPG and more. Your files never leave your device.",
+      "title": "Image converter",
+      "subtitle": "Convert one image or a batch of HEIC, WebP, AVIF, PNG or JPG files.",
       "free": "Free · No sign-up · No ads"
     }
   },
@@ -67,7 +68,6 @@
   "dropzone": {
     "title": "Drop your images here",
     "dropping": "Drop to add your images",
-    "or": "or",
     "choose": "Choose images",
     "chooseFolder": "Choose a folder",
     "paste": "You can also paste an image with {shortcut}.",
@@ -205,6 +205,7 @@
     "compare": "How do {from} and {to} compare?",
     "faq": "Frequently asked questions",
     "related": "Related conversions",
+    "moreConversions": "More conversions",
     "popular": "Popular conversions",
     "updated": "Last updated: {date}",
     "pairLink": "{from} to {to}",

@@ -22,8 +22,8 @@ export function Section({
 
 /** Pills linking to other SEO pages. */
 export function LinkGrid({ children }: { children: ReactNode }) {
-  return <ul className="flex flex-wrap gap-2">{children}</ul>;
+  return <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">{children}</ul>;
 }
 
 export const pillClass =
-  'inline-flex min-h-11 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-800';
+  'flex h-full min-h-11 justify-center text-center bg-white dark:bg-zinc-900 dark:hover:text-violet-300 items-center rounded-lg border border-zinc-200 px-3 text-sm font-medium hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-800';

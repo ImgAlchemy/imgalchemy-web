@@ -8,6 +8,7 @@
   },
   "header": {
     "home": "الصفحة الرئيسية لـ ImgAlchemy",
+    "actions": { "converter": "تحويل", "compress": "ضغط", "resize": "تغيير الحجم" },
     "nav": {
       "label": "القائمة الرئيسية",
       "tools": "الأدوات",
@@ -41,8 +42,8 @@
   },
   "home": {
     "hero": {
-      "title": "حوّل أي صورة إلى أي صيغة",
-      "subtitle": "HEIC وWebP وAVIF وPNG وJPG وغيرها. ملفاتك لا تغادر جهازك أبدًا.",
+      "title": "محوّل الصور",
+      "subtitle": "حوّل صورة واحدة أو مجموعة من ملفات HEIC وWebP وAVIF وPNG وJPG.",
       "free": "مجاني · بدون تسجيل · بدون إعلانات"
     }
   },
@@ -67,7 +68,6 @@
   "dropzone": {
     "title": "أفلت صورك هنا",
     "dropping": "أفلت لإضافة صورك",
-    "or": "أو",
     "choose": "اختر الصور",
     "chooseFolder": "اختر مجلدًا",
     "paste": "يمكنك أيضًا لصق صورة باستخدام {shortcut}.",
@@ -205,6 +205,7 @@
     "compare": "ما الفرق بين {from} و{to}؟",
     "faq": "الأسئلة الشائعة",
     "related": "تحويلات ذات صلة",
+    "moreConversions": "تحويلات أخرى",
     "popular": "التحويلات الأكثر استخدامًا",
     "updated": "آخر تحديث: {date}",
     "pairLink": "{from} إلى {to}",
