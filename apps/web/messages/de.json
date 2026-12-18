@@ -48,6 +48,10 @@
     }
   },
   "formats": {
+    "search": "Name oder Dateiendung",
+    "clear": "Suche löschen",
+    "results": "Angezeigte Formate: {count} von {total}",
+    "empty": "Keine Treffer. Versuche einen anderen Namen oder eine andere Dateiendung.",
     "title": "Unterstützte Formate",
     "intro": "Alle Formate, die ImgAlchemy lesen und schreiben kann. Die meisten Umwandlungen laufen auf deinem Gerät; einige wenige brauchen unseren sicheren Server, der deine Dateien innerhalb von 1 Stunde löscht.",
     "format": "Format",

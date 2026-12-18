@@ -48,6 +48,10 @@
     }
   },
   "formats": {
+    "search": "Nom ou extension",
+    "clear": "Effacer la recherche",
+    "results": "Formats affichés : {count} sur {total}",
+    "empty": "Aucun résultat. Essayez un autre nom ou une autre extension.",
     "title": "Formats pris en charge",
     "intro": "Tous les formats qu'ImgAlchemy sait lire et écrire. La plupart des conversions se font sur votre appareil ; quelques-unes passent par notre serveur sécurisé, qui supprime vos fichiers sous 1 heure.",
     "format": "Format",

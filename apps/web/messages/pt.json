@@ -48,6 +48,10 @@
     }
   },
   "formats": {
+    "search": "Nome ou extensão",
+    "clear": "Limpar pesquisa",
+    "results": "Formatos exibidos: {count} de {total}",
+    "empty": "Nenhum resultado. Tente outro nome ou extensão.",
     "title": "Formatos compatíveis",
     "intro": "Todos os formatos que o ImgAlchemy lê e grava. A maioria das conversões acontece no seu dispositivo; algumas usam nosso servidor seguro, que apaga seus arquivos em até 1 hora.",
     "format": "Formato",

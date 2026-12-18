@@ -48,6 +48,10 @@
     }
   },
   "formats": {
+    "search": "Name or extension",
+    "clear": "Clear search",
+    "results": "Formats shown: {count} of {total}",
+    "empty": "No matches. Try another name or extension.",
     "title": "Supported formats",
     "intro": "Every format ImgAlchemy can read and write. Most conversions happen on your device; a few need our secure server, which deletes your files within 1 hour.",
     "format": "Format",
