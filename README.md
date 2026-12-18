@@ -37,7 +37,9 @@ German, Portuguese and Arabic.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
   [resize](https://imgalchemy.com/resize) with presets for Instagram, Full HD and 4K.
 - **Downloads**: compare total sizes before and after conversion, then download individual
-  results or a ZIP of the files that are ready, with optional renaming.
+  results or a ZIP of the files that are ready.
+- **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom
+  pattern. Preview up to three output names, including duplicate suffixes, without reconverting.
 - **Clean files**: location, camera details and other metadata are removed.
 - **Six languages**, right-to-left Arabic included, light and dark themes, keyboard navigation
   and WCAG 2.2 AA checks.

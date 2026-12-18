@@ -518,6 +518,12 @@ describe('downloads', () => {
       'photo-1.webp',
       'Photo-2.webp',
     ]);
+    // A preview stops after successful outputs, even if an earlier input is still pending.
+    expect([...downloadNames(items, '{name}.{ext}', 2).values()]).toEqual([
+      'photo.webp',
+      'photo-1.webp',
+    ]);
+    expect([...downloadNames(items, 'img-{n}', 2).values()]).toEqual(['img-1.webp', 'img-3.webp']);
     // {n} is the position in the whole list (the TIFF is 2nd).
     expect([...downloadNames(items, 'img-{n}').values()]).toEqual([
       'img-1.webp',
