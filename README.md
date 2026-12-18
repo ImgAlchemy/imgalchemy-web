@@ -42,7 +42,8 @@ German, Portuguese and Arabic.
   results or a ZIP of the files that are ready.
 - **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom
   pattern. Preview up to three output names, including duplicate suffixes, without reconverting.
-- **Clean files**: location, camera details and other metadata are removed.
+- **Clean files**: location, camera details and other metadata are removed by default. You can
+  choose to keep the capture date, or everything except the location, which has its own checkbox.
 - **Six languages**, right-to-left Arabic included, light and dark themes, keyboard navigation
   and WCAG 2.2 AA checks.
 - **Guides**: conversion pages (such as [HEIC to JPG](https://imgalchemy.com/heic-to-jpg)) and

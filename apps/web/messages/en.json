@@ -173,12 +173,31 @@
       "timeout": "The conversion took too long. Try a smaller file.",
       "soon": "Converting {from} to {to} is coming soon."
     },
-    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller."
+    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller.",
+    "kept": {
+      "list": "Kept: {details}",
+      "nothing": "The original has no such details to keep.",
+      "date": "capture date",
+      "camera": "camera details",
+      "text": "title and author",
+      "location": "location"
+    }
   },
   "settings": {
     "title": "{format} settings",
     "close": "Close settings",
-    "metadata": "Location, camera details and other metadata are always removed.",
+    "metadata": {
+      "title": "Metadata",
+      "none": "Remove everything",
+      "noneHint": "No date, camera details or location in the converted files. Best for sharing.",
+      "date": "Keep the date and orientation",
+      "dateHint": "Your gallery keeps sorting the photos by the day they were taken.",
+      "all": "Keep everything except the location",
+      "allHint": "Date, camera and settings, title, author and copyright.",
+      "location": "Keep the location too",
+      "locationWarning": "Anyone who gets the file can see where the photo was taken, such as your home.",
+      "unsupported": "{format} files have no standard place for metadata: everything is removed."
+    },
     "rename": "File names",
     "renameHint": "{name} = original name, {ext} = new extension, {n} = position in the list.",
     "originalName": "Original name",
@@ -194,7 +213,10 @@
       "whiteBackground": "White background",
       "blackBackground": "Black background",
       "background": "Background {color}",
-      "noMetadata": "No metadata"
+      "noMetadata": "No metadata",
+      "keepDate": "Date kept",
+      "keepAll": "Metadata kept, no location",
+      "keepLocation": "Metadata and location kept"
     }
   },
   "options": {
