@@ -127,7 +127,7 @@ const fr: LegalContent = {
     privacy: {
       0: [
         'Toutes les conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Il n’y a aucun envoi, donc rien à stocker, à regarder ni à supprimer de notre côté.',
-        'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
+        'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti par défaut. Dans les réglages, vous pouvez choisir de garder la date de prise de vue, ou toutes les informations sauf la localisation ; celle-ci n’est gardée que si vous cochez une case à part. Cela se passe aussi sur votre appareil.',
         'Si vous ajoutez une image depuis un lien, votre navigateur la télécharge directement depuis le site qui l’héberge. Ce site voit la requête, avec votre adresse IP, comme si vous y aviez ouvert l’image ; nous ne lui envoyons aucun cookie et ne lui indiquons pas la page d’où vous venez. Ni le lien ni l’image ne nous parviennent.',
         'Certains formats demandent plus que ce qu’un navigateur sait faire (RAW d’appareil photo, PSD, PDF, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
       ],

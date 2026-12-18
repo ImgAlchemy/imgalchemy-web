@@ -173,12 +173,31 @@
       "timeout": "A conversão demorou demais. Tente com um arquivo menor.",
       "soon": "A conversão de {from} em {to} chega em breve."
     },
-    "targetMissed": "Ainda acima do tamanho desejado, mesmo na qualidade mínima: escolha um tamanho maior ou reduza as dimensões da imagem."
+    "targetMissed": "Ainda acima do tamanho desejado, mesmo na qualidade mínima: escolha um tamanho maior ou reduza as dimensões da imagem.",
+    "kept": {
+      "list": "Mantido: {details}",
+      "nothing": "O original não tem nenhum desses dados.",
+      "date": "data da foto",
+      "camera": "dados da câmera",
+      "text": "título e autor",
+      "location": "localização"
+    }
   },
   "settings": {
     "title": "Configurações de {format}",
     "close": "Fechar configurações",
-    "metadata": "Localização, dados da câmera e outros metadados são sempre removidos.",
+    "metadata": {
+      "title": "Metadados",
+      "none": "Remover tudo",
+      "noneHint": "Sem data, dados da câmera ou localização nos arquivos convertidos. Melhor para compartilhar.",
+      "date": "Manter a data e a orientação",
+      "dateHint": "Sua galeria continua ordenando as fotos pelo dia em que foram tiradas.",
+      "all": "Manter tudo, menos a localização",
+      "allHint": "Data, câmera e ajustes, título, autor e direitos autorais.",
+      "location": "Manter também a localização",
+      "locationWarning": "Qualquer pessoa que receber o arquivo poderá ver onde a foto foi tirada, por exemplo, na sua casa.",
+      "unsupported": "Arquivos {format} não têm um lugar padrão para metadados: tudo é removido."
+    },
     "rename": "Nomes dos arquivos",
     "renameHint": "{name} = nome original, {ext} = nova extensão, {n} = posição na lista.",
     "originalName": "Nome original",
@@ -194,7 +213,10 @@
       "whiteBackground": "Fundo branco",
       "blackBackground": "Fundo preto",
       "background": "Fundo {color}",
-      "noMetadata": "Sem metadados"
+      "noMetadata": "Sem metadados",
+      "keepDate": "Data mantida",
+      "keepAll": "Metadados mantidos, sem localização",
+      "keepLocation": "Metadados e localização mantidos"
     }
   },
   "options": {
@@ -358,6 +380,8 @@
         "cover": "Cortar para preencher",
         "fill": "Esticar"
       },
+      "swap": "Trocar largura e altura",
+      "preview": "Primeira imagem após redimensionar",
       "noEnlarge": "Não ampliar imagens menores",
       "hint": "Deixe a largura ou a altura em branco para manter as proporções. Escolha o formato de saída abaixo."
     },
@@ -365,6 +389,7 @@
       "title": "Tamanho desejado por imagem",
       "custom": "Outro (KB)",
       "hint": "Cada imagem recebe a melhor qualidade que cabe nesse tamanho. Funciona com JPG, WebP e AVIF.",
+      "invalid": "Digite um número inteiro de 1 a {max, number} KB. A meta continua em {current}.",
       "notLossy": "Este formato não tem qualidade para reduzir: escolha JPG, WebP ou AVIF abaixo para mirar em um tamanho."
     }
   }

@@ -28,7 +28,7 @@ export const home: SeoContent['home'] = {
     },
     {
       q: 'Was passiert mit Standort und Kameradaten meiner Fotos?',
-      a: 'Sie werden entfernt. Umgewandelte Dateien enthalten weder Standort noch Kameramodell oder andere Metadaten, du kannst sie also unbesorgter teilen.',
+      a: 'Sie werden standardmäßig entfernt, du kannst umgewandelte Dateien also unbesorgter teilen. In den Einstellungen kannst du das Aufnahmedatum behalten oder alle Angaben außer dem Standort, der ein eigenes Kästchen hat.',
     },
   ],
 };
