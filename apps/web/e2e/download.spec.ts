@@ -52,7 +52,7 @@ test('downloads 100 converted files as one ZIP', async ({ page }) => {
   test.slow();
   const names = Array.from({ length: 100 }, (_, i) => `photo-${i + 1}.png`);
   await pickPngs(page, names, 48, 32);
-  await expect(page.getByRole('button', { name: 'All converted' })).toBeVisible({
+  await expect(page.getByRole('status').filter({ hasText: 'All converted' })).toBeVisible({
     timeout: 120_000,
   });
 

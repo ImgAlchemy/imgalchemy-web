@@ -2,11 +2,12 @@
 
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { Download, FileText, LoaderCircle } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { zipName } from '@/lib/naming.ts';
+import { formatBytes } from '@/lib/format.ts';
+import { sizeChange, zipName } from '@/lib/naming.ts';
 import { type QueueItem, downloadNames, hasUnsavedWork, useQueue } from '@/lib/store.ts';
 
 import { CloudNotice } from './CloudNotice.tsx';
@@ -42,20 +43,17 @@ export function QueueBody() {
         <h2 id="queue-title" className="text-base font-semibold whitespace-nowrap">
           {t('queue.title', { count: items.length })}
         </h2>
-        <div className="flex flex-wrap items-center justify-end gap-1">
-          {names.size >= 2 && allPdf(items) && <DownloadOnePdf items={items} names={names} />}
-          {names.size >= 2 && <DownloadAll items={items} names={names} />}
-          <button
-            type="button"
-            onClick={clear}
-            className="min-h-11 rounded-lg px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:bg-zinc-800"
-          >
-            {t('queue.clear')}
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={clear}
+          className="min-h-11 rounded-lg px-3 text-sm font-medium text-zinc-700 hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-300 dark:hover:bg-zinc-800"
+        >
+          {t('queue.clear')}
+        </button>
       </div>
       <ConvertBar />
       <CloudNotice />
+      {names.size >= 2 && <BatchDownloads items={items} names={names} />}
       {items.length > MANY_FILES && (
         <p className="mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:bg-amber-950 dark:text-amber-100">
           {t('queue.manyFiles', { count: items.length })}
@@ -71,6 +69,65 @@ export function QueueBody() {
 }
 
 type ListProps = { items: QueueItem[]; names: ReadonlyMap<string, string> };
+
+/** Compare only the files available for download, before ZIP or PDF packaging. */
+function BatchDownloads({ items, names }: ListProps) {
+  const t = useTranslations();
+  const locale = useLocale();
+  let before = 0;
+  let after = 0;
+  for (const item of items) {
+    if (item.conversion.status !== 'done' || !names.has(item.id)) continue;
+    before += item.file.size;
+    after += item.conversion.size;
+  }
+  const change = sizeChange(before, after);
+  const percent = new Intl.NumberFormat(locale, { style: 'percent' }).format(
+    Math.abs(change) / 100,
+  );
+  return (
+    <div
+      role="group"
+      aria-label={t('queue.results')}
+      className="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-(--radius-card) border border-violet-200 bg-violet-50 p-3 dark:border-violet-900 dark:bg-violet-950/40"
+    >
+      <div className="text-sm tabular-nums">
+        <p className="font-semibold">
+          {names.size === items.length ? (
+            <span role="status" className="text-emerald-800 dark:text-emerald-300">
+              {t('convert.allDone')}
+            </span>
+          ) : (
+            t('convert.progress', { done: names.size, total: items.length })
+          )}
+        </p>
+        <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-zinc-700 dark:text-zinc-300">
+          <span>
+            {t('queue.original')} <bdi>{formatBytes(before, locale)}</bdi>
+          </span>
+          <span>
+            {t('queue.output')} <bdi>{formatBytes(after, locale)}</bdi>
+          </span>
+          {change !== 0 && (
+            <span
+              className={
+                change < 0
+                  ? 'font-semibold text-emerald-800 dark:text-emerald-300'
+                  : 'font-semibold text-amber-900 dark:text-amber-200'
+              }
+            >
+              {change < 0 ? t('status.smaller', { percent }) : t('status.larger', { percent })}
+            </span>
+          )}
+        </p>
+      </div>
+      <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row sm:flex-wrap">
+        <DownloadAll items={items} names={names} />
+        {allPdf(items) && <DownloadOnePdf items={items} names={names} />}
+      </div>
+    </div>
+  );
+}
 
 /** "Download all (ZIP)", shown from 2 converted files (spec §5.1.7). */
 function DownloadAll({ items, names }: ListProps) {
@@ -109,14 +166,18 @@ function DownloadAll({ items, names }: ListProps) {
         type="button"
         onClick={() => void download()}
         disabled={state === 'zipping'}
-        className="flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold whitespace-nowrap text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
+        className="flex min-h-11 items-center justify-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70"
       >
         {state === 'zipping' ? (
-          <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+          <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
         ) : (
           <Download className="size-4" aria-hidden="true" />
         )}
-        {t('queue.downloadAll')}
+        {state === 'zipping'
+          ? t('queue.zipping')
+          : names.size === items.length
+            ? t('queue.downloadAll')
+            : t('queue.downloadReady', { count: names.size })}
       </button>
     </>
   );
@@ -181,14 +242,14 @@ function DownloadOnePdf({ items, names }: ListProps) {
         type="button"
         onClick={() => void download()}
         disabled={state === 'merging'}
-        className="flex min-h-11 items-center gap-2 rounded-lg px-3 text-sm font-semibold whitespace-nowrap text-violet-800 ring-1 ring-violet-300 ring-inset hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70 dark:text-violet-200 dark:ring-violet-700 dark:hover:bg-violet-950"
+        className="flex min-h-11 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold text-violet-800 ring-1 ring-violet-300 ring-inset hover:bg-violet-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-wait disabled:opacity-70 dark:text-violet-200 dark:ring-violet-700 dark:hover:bg-violet-950"
       >
         {state === 'merging' ? (
-          <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+          <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
         ) : (
           <FileText className="size-4" aria-hidden="true" />
         )}
-        {t('queue.downloadOnePdf')}
+        {state === 'merging' ? t('queue.merging') : t('queue.downloadOnePdf')}
       </button>
     </>
   );

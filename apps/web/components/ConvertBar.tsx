@@ -107,7 +107,7 @@ export function ConvertBar() {
               onClick={cancel}
               className="flex min-h-11 items-center gap-2 rounded-lg border border-zinc-300 px-4 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:bg-zinc-800"
             >
-              <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
               {t('convert.cancel')}
             </button>
           ) : todo > 0 && (!autoConvert || stopped > 0) ? (
@@ -119,14 +119,13 @@ export function ConvertBar() {
               {t('convert.button', { count: todo })}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </button>
-          ) : todo === 0 ? (
-            <button
-              type="button"
-              disabled
-              className="flex min-h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white opacity-60"
+          ) : items.length === 1 && done === 1 ? (
+            <p
+              role="status"
+              className="text-sm font-semibold text-emerald-800 dark:text-emerald-300"
             >
               {t('convert.allDone')}
-            </button>
+            </p>
           ) : null}
         </div>
       </div>
