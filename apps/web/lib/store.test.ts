@@ -577,6 +577,43 @@ describe('downloads', () => {
   });
 });
 
+describe('settings of one file', () => {
+  it('converts that file again, alone, with its own quality', async () => {
+    await addPngs(2);
+    useQueue.getState().convertNew();
+    await settle();
+    for (const call of calls) call.finish();
+    await idle();
+    const [first] = useQueue.getState().items;
+    if (!first) throw new Error('item missing');
+
+    useQueue.getState().setItemOption(first.id, 'quality', 30);
+    expect(statuses()).toEqual(['queued', 'done']);
+    await settle();
+    expect(calls).toHaveLength(3);
+    expect(calls[2]?.options.quality).toBe(30);
+    // Another change while it runs replaces it.
+    useQueue.getState().setItemOption(first.id, 'quality', 40);
+    expect(calls[2]?.signal.aborted).toBe(true);
+    await vi.waitFor(() => expect(calls).toHaveLength(4));
+    expect(calls[3]?.options.quality).toBe(40);
+    calls[3]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done', 'done']);
+    expect(useQueue.getState().settings).toEqual({});
+  });
+
+  it('gives way to a later choice for every file', async () => {
+    await addPngs(1);
+    const id = useQueue.getState().items[0]?.id ?? '';
+    useQueue.getState().setItemOption(id, 'quality', 30);
+    useQueue.getState().setItemOption(id, 'nope', 1);
+    expect(useQueue.getState().items[0]?.overrides).toEqual({ webp: { quality: 30 } });
+    useQueue.getState().setOption('webp', 'quality', 70);
+    expect(useQueue.getState().items[0]?.overrides).toEqual({ webp: {} });
+  });
+});
+
 describe('metadata to keep', () => {
   const png = () => new File([PNG], 'photo.png', { type: 'image/png' });
 

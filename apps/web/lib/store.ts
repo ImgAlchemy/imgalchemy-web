@@ -18,6 +18,7 @@ import {
   sanitizeMetadata,
   sanitizeSettings,
   sanitizeValue,
+  valueOf,
   visibleOptions,
 } from './settings.ts';
 
@@ -108,6 +109,8 @@ export interface QueueItem {
   conversion: Conversion;
   /** The current result was downloaded (alone or in a ZIP): no leave-page warning for it. */
   downloaded: boolean;
+  /** Settings changed for this file alone (comparison view), over those of its output format. */
+  overrides?: Settings;
   /** Where it is converted, once known (badge "On your device" / "Secure cloud"). */
   where: 'device' | 'cloud' | null;
 }
@@ -161,6 +164,8 @@ export interface QueueState {
   setTransform: (transform: Partial<Transform>) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
+  /** Changes one option of the current output format for one file, and converts it again. */
+  setItemOption: (id: string, key: string, value: OptionValue) => void;
   setMetadata: (patch: Partial<MetadataSetting>) => void;
   setAutoConvert: (on: boolean) => void;
   setRename: (pattern: string) => void;
@@ -190,6 +195,19 @@ const revoke = (url: string | null) => {
 
 const outputUrl = (item: QueueItem) =>
   item.conversion.status === 'done' ? item.conversion.url : null;
+
+/** The settings of a format as they apply to this file. */
+export const settingsOf = (item: QueueItem, format: FormatId, settings: Settings) => ({
+  ...settings[format],
+  ...item.overrides?.[format],
+});
+
+/** The file without its own value for this option (or for the whole format). */
+function withoutOverride(item: QueueItem, format: FormatId, key?: string): QueueItem {
+  if (!item.overrides?.[format]) return item;
+  const own = Object.entries(item.overrides[format]).filter(([k]) => key && k !== key);
+  return { ...item, overrides: { ...item.overrides, [format]: Object.fromEntries(own) } };
+}
 
 const LAST_TARGET_KEY = 'imgalchemy:target';
 const SETTINGS_KEY = 'imgalchemy:settings';
@@ -393,7 +411,7 @@ export const useQueue = create<QueueState>()((set, get) => {
     const { resize, maxBytes } = get().transform;
     const { metadata } = get();
     const options = {
-      ...optionsFor(to, get().settings[to]),
+      ...optionsFor(to, settingsOf(item, to, get().settings)),
       ...(resize ? { resize } : {}),
       ...(maxBytes ? { maxBytes } : {}),
       ...(metadata.keep !== 'none' && METADATA_OUTPUTS.has(to) ? { metadata } : {}),
@@ -701,6 +719,8 @@ export const useQueue = create<QueueState>()((set, get) => {
       const clean = def ? sanitizeValue(def, value) : undefined;
       if (clean === undefined || get().settings[format]?.[key] === clean) return;
       set((s) => ({
+        // A choice for every file replaces the ones made file by file.
+        items: s.items.map((i) => withoutOverride(i, format, key)),
         settings: { ...s.settings, [format]: { ...s.settings[format], [key]: clean } },
       }));
       saveSettings(get());
@@ -710,12 +730,29 @@ export const useQueue = create<QueueState>()((set, get) => {
     resetOptions: (format) => {
       if (!get().settings[format]) return;
       set((s) => ({
+        items: s.items.map((i) => withoutOverride(i, format)),
         settings: Object.fromEntries(
           Object.entries(s.settings).filter(([id]) => id !== format),
         ) as Settings,
       }));
       saveSettings(get());
       if (format === targetFor(get())) invalidate();
+    },
+
+    setItemOption: (id, key, value) => {
+      const to = targetFor(get());
+      const item = get().items.find((i) => i.id === id);
+      const def = visibleOptions(to).find((d) => d.key === key);
+      const clean = def ? sanitizeValue(def, value) : undefined;
+      if (!item || !def || clean === undefined) return;
+      if (valueOf(def, settingsOf(item, to, get().settings)) === clean) return;
+      abortRunning([id]);
+      revoke(outputUrl(item));
+      setItem(id, {
+        overrides: { ...item.overrides, [to]: { ...item.overrides?.[to], [key]: clean } },
+        conversion: { status: 'queued' },
+      });
+      void run();
     },
 
     setMetadata: (patch) => {

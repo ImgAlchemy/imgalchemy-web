@@ -2,6 +2,7 @@
 
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import { Download, FileText, LoaderCircle } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useMemo, useRef, useState } from 'react';
 
@@ -14,11 +15,17 @@ import { CloudNotice } from './CloudNotice.tsx';
 import { ConvertBar } from './ConvertBar.tsx';
 import { FileCard } from './FileCard.tsx';
 
+const CompareView = dynamic(() => import('./CompareView.tsx').then((m) => m.CompareView), {
+  ssr: false,
+});
+
 /** Above this many files the list is virtualized (section 6.2). */
 const VIRTUALIZE_ABOVE = 50;
 /** Soft warning above this many files in one batch (section 10). */
 const MANY_FILES = 500;
-const ROW_HEIGHT = 88; // card (80) + gap (8)
+/** Before a row is measured: cards grow with their messages and on small screens. */
+const ROW_HEIGHT = 80;
+const ROW_GAP = 8;
 
 /** The queue itself: loaded once there are files (see FileQueue). */
 export function QueueBody() {
@@ -28,6 +35,16 @@ export function QueueBody() {
   const clear = useQueue((s) => s.clear);
   const names = useMemo(() => downloadNames(items, rename), [items, rename]);
   const unsaved = hasUnsavedWork(items);
+  const [comparing, setComparing] = useState<string | null>(null);
+  const compared = items.find((i) => i.id === comparing);
+  const closeComparison = () => {
+    setComparing(null);
+    // Back to where it was opened; the button is gone while the file converts again.
+    const target =
+      document.getElementById(`compare-${comparing}`) ??
+      document.getElementById(`card-${comparing}`);
+    target?.focus();
+  };
 
   // Spec §5.2: warn before leaving with files converting or results not downloaded.
   useEffect(() => {
@@ -60,15 +77,17 @@ export function QueueBody() {
         </p>
       )}
       {items.length > VIRTUALIZE_ABOVE ? (
-        <VirtualList items={items} names={names} />
+        <VirtualList items={items} names={names} onCompare={setComparing} />
       ) : (
-        <PlainList items={items} names={names} />
+        <PlainList items={items} names={names} onCompare={setComparing} />
       )}
+      {compared && <CompareView item={compared} onClose={closeComparison} />}
     </section>
   );
 }
 
 type ListProps = { items: QueueItem[]; names: ReadonlyMap<string, string> };
+type CardListProps = ListProps & { onCompare: (id: string) => void };
 
 /** Compare only the files available for download, before ZIP or PDF packaging. */
 function BatchDownloads({ items, names }: ListProps) {
@@ -255,19 +274,19 @@ function DownloadOnePdf({ items, names }: ListProps) {
   );
 }
 
-function PlainList({ items, names }: ListProps) {
+function PlainList({ items, names, onCompare }: CardListProps) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((item) => (
         <li key={item.id}>
-          <FileCard item={item} downloadName={names.get(item.id) ?? null} />
+          <FileCard item={item} downloadName={names.get(item.id) ?? null} onCompare={onCompare} />
         </li>
       ))}
     </ul>
   );
 }
 
-function VirtualList({ items, names }: ListProps) {
+function VirtualList({ items, names, onCompare }: CardListProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [offset, setOffset] = useState(0);
 
@@ -282,6 +301,7 @@ function VirtualList({ items, names }: ListProps) {
   const virtualizer = useWindowVirtualizer({
     count: items.length,
     estimateSize: () => ROW_HEIGHT,
+    gap: ROW_GAP,
     overscan: 8,
     scrollMargin: offset,
   });
@@ -294,6 +314,7 @@ function VirtualList({ items, names }: ListProps) {
         return (
           <li
             key={item.id}
+            ref={virtualizer.measureElement}
             data-index={row.index}
             // Only visible rows are in the DOM: tell assistive tech the real list size.
             aria-setsize={items.length}
@@ -301,7 +322,7 @@ function VirtualList({ items, names }: ListProps) {
             className="absolute inset-x-0 top-0"
             style={{ transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)` }}
           >
-            <FileCard item={item} downloadName={names.get(item.id) ?? null} />
+            <FileCard item={item} downloadName={names.get(item.id) ?? null} onCompare={onCompare} />
           </li>
         );
       })}
