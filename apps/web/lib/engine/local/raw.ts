@@ -36,8 +36,8 @@ const SENSOR_DATA = new Set([32803, 34892]);
 
 /** Below one megapixel it may only be a thumbnail: look for a larger JPEG elsewhere in the file. */
 const THUMBNAIL_PIXELS = 1_000_000;
-/** Smallest JPEG worth finding outside the documented places. */
-const SCAN_MIN_PIXELS = 640 * 480;
+/** Smaller than any preview: a JPEG header made up by chance. */
+const SCAN_MIN_PIXELS = 32 * 32;
 /** A file can't send us around in circles. */
 const MAX_IFDS = 32;
 

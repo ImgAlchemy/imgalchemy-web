@@ -123,7 +123,10 @@
     "retryShort": "Retry",
     "badgeDevice": "On your device",
     "badgeCloud": "Secure cloud",
-    "deleteFromServer": "Delete {name} from our server now"
+    "deleteFromServer": "Delete {name} from our server now",
+    "compare": "Compare {name} with the original",
+    "compareShort": "Compare",
+    "ownQuality": "Quality {quality}, for this file only."
   },
   "rejected": {
     "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
@@ -343,6 +346,27 @@
     "more": "Privacy policy",
     "label": "Cookie consent"
   },
+  "studio": {
+    "next": "Save PNG and process next image",
+    "keyboard": "Keyboard brush",
+    "cut": "Remove background",
+    "up": "Upscale image",
+    "cutInfo": "Cut out a subject locally and refine its edges with a brush.",
+    "upInfo": "Enlarge photos and illustrations by 2× or 4× on your device.",
+    "model": "Model",
+    "photo": "Photo",
+    "art": "Illustration",
+    "load": "On first use, download the model ({size} MB) and runtime (about {runtime} MB). Images stay on this device.",
+    "time": "Estimated time ≈ {seconds} s, depending on your device.",
+    "working": "Processing",
+    "limit": "Output limit is 8,000 px per side and 32 megapixels.",
+    "failed": "Processing failed. Check your connection or try a smaller JPEG, PNG or WebP to reduce memory use.",
+    "erase": "Erase",
+    "restore": "Restore",
+    "brush": "Brush radius",
+    "color": "Background color",
+    "compare": "Original on the left, result on the right"
+  },
   "tools": {
     "resize": {
       "title": "Resize",
@@ -375,5 +399,23 @@
       "invalid": "Enter a whole number from 1 to {max, number} KB. The target is still {current}.",
       "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
     }
+  },
+  "compare": {
+    "title": "Compare",
+    "close": "Close the comparison",
+    "original": "Original",
+    "result": "Converted",
+    "divider": "Divider between the original and the converted image",
+    "dividerValue": "{percent} original",
+    "stage": "Image: arrow keys move it, + and − zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit",
+    "qualityHint": "Only changes this file.",
+    "loading": "Loading the images…",
+    "failed": "These images can't be shown here, but you can still download the result.",
+    "updating": "Converting again…",
+    "updateFailed": "The new quality couldn't be applied. Try another one."
   }
 }

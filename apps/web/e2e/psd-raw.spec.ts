@@ -10,6 +10,8 @@ const api = (name: string) =>
   new Uint8Array(readFileSync(new URL(`../../api/test/fixtures/${name}`, import.meta.url)));
 /** 64×48 gradient: red grows left to right, green top to bottom. */
 const JPEG = api('sunset.jpg');
+/** The same without its EXIF segment, like the JPEG most cameras put in their RAW files. */
+const BARE_JPEG = Uint8Array.from([...JPEG.slice(0, 20), ...JPEG.slice(20 + 2 + 0x70)]);
 
 const upload = (page: Page, name: string, bytes: Uint8Array) =>
   page
@@ -52,10 +54,10 @@ const psd = (hasRealMergedData: boolean, blank = false) => {
 test('a NEF becomes an upright JPG from its built-in preview', async ({ page }) => {
   const sent: string[] = [];
   page.on('request', (r) => {
-    if (r.method() !== 'GET') sent.push(r.url());
+    if (r.postDataBuffer()) sent.push(r.url());
   });
   await page.goto('/nef-to-jpg');
-  await upload(page, 'DSC_0001.NEF', nef(JPEG, JPEG.slice(0, 20), 6));
+  await upload(page, 'DSC_0001.NEF', nef(BARE_JPEG, JPEG.slice(0, 20), 6));
   await expect(page.getByText('Converted to JPEG')).toBeVisible();
   await expect(page.getByText(/^Made from the JPEG preview your camera saved/)).toContainText(
     /48\s×\s64/,
@@ -80,6 +82,17 @@ test('CR3 and RAF files are converted too, in one batch', async ({ page }) => {
   ]);
   await expect(page.getByText('Converted to JPEG')).toHaveCount(2);
   await expect(page.getByText(/^Made from the JPEG preview/)).toHaveCount(2);
+});
+
+test('a RAW result can be compared with its preview', async ({ page }) => {
+  await page.goto('/raw-to-jpg');
+  await upload(page, 'a.CR3', cr3(BARE_JPEG, 6));
+  await page.getByRole('button', { name: 'Compare a.CR3 with the original' }).click();
+  const original = page.getByRole('dialog').getByRole('img', { name: 'Original' });
+  await expect(original).toBeVisible();
+  await expect
+    .poll(() => original.evaluate((img: HTMLImageElement) => [img.naturalWidth, img.naturalHeight]))
+    .toEqual([48, 64]);
 });
 
 test('a RAW file without a preview says so', async ({ page }) => {

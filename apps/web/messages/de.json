@@ -123,7 +123,10 @@
     "retryShort": "Erneut versuchen",
     "badgeDevice": "Auf deinem Gerät",
     "badgeCloud": "Sichere Cloud",
-    "deleteFromServer": "{name} jetzt von unserem Server löschen"
+    "deleteFromServer": "{name} jetzt von unserem Server löschen",
+    "compare": "{name} mit dem Original vergleichen",
+    "compareShort": "Vergleichen",
+    "ownQuality": "Qualität {quality}, nur für diese Datei."
   },
   "rejected": {
     "title": "{count, plural, one {# Datei konnte nicht hinzugefügt werden} other {# Dateien konnten nicht hinzugefügt werden}}",
@@ -343,6 +346,27 @@
     "more": "Datenschutzerklärung",
     "label": "Cookie-Einwilligung"
   },
+  "studio": {
+    "next": "PNG speichern und nächstes Bild bearbeiten",
+    "keyboard": "Pinsel per Tastatur",
+    "cut": "Hintergrund entfernen",
+    "up": "Bild vergrößern",
+    "cutInfo": "Motiv lokal freistellen und die Kanten mit dem Pinsel bearbeiten.",
+    "upInfo": "Fotos und Illustrationen auf deinem Gerät zwei- oder vierfach vergrößern.",
+    "model": "Modell",
+    "photo": "Foto",
+    "art": "Illustration",
+    "load": "Beim ersten Mal werden Modell ({size} MB) und Laufzeitumgebung (ca. {runtime} MB) geladen. Bilder bleiben auf deinem Gerät.",
+    "time": "Geschätzte Zeit ≈ {seconds} s, je nach Gerät.",
+    "working": "Verarbeitung",
+    "limit": "Maximal 8.000 px pro Seite und 32 Megapixel.",
+    "failed": "Verarbeitung fehlgeschlagen. Prüfe die Verbindung oder wähle eine kleinere JPEG-, PNG- oder WebP-Datei, um Speicher zu sparen.",
+    "erase": "Löschen",
+    "restore": "Wiederherstellen",
+    "brush": "Pinselradius",
+    "color": "Hintergrundfarbe",
+    "compare": "Links Original, rechts Ergebnis"
+  },
   "tools": {
     "resize": {
       "title": "Größe ändern",
@@ -375,5 +399,23 @@
       "invalid": "Gib eine ganze Zahl zwischen 1 und {max, number} KB ein. Das Ziel bleibt bei {current}.",
       "notLossy": "Dieses Format hat keine Qualität zum Senken: Wähl unten JPG, WebP oder AVIF, um eine Größe anzupeilen."
     }
+  },
+  "compare": {
+    "title": "Vergleichen",
+    "close": "Vergleich schließen",
+    "original": "Original",
+    "result": "Umgewandelt",
+    "divider": "Trennlinie zwischen Original und umgewandeltem Bild",
+    "dividerValue": "{percent} Original",
+    "stage": "Bild: Pfeiltasten verschieben es, + und − ändern den Zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Vergrößern",
+    "zoomOut": "Verkleinern",
+    "fit": "Einpassen",
+    "qualityHint": "Ändert nur diese Datei.",
+    "loading": "Bilder werden geladen…",
+    "failed": "Diese Bilder können hier nicht angezeigt werden, du kannst das Ergebnis aber herunterladen.",
+    "updating": "Wird erneut umgewandelt…",
+    "updateFailed": "Die neue Qualität konnte nicht angewendet werden. Versuche eine andere."
   }
 }
