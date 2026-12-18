@@ -30,6 +30,8 @@ German, Portuguese and Arabic.
   never leave your device.
 - **Batch conversion**: drop, pick, paste or add a whole folder. Hundreds of files are converted
   in parallel without freezing the page, as soon as a format is chosen.
+- **From a link**: paste the address of an image and the browser downloads it straight from its
+  site. Sites that block cross-origin downloads (CORS) can't be read this way: save the image first.
 - **Format lookup**: search [supported formats](https://imgalchemy.com/formats) by name or file
   extension to check read and write support.
 - **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a

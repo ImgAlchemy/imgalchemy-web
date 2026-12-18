@@ -46,3 +46,11 @@ export function filesFromClipboard(data: DataTransfer | null): File[] {
   if (!data) return [];
   return [...data.files];
 }
+
+/** The user is writing in a field: a paste belongs to it, not to the queue. */
+export function isTyping(target: EventTarget | null): boolean {
+  return (
+    target instanceof HTMLElement &&
+    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
+  );
+}

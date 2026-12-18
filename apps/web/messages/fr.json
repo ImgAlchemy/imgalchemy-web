@@ -8,7 +8,11 @@
   },
   "header": {
     "home": "Accueil ImgAlchemy",
-    "actions": { "converter": "Convertir", "compress": "Compresser", "resize": "Redimensionner" },
+    "actions": {
+      "converter": "Convertir",
+      "compress": "Compresser",
+      "resize": "Redimensionner"
+    },
     "nav": {
       "label": "Principal",
       "tools": "Outils",
@@ -74,9 +78,23 @@
     "dropping": "Relâchez pour ajouter vos images",
     "choose": "Choisir des images",
     "chooseFolder": "Choisir un dossier",
-    "paste": "Vous pouvez aussi coller une image avec {shortcut}.",
+    "paste": "Vous pouvez aussi coller une image ou son lien avec {shortcut}.",
     "privacy": "Vos fichiers ne quittent jamais votre appareil",
     "accepted": "Formats acceptés : {formats}"
+  },
+  "url": {
+    "label": "Ou ajoutez une image depuis un lien",
+    "add": "Ajouter",
+    "cancel": "Annuler",
+    "loading": "Téléchargement de l'image…",
+    "hint": "Votre navigateur la télécharge directement depuis son site, sans jamais passer par un serveur à nous.",
+    "invalid": "Saisissez un lien qui commence par https:// ou http://.",
+    "blocked": "Ce site n'autorise pas les autres pages à télécharger ses images, ou il est injoignable. Enregistrez l'image sur votre appareil, puis ajoutez-la ici.",
+    "notFound": "Le site n'a pas renvoyé l'image. Vérifiez le lien, ou enregistrez l'image sur votre appareil et ajoutez-la ici.",
+    "notImage": "Ce lien ouvre une page ou un autre type de fichier, pas une image. Faites un clic droit sur l'image et copiez son adresse.",
+    "tooLarge": "Cette image est trop lourde pour être ajoutée depuis un lien (max {max} Mo). Enregistrez-la sur votre appareil, puis ajoutez-la ici.",
+    "offline": "Vous êtes hors ligne. Réessayez une fois connecté.",
+    "timeout": "Le site met trop de temps à répondre. Réessayez, ou enregistrez l'image sur votre appareil et ajoutez-la ici."
   },
   "queue": {
     "title": "{count, plural, one {# fichier} other {# fichiers}}",

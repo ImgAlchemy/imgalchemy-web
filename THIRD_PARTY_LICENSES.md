@@ -4,6 +4,8 @@ Libraries that ship to the browser with ImgAlchemy, with their license. Each lic
 the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly also include the
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
+Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
+
 Before adding a codec, add it here and check its license (see the project spec, §18.3).
 
 ## Image codecs (loaded on demand, in a Web Worker)

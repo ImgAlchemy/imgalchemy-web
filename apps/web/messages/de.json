@@ -8,7 +8,11 @@
   },
   "header": {
     "home": "ImgAlchemy Startseite",
-    "actions": { "converter": "Umwandeln", "compress": "Komprimieren", "resize": "Größe ändern" },
+    "actions": {
+      "converter": "Umwandeln",
+      "compress": "Komprimieren",
+      "resize": "Größe ändern"
+    },
     "nav": {
       "label": "Hauptmenü",
       "tools": "Werkzeuge",
@@ -74,9 +78,23 @@
     "dropping": "Loslassen, um deine Bilder hinzuzufügen",
     "choose": "Bilder auswählen",
     "chooseFolder": "Ordner auswählen",
-    "paste": "Du kannst ein Bild auch mit {shortcut} einfügen.",
+    "paste": "Du kannst ein Bild oder seinen Link auch mit {shortcut} einfügen.",
     "privacy": "Deine Dateien verlassen nie dein Gerät",
     "accepted": "Unterstützt: {formats}"
+  },
+  "url": {
+    "label": "Oder ein Bild über einen Link hinzufügen",
+    "add": "Hinzufügen",
+    "cancel": "Abbrechen",
+    "loading": "Bild wird heruntergeladen…",
+    "hint": "Dein Browser lädt es direkt von der Website, nie über einen Server von uns.",
+    "invalid": "Gib einen Link ein, der mit https:// oder http:// beginnt.",
+    "blocked": "Diese Website erlaubt anderen Seiten nicht, ihre Bilder herunterzuladen, oder sie ist nicht erreichbar. Speichere das Bild auf deinem Gerät und füge es dann hier hinzu.",
+    "notFound": "Die Website hat das Bild nicht geliefert. Prüfe den Link, oder speichere das Bild auf deinem Gerät und füge es hier hinzu.",
+    "notImage": "Dieser Link öffnet eine Seite oder eine andere Datei, kein Bild. Klicke mit der rechten Maustaste auf das Bild und kopiere seine Adresse.",
+    "tooLarge": "Dieses Bild ist zu groß, um es über einen Link hinzuzufügen (max. {max} MB). Speichere es auf deinem Gerät und füge es dann hier hinzu.",
+    "offline": "Du bist offline. Versuche es erneut, sobald du verbunden bist.",
+    "timeout": "Die Website antwortet zu langsam. Versuche es erneut, oder speichere das Bild auf deinem Gerät und füge es hier hinzu."
   },
   "queue": {
     "title": "{count, plural, one {# Datei} other {# Dateien}}",

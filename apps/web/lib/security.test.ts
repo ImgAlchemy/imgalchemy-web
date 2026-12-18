@@ -76,14 +76,16 @@ describe('page headers from the build environment', () => {
   it('allows Google Analytics only with a valid measurement ID', () => {
     const ga = { NEXT_PUBLIC_GA_ID: 'G-ABC123XYZ' };
     expect(connect(ga)).toBe(
-      "connect-src 'self' blob: data: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
+      "connect-src 'self' blob: data: https: https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com",
     );
     expect(directive(ga, 'script-src')).toBe(
       "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com",
     );
     expect(directive(ga, 'img-src')).toContain('https://*.google-analytics.com');
-    expect(connect({ NEXT_PUBLIC_GA_ID: 'UA-1234-1' })).toBe("connect-src 'self' blob: data:");
-    expect(connect({})).toBe("connect-src 'self' blob: data:");
+    expect(connect({ NEXT_PUBLIC_GA_ID: 'UA-1234-1' })).toBe(
+      "connect-src 'self' blob: data: https:",
+    );
+    expect(connect({})).toBe("connect-src 'self' blob: data: https:");
     expect(directive({}, 'script-src')).toBe(
       "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
     );
@@ -91,12 +93,14 @@ describe('page headers from the build environment', () => {
 
   it('allows the Cloudflare Web Analytics beacon only with a token', () => {
     const cf = { NEXT_PUBLIC_CF_ANALYTICS_TOKEN: '0123456789abcdef0123456789abcdef' };
-    expect(connect(cf)).toBe("connect-src 'self' blob: data: https://cloudflareinsights.com");
+    expect(connect(cf)).toBe(
+      "connect-src 'self' blob: data: https: https://cloudflareinsights.com",
+    );
     expect(directive(cf, 'script-src')).toBe(
       "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://static.cloudflareinsights.com",
     );
     expect(connect({ NEXT_PUBLIC_CF_ANALYTICS_TOKEN: 'nope' })).toBe(
-      "connect-src 'self' blob: data:",
+      "connect-src 'self' blob: data: https:",
     );
   });
 });

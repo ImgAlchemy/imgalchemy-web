@@ -4,6 +4,14 @@ All notable changes to ImgAlchemy are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Converter
+
+- Add an image from a link: type or paste its address, and the browser downloads it straight from
+  its site, never through a server of ours. When the site doesn't allow it, a message explains
+  what to do instead.
+
 ## [1.2.0] - 2026-12-06
 
 ### Tools

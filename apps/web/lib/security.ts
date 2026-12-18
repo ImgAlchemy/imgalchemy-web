@@ -4,9 +4,12 @@
  * The pages are static (spec §12.2), so per-request nonces are not an option, and Next.js writes
  * its RSC payload into inline <script> tags: script-src keeps 'unsafe-inline' for those. Everything
  * else is locked down: scripts only from our origin (plus the analytics scripts when configured), no
- * plugins, no <base> injection, no framing, forms only to ourselves, and network requests only to
- * our own origins. 'wasm-unsafe-eval' is required by the codecs (WebAssembly), 'unsafe-eval' only
- * by the development server.
+ * plugins, no <base> injection, no framing and forms only to ourselves. 'wasm-unsafe-eval' is
+ * required by the codecs (WebAssembly), 'unsafe-eval' only by the development server.
+ *
+ * connect-src allows any https: origin, because images can be added from a link to any site
+ * (lib/fetchImage.ts). Such a download is only ever data: what may run stays limited to our own
+ * scripts, and plain http: stays blocked.
  */
 export interface SecurityOptions {
   /** NEXT_PUBLIC_ENV: HSTS and upgrade-insecure-requests only make sense on the HTTPS deploys. */
@@ -64,7 +67,7 @@ export function contentSecurityPolicy({
     // Previews and results are blob: URLs; next/og and tiny icons may be data: URLs.
     'img-src': ["'self'", 'blob:', 'data:', ...images],
     'font-src': ["'self'"],
-    'connect-src': ["'self'", 'blob:', 'data:', ...new Set(connect)],
+    'connect-src': ["'self'", 'blob:', 'data:', 'https:', ...new Set(connect)],
     // The codec workers are bundled files on our origin.
     'worker-src': ["'self'", 'blob:'],
     'manifest-src': ["'self'"],
