@@ -7,6 +7,7 @@ the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly 
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
+The crop editor uses native Canvas APIs.
 The comparison view is ImgAlchemy’s own code, without a third-party library.
 Metadata (EXIF and XMP) is read and written by ImgAlchemy’s own code, without a third-party library.
 
@@ -97,3 +98,5 @@ Decisions for step 10 (no GPL code in the image):
 - [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), Xintao Wang, BSD-3-Clause. Unmodified 256 px FP32 ONNX exports by Tomoali for [general](https://huggingface.co/Tomoali/realesr-general-x4v3-onnx) and [anime](https://huggingface.co/Tomoali/realesr-animevideov3-onnx). License at /inference/esr-license.txt.
 
 The build manifest in apps/web/scripts/inference.mjs pins model and license checksums. No model is downloaded from an external host by visitors.
+
+The offline service worker uses native browser APIs without an additional library.

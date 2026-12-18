@@ -1,4 +1,5 @@
 {
+  "updateApp": "Actualización disponible · Recargar",
   "metadata": {
     "title": "ImgAlchemy — Conversor de imágenes gratis y privado",
     "description": "Convierte cualquier imagen a cualquier formato: HEIC, WebP, AVIF, PNG, JPG y más. Gratis, sin registro y tus archivos nunca salen de tu dispositivo."
@@ -14,6 +15,27 @@
   },
   "a11y": {
     "skipToContent": "Ir al contenido"
+  },
+  "edit": {
+    "crop": "Recortar imágenes",
+    "rotate": "Girar imágenes",
+    "pick": "Elegir fotos",
+    "keys": "Flechas para mover, Mayús + flechas para ajustar",
+    "left": "Girar a la izquierda",
+    "right": "Girar a la derecha",
+    "horizontal": "Voltear horizontalmente",
+    "vertical": "Voltear verticalmente",
+    "batch": "Transformar todas",
+    "ratio": "Proporción",
+    "free": "Libre",
+    "width": "Ancho",
+    "height": "Alto",
+    "same": "Centrar todas con esta proporción",
+    "source": "Formato original",
+    "export": "Exportar",
+    "error": "No se pudo procesar la imagen",
+    "q": "¿Dónde se editan las fotos?",
+    "a": "Recorta, gira y voltea fotos en el navegador. Las imágenes quedan en tu dispositivo."
   },
   "header": {
     "home": "Inicio de ImgAlchemy",

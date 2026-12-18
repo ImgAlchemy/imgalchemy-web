@@ -4,6 +4,8 @@
 
 # ImgAlchemy
 
+Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
+
 _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**
@@ -142,3 +144,7 @@ Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
 Use /remove-background for transparent cutouts and brush corrections. Use /upscale for 2× and 4× enlargement with photo and illustration models. Pick one or more browser-readable images. Save each result before advancing. Outputs are limited to 8,000 pixels per side and 32 megapixels. Time estimates vary with the hardware.
 
 Development and production builds fetch and verify the assets listed in apps/web/scripts/inference.mjs. Deploy the entire static export, including /inference/. The browser requests the runtime and selected model only after starting a job. WebGPU falls back to WASM. Model storage depends on browser cache availability.
+
+### Offline use
+
+Install from Chrome or use Add to Home Screen in iOS Safari. Open the converter and use each codec online first. Visited pages and loaded codecs remain available while browser storage lasts. Android supports sharing images into the installed app. iOS Safari requires picking the files manually.

@@ -1,4 +1,5 @@
 {
+  "updateApp": "Update available · Reload",
   "metadata": {
     "title": "ImgAlchemy — Free & Private Image Converter",
     "description": "Turn any image into any format: HEIC, WebP, AVIF, PNG, JPG and more. Free, no sign-up, and your files never leave your device."
@@ -14,6 +15,27 @@
   },
   "a11y": {
     "skipToContent": "Skip to content"
+  },
+  "edit": {
+    "crop": "Crop images",
+    "rotate": "Rotate images",
+    "pick": "Choose photos",
+    "keys": "Move with arrows, resize with Shift + arrows",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "horizontal": "Flip horizontally",
+    "vertical": "Flip vertically",
+    "batch": "Transform all",
+    "ratio": "Ratio",
+    "free": "Free",
+    "width": "Width",
+    "height": "Height",
+    "same": "Center all with this ratio",
+    "source": "Original format",
+    "export": "Export",
+    "error": "Cannot process this image",
+    "q": "Where are edits made?",
+    "a": "Crop, rotate and flip photos in your browser. Images stay on this device."
   },
   "header": {
     "home": "ImgAlchemy home",
