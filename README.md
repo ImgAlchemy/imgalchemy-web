@@ -37,7 +37,7 @@ German, Portuguese and Arabic.
 - **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
-  [resize](https://imgalchemy.com/resize) with presets for Instagram, Full HD and 4K.
+  [resize](https://imgalchemy.com/resize) with a first-image size preview, a width and height swap button and presets for Instagram, Full HD and 4K.
 - **Downloads**: compare total sizes before and after conversion, then download individual
   results or a ZIP of the files that are ready.
 - **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom

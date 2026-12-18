@@ -337,6 +337,8 @@
         "cover": "Zuschneiden und füllen",
         "fill": "Strecken"
       },
+      "swap": "Breite und Höhe tauschen",
+      "preview": "Erstes Bild nach der Größenänderung",
       "noEnlarge": "Kleinere Bilder nicht vergrößern",
       "hint": "Lass Breite oder Höhe leer, um die Proportionen zu behalten. Das Ausgabeformat wählst du weiter unten."
     },
@@ -344,6 +346,7 @@
       "title": "Zielgröße pro Bild",
       "custom": "Andere (KB)",
       "hint": "Jedes Bild bekommt die beste Qualität, die in diese Größe passt. Funktioniert mit JPG, WebP und AVIF.",
+      "invalid": "Gib eine ganze Zahl zwischen 1 und {max, number} KB ein. Das Ziel bleibt bei {current}.",
       "notLossy": "Dieses Format hat keine Qualität zum Senken: Wähl unten JPG, WebP oder AVIF, um eine Größe anzupeilen."
     }
   }
