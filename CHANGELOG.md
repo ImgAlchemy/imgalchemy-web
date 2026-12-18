@@ -7,6 +7,7 @@ All notable changes to ImgAlchemy are documented here. The format follows
 ## [Unreleased]
 
 - Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
+- Crop, rotate and flip batches in the browser.
 
 ### Animations
 
