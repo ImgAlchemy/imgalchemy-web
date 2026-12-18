@@ -359,6 +359,8 @@
         "cover": "Recadrer pour remplir",
         "fill": "Étirer"
       },
+      "swap": "Inverser largeur et hauteur",
+      "preview": "Première image après redimensionnement",
       "noEnlarge": "Ne pas agrandir les images plus petites",
       "hint": "Laissez la largeur ou la hauteur vide pour garder les proportions. Choisissez le format de sortie plus bas."
     },
@@ -366,6 +368,7 @@
       "title": "Taille visée par image",
       "custom": "Autre (Ko)",
       "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP et AVIF.",
+      "invalid": "Saisissez un nombre entier de 1 à {max, number} Ko. La cible reste à {current}.",
       "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP ou AVIF plus bas pour viser une taille."
     }
   }

@@ -359,6 +359,8 @@
         "cover": "Cortar para preencher",
         "fill": "Esticar"
       },
+      "swap": "Trocar largura e altura",
+      "preview": "Primeira imagem após redimensionar",
       "noEnlarge": "Não ampliar imagens menores",
       "hint": "Deixe a largura ou a altura em branco para manter as proporções. Escolha o formato de saída abaixo."
     },
@@ -366,6 +368,7 @@
       "title": "Tamanho desejado por imagem",
       "custom": "Outro (KB)",
       "hint": "Cada imagem recebe a melhor qualidade que cabe nesse tamanho. Funciona com JPG, WebP e AVIF.",
+      "invalid": "Digite um número inteiro de 1 a {max, number} KB. A meta continua em {current}.",
       "notLossy": "Este formato não tem qualidade para reduzir: escolha JPG, WebP ou AVIF abaixo para mirar em um tamanho."
     }
   }

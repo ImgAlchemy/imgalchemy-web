@@ -80,3 +80,43 @@ test('leaves the plain converter untouched by the tool settings', async ({ page 
   const result = await output(page);
   expect([result.width, result.height]).toEqual([1600, 1200]);
 });
+
+test('custom size can be cleared without losing the last valid target', async ({ page }) => {
+  await page.goto('/compress');
+  const kb = page.getByLabel('Other (KB)');
+  await kb.fill('75');
+  await kb.clear();
+  await expect(kb).toHaveValue('');
+  await expect(kb).toHaveAccessibleDescription(/75 kB/i);
+  await kb.pressSequentially('123');
+  await expect(kb).toHaveValue('123');
+  for (const invalid of ['0', '2.5', '100001']) {
+    await kb.fill(invalid);
+    await expect(kb).toHaveAttribute('aria-invalid', 'true');
+    await expect(kb).toHaveAccessibleDescription(/123 kB/i);
+    await kb.press('Escape');
+    await expect(kb).toHaveValue('123');
+  }
+  await kb.clear();
+  await kb.press('Tab');
+  await expect(kb).toHaveValue('123');
+  await page.reload();
+  await expect(kb).toHaveValue('123');
+  await kb.clear();
+  await page.getByRole('button', { name: /^50 kB$/i }).click();
+  await expect(kb).toHaveValue('50');
+});
+
+test('swaps dimensions and previews proportional sizing', async ({ page }) => {
+  await page.goto('/resize');
+  const w = page.getByLabel('Width (px)');
+  const h = page.getByLabel('Height (px)');
+  await w.fill('120');
+  await h.clear();
+  await page.getByTestId('file-input').setInputFiles(await photo(page, 320, 240));
+  await expect(page.getByText('First image after resizing')).toContainText('120 × 90');
+  await page.getByRole('button', { name: 'Swap width and height' }).press('Enter');
+  await expect(w).toHaveValue('');
+  await expect(h).toHaveValue('120');
+  await expect(page.getByText('First image after resizing')).toContainText('160 × 120');
+});
