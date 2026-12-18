@@ -1,6 +1,11 @@
+import { readFile } from 'node:fs/promises';
+
 import { type Page, expect, test } from '@playwright/test';
 
+import { formatBytes } from '../lib/format.ts';
+
 import { CLOUD } from './flags.ts';
+import { readZip } from './zip.ts';
 
 /**
  * PNGs with noisy content (so encoders have real work), encoded by the browser itself and kept
@@ -136,7 +141,7 @@ for (const [target, label, count] of [
     await expect(page.getByRole('heading', { name: `${count} files` })).toBeVisible();
     await expect(page.getByLabel('Convert to')).toHaveValue(target);
     // Section 3, rule 4: no Convert click needed.
-    await expect(page.getByRole('button', { name: 'All converted' })).toBeVisible({
+    await expect(page.getByRole('status').filter({ hasText: 'All converted' })).toBeVisible({
       timeout: 120_000,
     });
     const maxGap = await stopJankProbe(page);
@@ -256,6 +261,7 @@ test('v1: formats that need the server are coming soon, and nothing is sent', as
   });
   await page.getByTestId('file-input').setInputFiles(PSD_FILE);
   await expect(page.getByText('Converting PSD to WebP is coming soon.')).toBeVisible();
+  await expect(page.getByText('All converted')).toHaveCount(0);
   await expect(page.getByRole('region', { name: /secure server/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Convert/ })).toHaveCount(0);
   await expect(page.getByRole('option', { name: 'JPEG XL (coming soon)' })).toBeDisabled();
@@ -271,4 +277,31 @@ test('reports a damaged file', async ({ page }) => {
     buffer: png.buffer.subarray(0, 60),
   });
   await expect(page.getByText("This file seems damaged and couldn't be read.")).toBeVisible();
+});
+
+test('batch downloads count only successful files and update after removal', async ({ page }) => {
+  const files = await makePngs(page, 2, 64, 64);
+  const first = files[0];
+  if (!first) throw new Error('no fixture');
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([
+      ...files,
+      { ...first, name: 'broken.png', buffer: first.buffer.subarray(0, 60) },
+    ]);
+  const group = page.getByRole('group', { name: 'Batch results' });
+  await expect(group).toContainText('2 of 3 converted');
+  await expect(group.getByRole('button', { name: 'Download 2 files (ZIP)' })).toBeVisible();
+  const bytes = files.reduce((total, file) => total + file.buffer.length, 0);
+  await expect(group).toContainText('Original ' + formatBytes(bytes, 'en'));
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    group.getByRole('button', { name: 'Download 2 files (ZIP)' }).click(),
+  ]);
+  const entries = readZip(await readFile(await download.path()));
+  expect(entries.map((entry) => entry.name)).toEqual(['photo-1.webp', 'photo-2.webp']);
+  await page.getByRole('button', { name: 'Remove broken.png' }).click();
+  await expect(group.getByRole('button', { name: 'Download all (ZIP)' })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove ' + first.name }).click();
+  await expect(group).toHaveCount(0);
 });
