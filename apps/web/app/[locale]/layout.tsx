@@ -1,3 +1,4 @@
+import { Offline } from '@/components/Offline.tsx';
 import type { Metadata, Viewport } from 'next';
 import { notFound } from 'next/navigation';
 import { NextIntlClientProvider } from 'next-intl';
@@ -92,6 +93,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             {children}
           </main>
           <Footer />
+          <Offline />
           <Telemetry
             consentText={{
               message: t('consent.message'),

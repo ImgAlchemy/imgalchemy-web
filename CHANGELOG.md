@@ -6,6 +6,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+- Install the converter, reopen it offline and share images on Android.
+
 - Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
 
 ### Animations
