@@ -177,12 +177,31 @@
       "animationTooLarge": "Cette animation compte trop d’images pour sa taille : elle ne peut pas être convertie sur cet appareil."
     },
     "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image.",
-    "animated": "Animation conservée : {frames, plural, one {# image} many {# images} other {# images}}."
+    "animated": "Animation conservée : {frames, plural, one {# image} many {# images} other {# images}}.",
+    "kept": {
+      "list": "Gardé : {details}",
+      "nothing": "L'original ne contient aucune de ces informations.",
+      "date": "date de prise de vue",
+      "camera": "infos de l'appareil photo",
+      "text": "titre et auteur",
+      "location": "position"
+    }
   },
   "settings": {
     "title": "Réglages {format}",
     "close": "Fermer les réglages",
-    "metadata": "La position, les infos de l'appareil photo et les autres métadonnées sont toujours supprimées.",
+    "metadata": {
+      "title": "Métadonnées",
+      "none": "Tout supprimer",
+      "noneHint": "Ni date, ni infos de l'appareil photo, ni position dans les fichiers convertis. Idéal pour partager.",
+      "date": "Garder la date et l'orientation",
+      "dateHint": "Votre galerie continue de classer les photos au jour où elles ont été prises.",
+      "all": "Tout garder sauf la position",
+      "allHint": "Date, appareil photo et réglages, titre, auteur et droits.",
+      "location": "Garder aussi la position",
+      "locationWarning": "Toute personne qui reçoit le fichier peut voir où la photo a été prise, par exemple chez vous.",
+      "unsupported": "Les fichiers {format} n'ont pas d'emplacement standard pour les métadonnées : tout est supprimé."
+    },
     "rename": "Noms des fichiers",
     "renameHint": "{name} = nom d'origine, {ext} = nouvelle extension, {n} = position dans la liste.",
     "originalName": "Nom d’origine",
@@ -198,7 +217,10 @@
       "whiteBackground": "Fond blanc",
       "blackBackground": "Fond noir",
       "background": "Fond {color}",
-      "noMetadata": "Sans métadonnées"
+      "noMetadata": "Sans métadonnées",
+      "keepDate": "Date gardée",
+      "keepAll": "Métadonnées gardées, sans position",
+      "keepLocation": "Métadonnées et position gardées"
     }
   },
   "options": {

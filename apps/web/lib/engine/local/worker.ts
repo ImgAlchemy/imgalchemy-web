@@ -4,6 +4,7 @@ import { expose, transfer } from 'comlink';
 
 import { EngineError, type WorkerResponse, type ConvertRequest } from '../types.ts';
 import { mayBeAnimated } from './animation/detect.ts';
+import type { MetadataChoice } from './metadata/types.ts';
 import { MAX_PIXELS, decode, decodeBitmap, encode, mimeOf } from './codecs.ts';
 import { colorSteps } from './gif.ts';
 import { resizePixels } from './resize.ts';
@@ -29,6 +30,20 @@ async function readAnimation(input: ArrayBuffer, from: FormatId) {
   });
 }
 
+/** Metadata code is only loaded by those who keep some. */
+async function readMetadata(request: ConvertRequest, output: { width: number; height: number }) {
+  const { options, from, input, metadataSource } = request;
+  if (!options.metadata) return null;
+  const metadata = await import('./metadata/index.ts');
+  const selected = metadata.selectMetadata(
+    metadataSource ?? input,
+    from,
+    options.metadata as MetadataChoice,
+    output,
+  );
+  return { selected, add: metadata.addMetadata };
+}
+
 const api = {
   async convert(request: ConvertRequest): Promise<WorkerResponse> {
     try {
@@ -36,21 +51,31 @@ const api = {
       const animation = !bitmap && ANIMATED_FORMATS.has(from) && (await readAnimation(input, from));
       if (animation && ANIMATED_FORMATS.has(to)) {
         const { encodeAnimation } = await import('./animation/index.ts');
+        // The target size is for the whole file, metadata included.
+        const before = (await readMetadata(request, animation))?.selected?.byteLength ?? 0;
+        const limit = typeof options.maxBytes === 'number' ? options.maxBytes : 0;
         const animated = await encodeAnimation(
           animation,
           to as 'gif' | 'webp' | 'png',
-          options,
+          limit > 0 ? { ...options, maxBytes: Math.max(1, limit - before) } : options,
           MAX_PIXELS,
           from === 'gif' ? input.byteLength : undefined,
         );
-        const { output, width, height, missed } = animated;
+        const { width, height } = animated;
+        const metadata = await readMetadata(request, { width, height });
+        const selected = metadata?.selected;
+        const tagged = selected
+          ? metadata.add(animated.output, to, selected, { width, height })
+          : null;
+        const output = tagged ?? animated.output;
         const result = {
           output,
           mime: mimeOf(to),
           width,
           height,
           animatedFrames: animated.frames,
-          ...(missed ? { targetMissed: true } : {}),
+          ...(animated.missed ? { targetMissed: true } : {}),
+          ...(metadata ? { kept: tagged && selected ? selected.kept : [] } : {}),
         };
         return transfer({ ok: true, result }, [output]);
       }
@@ -61,7 +86,13 @@ const api = {
       const frames = animation ? animation.delays.length : undefined;
       const pixels = resizePixels(decoded.pixels, options.resize, MAX_PIXELS);
       const { width, height } = pixels;
-      const maxBytes = typeof options.maxBytes === 'number' ? options.maxBytes : 0;
+      const metadata = await readMetadata(request, { width, height });
+      const selected = metadata?.selected;
+      // The target size is for the whole file, metadata included.
+      const maxBytes =
+        typeof options.maxBytes === 'number'
+          ? Math.max(1, options.maxBytes - (selected?.byteLength ?? 0))
+          : 0;
       let sized =
         maxBytes > 0 && SIZED_FORMATS.has(to)
           ? await encodeToSize(
@@ -86,7 +117,9 @@ const api = {
           if (!missed) break;
         }
       }
-      const output = sized ? sized.output : await encode(pixels, to, engine, options);
+      const encoded = sized ? sized.output : await encode(pixels, to, engine, options);
+      const tagged = selected ? metadata.add(encoded, to, selected, { width, height }) : null;
+      const output = tagged ?? encoded;
       const result = {
         output,
         mime: mimeOf(to),
@@ -95,6 +128,7 @@ const api = {
         pages,
         frames,
         ...(sized?.missed ? { targetMissed: true } : {}),
+        ...(metadata ? { kept: tagged && selected ? selected.kept : [] } : {}),
       };
       return transfer({ ok: true, result }, [output]);
     } catch (error) {

@@ -2,6 +2,7 @@ import { deflateSync, inflateSync } from 'node:zlib';
 
 import { describe, expect, it } from 'vitest';
 
+import { readBlocks, writeBlocks } from '../metadata/containers.ts';
 import type { Pixels } from '../pixels.ts';
 import { ApngWriter, readApng } from './apng.ts';
 import { changedRect, crop } from './canvas.ts';
@@ -288,4 +289,21 @@ describe('encodeAnimation', () => {
       code: 'ANIMATION_TOO_LARGE',
     });
   });
+});
+
+describe('metadata of an animation', () => {
+  it.each([
+    ['webp', () => new WebpWriter(), stillWebp, decodeWebp, readWebp],
+    ['png', () => new ApngWriter(), pngOf, decodePng, readApng],
+  ] as const)(
+    'is added to a %s without touching the frames',
+    async (to, writer, still, decode, read) => {
+      const frames = moving(3, GREEN, 70);
+      const bytes: Bytes = write(writer(), frames, still);
+      const xmp = new TextEncoder().encode('<x:xmpmeta/>');
+      const tagged = writeBlocks(bytes, to, { exif: null, xmp }, { width: 12, height: 8 });
+      expect(readBlocks(tagged, to).xmp).toEqual(xmp);
+      expect(await pictures(read(tagged, decode))).toEqual(dataOf(frames));
+    },
+  );
 });

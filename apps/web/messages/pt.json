@@ -177,12 +177,31 @@
       "animationTooLarge": "Esta animação tem quadros demais para o seu tamanho e não pode ser convertida neste dispositivo."
     },
     "targetMissed": "Ainda acima do tamanho desejado, mesmo na qualidade mínima: escolha um tamanho maior ou reduza as dimensões da imagem.",
-    "animated": "Animação mantida: {frames, plural, one {# quadro} many {# quadros} other {# quadros}}."
+    "animated": "Animação mantida: {frames, plural, one {# quadro} many {# quadros} other {# quadros}}.",
+    "kept": {
+      "list": "Mantido: {details}",
+      "nothing": "O original não tem nenhum desses dados.",
+      "date": "data da foto",
+      "camera": "dados da câmera",
+      "text": "título e autor",
+      "location": "localização"
+    }
   },
   "settings": {
     "title": "Configurações de {format}",
     "close": "Fechar configurações",
-    "metadata": "Localização, dados da câmera e outros metadados são sempre removidos.",
+    "metadata": {
+      "title": "Metadados",
+      "none": "Remover tudo",
+      "noneHint": "Sem data, dados da câmera ou localização nos arquivos convertidos. Melhor para compartilhar.",
+      "date": "Manter a data e a orientação",
+      "dateHint": "Sua galeria continua ordenando as fotos pelo dia em que foram tiradas.",
+      "all": "Manter tudo, menos a localização",
+      "allHint": "Data, câmera e ajustes, título, autor e direitos autorais.",
+      "location": "Manter também a localização",
+      "locationWarning": "Qualquer pessoa que receber o arquivo poderá ver onde a foto foi tirada, por exemplo, na sua casa.",
+      "unsupported": "Arquivos {format} não têm um lugar padrão para metadados: tudo é removido."
+    },
     "rename": "Nomes dos arquivos",
     "renameHint": "{name} = nome original, {ext} = nova extensão, {n} = posição na lista.",
     "originalName": "Nome original",
@@ -198,7 +217,10 @@
       "whiteBackground": "Fundo branco",
       "blackBackground": "Fundo preto",
       "background": "Fundo {color}",
-      "noMetadata": "Sem metadados"
+      "noMetadata": "Sem metadados",
+      "keepDate": "Data mantida",
+      "keepAll": "Metadados mantidos, sem localização",
+      "keepLocation": "Metadados e localização mantidos"
     }
   },
   "options": {

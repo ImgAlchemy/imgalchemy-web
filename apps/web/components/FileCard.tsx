@@ -20,6 +20,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { track } from '@/lib/analytics.ts';
+import type { KeptKind } from '@/lib/engine/local/metadata/types.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { sizeChange } from '@/lib/naming.ts';
 import { type Conversion, type ConversionProblem, type QueueItem, useQueue } from '@/lib/store.ts';
@@ -298,6 +299,7 @@ function ConversionStatus({
               {t('status.targetMissed')}
             </p>
           )}
+          {conversion.kept && <KeptMetadata kept={conversion.kept} />}
           {conversion.frames && (
             <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
               <Info className="size-3.5 shrink-0" aria-hidden="true" />
@@ -338,6 +340,34 @@ function ConversionStatus({
         </p>
       );
   }
+}
+
+/** "Kept: capture date, camera details", with a warning icon when the location is in the file. */
+function KeptMetadata({ kept }: { kept: readonly KeptKind[] }) {
+  const t = useTranslations();
+  const locale = useLocale();
+  const names = {
+    date: t('status.kept.date'),
+    camera: t('status.kept.camera'),
+    text: t('status.kept.text'),
+    location: t('status.kept.location'),
+  };
+  const withLocation = kept.includes('location');
+  const Icon = withLocation ? TriangleAlert : Info;
+  return (
+    <p
+      className={`mt-0.5 flex items-center gap-1 text-xs ${withLocation ? 'text-amber-800 dark:text-amber-300' : 'text-sky-800 dark:text-sky-300'}`}
+    >
+      <Icon className="size-3.5 shrink-0" aria-hidden="true" />
+      {kept.length > 0
+        ? t('status.kept.list', {
+            details: new Intl.ListFormat(locale, { type: 'unit' }).format(
+              kept.map((k) => names[k]),
+            ),
+          })
+        : t('status.kept.nothing')}
+    </p>
+  );
 }
 
 function problemMessage(

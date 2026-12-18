@@ -22,6 +22,9 @@ All notable changes to ImgAlchemy are documented here. The format follows
 - Add an image from a link: type or paste its address, and the browser downloads it straight from
   its site, never through a server of ours. When the site doesn't allow it, a message explains
   what to do instead.
+- Keep the capture date, or all metadata except the location, in JPG, PNG, WebP and AVIF files.
+  Everything is still removed by default, the location needs its own checkbox, and each file card
+  lists what was kept.
 
 ## [1.2.0] - 2026-12-06
 

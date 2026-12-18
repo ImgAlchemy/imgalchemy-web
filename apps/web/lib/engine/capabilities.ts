@@ -35,4 +35,7 @@ export const LOCAL_TARGETS = [
   'pdf',
 ] as const satisfies readonly FormatId[];
 
+/** Outputs metadata can be written to (the others have no standard place for it). */
+export const METADATA_OUTPUTS: ReadonlySet<FormatId> = new Set(['jpg', 'png', 'webp', 'avif']);
+
 export const LOCAL_ENCODABLE: ReadonlySet<FormatId> = new Set(LOCAL_TARGETS);

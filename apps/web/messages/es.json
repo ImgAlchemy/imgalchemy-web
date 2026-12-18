@@ -177,12 +177,31 @@
       "animationTooLarge": "Esta animación tiene demasiados fotogramas para su tamaño y no se puede convertir en este dispositivo."
     },
     "targetMissed": "Sigue por encima del tamaño objetivo incluso con la calidad mínima: elige un tamaño mayor o reduce las dimensiones de la imagen.",
-    "animated": "Animación conservada: {frames, plural, one {# fotograma} many {# fotogramas} other {# fotogramas}}."
+    "animated": "Animación conservada: {frames, plural, one {# fotograma} many {# fotogramas} other {# fotogramas}}.",
+    "kept": {
+      "list": "Conservado: {details}",
+      "nothing": "El original no tiene ninguno de estos datos.",
+      "date": "fecha de captura",
+      "camera": "datos de la cámara",
+      "text": "título y autor",
+      "location": "ubicación"
+    }
   },
   "settings": {
     "title": "Ajustes de {format}",
     "close": "Cerrar ajustes",
-    "metadata": "La ubicación, los datos de la cámara y demás metadatos siempre se eliminan.",
+    "metadata": {
+      "title": "Metadatos",
+      "none": "Eliminar todo",
+      "noneHint": "Sin fecha, datos de la cámara ni ubicación en los archivos convertidos. Lo mejor para compartir.",
+      "date": "Conservar la fecha y la orientación",
+      "dateHint": "Tu galería seguirá ordenando las fotos por el día en que se hicieron.",
+      "all": "Conservar todo menos la ubicación",
+      "allHint": "Fecha, cámara y ajustes, título, autor y derechos.",
+      "location": "Conservar también la ubicación",
+      "locationWarning": "Cualquiera que reciba el archivo podrá ver dónde se hizo la foto, por ejemplo, en tu casa.",
+      "unsupported": "Los archivos {format} no tienen un lugar estándar para los metadatos: se elimina todo."
+    },
     "rename": "Nombres de archivo",
     "renameHint": "{name} = nombre original, {ext} = nueva extensión, {n} = posición en la lista.",
     "originalName": "Nombre original",
@@ -198,7 +217,10 @@
       "whiteBackground": "Fondo blanco",
       "blackBackground": "Fondo negro",
       "background": "Fondo {color}",
-      "noMetadata": "Sin metadatos"
+      "noMetadata": "Sin metadatos",
+      "keepDate": "Fecha conservada",
+      "keepAll": "Metadatos conservados, sin ubicación",
+      "keepLocation": "Metadatos y ubicación conservados"
     }
   },
   "options": {

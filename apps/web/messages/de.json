@@ -177,12 +177,31 @@
       "animationTooLarge": "Diese Animation hat für ihre Größe zu viele Frames, um sie auf diesem Gerät umzuwandeln."
     },
     "targetMissed": "Auch bei der niedrigsten Qualität noch über der Zielgröße: Wähl eine größere Zielgröße oder verkleinere das Bild.",
-    "animated": "Animation erhalten: {frames, plural, one {# Frame} other {# Frames}}."
+    "animated": "Animation erhalten: {frames, plural, one {# Frame} other {# Frames}}.",
+    "kept": {
+      "list": "Behalten: {details}",
+      "nothing": "Das Original enthält keine dieser Angaben.",
+      "date": "Aufnahmedatum",
+      "camera": "Kameradaten",
+      "text": "Titel und Autor",
+      "location": "Standort"
+    }
   },
   "settings": {
     "title": "{format}-Einstellungen",
     "close": "Einstellungen schließen",
-    "metadata": "Standort, Kameradaten und andere Metadaten werden immer entfernt.",
+    "metadata": {
+      "title": "Metadaten",
+      "none": "Alles entfernen",
+      "noneHint": "Kein Datum, keine Kameradaten und kein Standort in den umgewandelten Dateien. Am besten zum Teilen.",
+      "date": "Datum und Ausrichtung behalten",
+      "dateHint": "Deine Galerie sortiert die Fotos weiterhin nach dem Aufnahmetag.",
+      "all": "Alles außer dem Standort behalten",
+      "allHint": "Datum, Kamera und Einstellungen, Titel, Autor und Copyright.",
+      "location": "Auch den Standort behalten",
+      "locationWarning": "Wer die Datei bekommt, kann sehen, wo das Foto aufgenommen wurde, zum Beispiel bei dir zu Hause.",
+      "unsupported": "{format}-Dateien haben keinen festen Platz für Metadaten: Alles wird entfernt."
+    },
     "rename": "Dateinamen",
     "renameHint": "{name} = ursprünglicher Name, {ext} = neue Endung, {n} = Position in der Liste.",
     "originalName": "Originalname",
@@ -198,7 +217,10 @@
       "whiteBackground": "Weißer Hintergrund",
       "blackBackground": "Schwarzer Hintergrund",
       "background": "Hintergrund {color}",
-      "noMetadata": "Ohne Metadaten"
+      "noMetadata": "Ohne Metadaten",
+      "keepDate": "Datum behalten",
+      "keepAll": "Metadaten behalten, ohne Standort",
+      "keepLocation": "Metadaten und Standort behalten"
     }
   },
   "options": {

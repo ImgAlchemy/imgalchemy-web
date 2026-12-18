@@ -1,5 +1,7 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
+import type { KeptKind } from './local/metadata/types.ts';
+
 /** Engines that run on the device. */
 export type LocalEngine = 'native' | 'wasm';
 
@@ -12,6 +14,8 @@ export interface ConvertRequest {
   options: ConvertOptions;
   /** Pre-decoded image, for inputs only the main thread can decode (SVG). Transferred. */
   bitmap?: ImageBitmap;
+  /** The encoded input again, when `bitmap` replaces it and its metadata is to be kept. */
+  metadataSource?: ArrayBuffer;
 }
 
 export interface ConvertResult {
@@ -27,6 +31,8 @@ export interface ConvertResult {
   animatedFrames?: number;
   /** A target file size was asked for and even the lowest quality is above it. */
   targetMissed?: boolean;
+  /** Metadata was to be kept: what the output really has (empty: the input had none). */
+  kept?: KeptKind[];
 }
 
 /** Error codes shared with the API (section 9), so the UI translates both the same way. */
