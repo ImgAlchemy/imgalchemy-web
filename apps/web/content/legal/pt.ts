@@ -21,6 +21,7 @@ const pt: LegalContent = {
               'a localização, os dados da câmera e os demais metadados são removidos do arquivo convertido.',
             ],
           },
+          'Se você adicionar uma imagem a partir de um link, seu navegador a baixa diretamente do site que a hospeda. Esse site vê a solicitação, com seu endereço IP, como se você tivesse aberto a imagem nele; não enviamos nenhum cookie nem informamos de qual página você veio. Nem o link nem a imagem chegam até nós.',
           'Não reivindicamos nenhum direito sobre suas imagens e nunca as usamos para nada além da conversão que você pediu: nada de análise, treinamento ou compartilhamento.',
         ],
       },
@@ -127,6 +128,7 @@ const pt: LegalContent = {
       0: [
         'Todas as conversões acontecem inteiramente no seu navegador: o arquivo é lido e convertido no seu dispositivo e nunca é enviado para nós. Não há upload, então não há nada para guardarmos, olharmos ou excluirmos.',
         'A localização, os dados da câmera e os demais metadados são removidos do arquivo convertido.',
+        'Se você adicionar uma imagem a partir de um link, seu navegador a baixa diretamente do site que a hospeda. Esse site vê a solicitação, com seu endereço IP, como se você tivesse aberto a imagem nele; não enviamos nenhum cookie nem informamos de qual página você veio. Nem o link nem a imagem chegam até nós.',
         'Alguns formatos precisam de mais do que um navegador consegue fazer (RAW de câmera, PSD, PDF, saída em JPEG XL). Eles aparecem como disponíveis em breve e, enquanto isso, nada é enviado para lugar nenhum.',
       ],
       1: [

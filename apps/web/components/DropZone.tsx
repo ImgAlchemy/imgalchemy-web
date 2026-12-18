@@ -12,21 +12,16 @@ import {
   useSyncExternalStore,
 } from 'react';
 
-import { filesFromClipboard, filesFromDataTransfer } from '@/lib/collectFiles.ts';
+import { filesFromClipboard, filesFromDataTransfer, isTyping } from '@/lib/collectFiles.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { useQueue } from '@/lib/store.ts';
+
+import { UrlField } from './UrlField.tsx';
 
 const FORMATS = inputFormats();
 /** `image/*` first so phones open the photo library; extensions cover HEIC, RAW, PSD, PDF… */
 const ACCEPT = ['image/*', ...FORMATS.flatMap((f) => f.extensions.map((e) => `.${e}`))].join(',');
 const ACCEPTED_LABELS = FORMATS.map((f) => f.label).join(', ');
-
-function isTyping(target: EventTarget | null): boolean {
-  return (
-    target instanceof HTMLElement &&
-    (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))
-  );
-}
 
 /** The platform never changes during a visit: nothing to subscribe to. */
 const subscribeNever = () => () => {};
@@ -140,6 +135,7 @@ export function DropZone({
       <p className="hidden text-xs text-zinc-600 sm:block dark:text-zinc-400">
         {t('dropzone.paste', { shortcut })}
       </p>
+      <UrlField />
       <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-800 dark:text-emerald-300">
         {where === 'cloud' ? (
           <Cloud className="size-4" aria-hidden="true" />

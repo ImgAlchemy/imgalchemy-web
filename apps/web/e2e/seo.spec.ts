@@ -264,7 +264,7 @@ test('pages load without errors and the server HTML is the same on every build m
   request,
 }) => {
   // The paste hint is Ctrl+V in the HTML, ⌘V only after hydration on Apple devices.
-  expect(await (await request.get('/')).text()).toContain('paste an image with Ctrl+V');
+  expect(await (await request.get('/')).text()).toContain('paste an image or its link with Ctrl+V');
   for (const path of ['/', '/heic-to-jpg', '/fr', '/ar/heic-to-jpg', '/privacy', '/fr/legal']) {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

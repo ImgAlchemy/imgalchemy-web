@@ -8,7 +8,11 @@
   },
   "header": {
     "home": "ImgAlchemy home",
-    "actions": { "converter": "Convert", "compress": "Compress", "resize": "Resize" },
+    "actions": {
+      "converter": "Convert",
+      "compress": "Compress",
+      "resize": "Resize"
+    },
     "nav": {
       "label": "Main",
       "tools": "Tools",
@@ -74,9 +78,23 @@
     "dropping": "Drop to add your images",
     "choose": "Choose images",
     "chooseFolder": "Choose a folder",
-    "paste": "You can also paste an image with {shortcut}.",
+    "paste": "You can also paste an image or its link with {shortcut}.",
     "privacy": "Your files never leave your device",
     "accepted": "Accepted: {formats}"
+  },
+  "url": {
+    "label": "Or add an image from a link",
+    "add": "Add",
+    "cancel": "Cancel",
+    "loading": "Downloading the image…",
+    "hint": "Your browser downloads it directly from its site, never through a server of ours.",
+    "invalid": "Enter a link that starts with https:// or http://.",
+    "blocked": "This site doesn't let other pages download its images, or it can't be reached. Save the image on your device, then add it here.",
+    "notFound": "The site didn't return the image. Check the link, or save the image on your device and add it here.",
+    "notImage": "This link opens a page or another kind of file, not an image. Right-click the image and copy its address.",
+    "tooLarge": "This image is too large to add from a link (max {max} MB). Save it on your device, then add it here.",
+    "offline": "You're offline. Try again once you're connected.",
+    "timeout": "The site took too long to answer. Try again, or save the image on your device and add it here."
   },
   "queue": {
     "title": "{count, plural, one {# file} other {# files}}",

@@ -8,7 +8,11 @@
   },
   "header": {
     "home": "Inicio de ImgAlchemy",
-    "actions": { "converter": "Convertir", "compress": "Comprimir", "resize": "Redimensionar" },
+    "actions": {
+      "converter": "Convertir",
+      "compress": "Comprimir",
+      "resize": "Redimensionar"
+    },
     "nav": {
       "label": "Principal",
       "tools": "Herramientas",
@@ -74,9 +78,23 @@
     "dropping": "Suelta para añadir tus imágenes",
     "choose": "Elegir imágenes",
     "chooseFolder": "Elegir una carpeta",
-    "paste": "También puedes pegar una imagen con {shortcut}.",
+    "paste": "También puedes pegar una imagen o su enlace con {shortcut}.",
     "privacy": "Tus archivos nunca salen de tu dispositivo",
     "accepted": "Formatos aceptados: {formats}"
+  },
+  "url": {
+    "label": "O añade una imagen desde un enlace",
+    "add": "Añadir",
+    "cancel": "Cancelar",
+    "loading": "Descargando la imagen…",
+    "hint": "Tu navegador la descarga directamente de su sitio, nunca a través de un servidor nuestro.",
+    "invalid": "Escribe un enlace que empiece por https:// o http://.",
+    "blocked": "Este sitio no permite que otras páginas descarguen sus imágenes, o no se puede acceder a él. Guarda la imagen en tu dispositivo y añádela aquí.",
+    "notFound": "El sitio no devolvió la imagen. Revisa el enlace, o guarda la imagen en tu dispositivo y añádela aquí.",
+    "notImage": "Este enlace abre una página u otro tipo de archivo, no una imagen. Haz clic derecho en la imagen y copia su dirección.",
+    "tooLarge": "Esta imagen es demasiado grande para añadirla desde un enlace (máx. {max} MB). Guárdala en tu dispositivo y añádela aquí.",
+    "offline": "No tienes conexión. Inténtalo de nuevo cuando la recuperes.",
+    "timeout": "El sitio tarda demasiado en responder. Inténtalo de nuevo, o guarda la imagen en tu dispositivo y añádela aquí."
   },
   "queue": {
     "title": "{count, plural, one {# archivo} other {# archivos}}",
