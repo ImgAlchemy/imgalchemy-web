@@ -6,6 +6,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+- Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
+
 ### Animations
 
 - Animated GIF, WebP and PNG (APNG) are converted with all their frames, timing and loop count,
@@ -19,6 +21,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ### Converter
 
+- Compare a converted image with its original, full screen: a divider to drag, zoom up to 400 %, and
+  the quality of that file alone, with the new size and look right away.
 - Add an image from a link: type or paste its address, and the browser downloads it straight from
   its site, never through a server of ours. When the site doesn't allow it, a message explains
   what to do instead.

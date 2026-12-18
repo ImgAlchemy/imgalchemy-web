@@ -252,7 +252,7 @@ export function OptionControl({
   }
 }
 
-function RangeControl({
+export function RangeControl({
   id,
   label,
   hint,

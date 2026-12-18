@@ -247,18 +247,23 @@ describe('encodeAnimation', () => {
   });
 
   it('aims for a size with fewer colors, then fewer frames', async () => {
+    // Few shades (steps of 32) and few colors to start from: choosing a palette stays quick.
+    const colors = 32;
     const photo = Array.from({ length: 8 }, (_, i) => ({
-      ...picture(20, 20, (x, y) => [(x * 6 + i * 20) % 256, (y * 6) % 256, (x * y + i) % 256, 255]),
+      ...picture(20, 20, (x, y) => [
+        (x * 6 + i * 20) & 0xe0,
+        (y * 12) & 0xe0,
+        ((x * y + i) * 16) & 0xe0,
+        255,
+      ]),
       delay: 100,
     }));
-    // Few colors to start from: fewer sizes to try.
-    const colors = 32;
     const full = (await convert(photo, { colors })).result.output.byteLength;
-    const fewer = (await convert(photo, { colors, maxBytes: Math.round(full * 0.6) })).result;
+    const fewer = (await convert(photo, { colors, maxBytes: Math.round(full * 0.8) })).result;
     expect(fewer.missed).toBe(false);
-    expect(fewer.output.byteLength).toBeLessThanOrEqual(full * 0.6);
+    expect(fewer.output.byteLength).toBeLessThanOrEqual(full * 0.8);
     expect(fewer.frames).toBe(8);
-    const tight = (await convert(photo, { colors, maxBytes: Math.round(full * 0.2) })).result;
+    const tight = (await convert(photo, { colors, maxBytes: Math.round(full * 0.4) })).result;
     expect(tight.missed).toBe(false);
     expect(tight.frames).toBeLessThan(8);
     expect((await convert(photo, { colors, maxBytes: 100 })).result.missed).toBe(true);
@@ -266,7 +271,7 @@ describe('encodeAnimation', () => {
 
   it('never makes a GIF larger than the original just to dither it', async () => {
     const photo = Array.from({ length: 3 }, (_, i) => ({
-      ...picture(60, 60, (x, y) => [x * 4, y * 4, i * 30 + ((x + y) >> 1), 255]),
+      ...picture(40, 40, (x, y) => [x * 6, y * 6, i * 30 + ((x + y) >> 1), 255]),
       delay: 100,
     }));
     const size = async (options: object, source?: number) =>

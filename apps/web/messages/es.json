@@ -125,7 +125,10 @@
     "retryShort": "Reintentar",
     "badgeDevice": "En tu dispositivo",
     "badgeCloud": "Nube segura",
-    "deleteFromServer": "Eliminar {name} de nuestro servidor ahora"
+    "deleteFromServer": "Eliminar {name} de nuestro servidor ahora",
+    "compare": "Comparar {name} con el original",
+    "compareShort": "Comparar",
+    "ownQuality": "Calidad {quality}, solo para este archivo."
   },
   "rejected": {
     "title": "{count, plural, one {No se pudo añadir # archivo} other {No se pudieron añadir # archivos}}",
@@ -351,6 +354,27 @@
     "more": "Política de privacidad",
     "label": "Consentimiento de cookies"
   },
+  "studio": {
+    "next": "Guardar PNG y procesar la siguiente imagen",
+    "keyboard": "Pincel con teclado",
+    "cut": "Quitar fondo",
+    "up": "Ampliar imagen",
+    "cutInfo": "Recorta el sujeto en tu dispositivo y retoca los bordes con el pincel.",
+    "upInfo": "Amplía fotos e ilustraciones 2 o 4 veces en tu dispositivo.",
+    "model": "Modelo",
+    "photo": "Foto",
+    "art": "Ilustración",
+    "load": "La primera vez se descargan el modelo ({size} MB) y el motor (unos {runtime} MB). Las imágenes quedan en tu dispositivo.",
+    "time": "Tiempo estimado ≈ {seconds} s según tu dispositivo.",
+    "working": "Procesando",
+    "limit": "Límite de 8000 px por lado y 32 megapíxeles.",
+    "failed": "Error de procesamiento. Revisa la conexión o prueba un JPEG, PNG o WebP más pequeño para ahorrar memoria.",
+    "erase": "Borrar",
+    "restore": "Restaurar",
+    "brush": "Radio del pincel",
+    "color": "Color de fondo",
+    "compare": "Original a la izquierda, resultado a la derecha"
+  },
   "tools": {
     "resize": {
       "title": "Cambiar tamaño",
@@ -391,5 +415,23 @@
       "noLimit": "Sin límite",
       "hint": "Para llegar a un peso, primero se quita el tramado, después colores y por último fotogramas. Las proporciones siempre se mantienen."
     }
+  },
+  "compare": {
+    "title": "Comparar",
+    "close": "Cerrar la comparación",
+    "original": "Original",
+    "result": "Convertida",
+    "divider": "Separador entre el original y la imagen convertida",
+    "dividerValue": "{percent} del original",
+    "stage": "Imagen: las flechas la mueven, + y − cambian el zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Acercar",
+    "zoomOut": "Alejar",
+    "fit": "Ajustar",
+    "qualityHint": "Solo cambia este archivo.",
+    "loading": "Cargando las imágenes…",
+    "failed": "Estas imágenes no se pueden mostrar aquí, pero puedes descargar el resultado.",
+    "updating": "Convirtiendo de nuevo…",
+    "updateFailed": "No se pudo aplicar la nueva calidad. Prueba con otra."
   }
 }

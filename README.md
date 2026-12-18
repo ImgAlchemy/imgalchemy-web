@@ -38,6 +38,8 @@ German, Portuguese and Arabic.
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
   [resize](https://imgalchemy.com/resize) with a first-image size preview, a width and height swap button and presets for Instagram, Full HD and 4K.
+- **Comparison**: see a converted image next to its original, full screen, with a divider and zoom
+  up to 400 %, and change the quality of that file alone.
 - **Downloads**: compare total sizes before and after conversion, then download individual
   results or a ZIP of the files that are ready.
 - **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom
@@ -132,3 +134,9 @@ Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
 ## License
 
 [MIT](./LICENSE). Third-party libraries and codecs: [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
+
+### On-device image tools
+
+Use /remove-background for transparent cutouts and brush corrections. Use /upscale for 2× and 4× enlargement with photo and illustration models. Pick one or more browser-readable images. Save each result before advancing. Outputs are limited to 8,000 pixels per side and 32 megapixels. Time estimates vary with the hardware.
+
+Development and production builds fetch and verify the assets listed in apps/web/scripts/inference.mjs. Deploy the entire static export, including /inference/. The browser requests the runtime and selected model only after starting a job. WebGPU falls back to WASM. Model storage depends on browser cache availability.

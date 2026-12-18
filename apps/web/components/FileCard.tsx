@@ -12,6 +12,7 @@ import {
   LoaderCircle,
   Lock,
   RotateCcw,
+  SquareSplitHorizontal,
   Trash2,
   TriangleAlert,
   X,
@@ -20,6 +21,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { track } from '@/lib/analytics.ts';
+import { LOCAL_DECODABLE } from '@/lib/engine/capabilities.ts';
 import type { KeptKind } from '@/lib/engine/local/metadata/types.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { sizeChange } from '@/lib/naming.ts';
@@ -30,10 +32,12 @@ import { FormatChip } from './FormatChip.tsx';
 export const FileCard = memo(function FileCard({
   item,
   downloadName,
+  onCompare,
 }: {
   item: QueueItem;
   /** From the rename pattern, unique in the list (null until converted). */
   downloadName: string | null;
+  onCompare: (id: string) => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -60,8 +64,22 @@ export const FileCard = memo(function FileCard({
     !!item.conversion.cloudJobId &&
     !item.conversion.cloudDeleted;
 
+  const canCompare =
+    item.conversion.status === 'done' &&
+    // Decoded on the device when the browser can't show them; a PDF isn't an image to compare.
+    LOCAL_DECODABLE.has(item.conversion.format) &&
+    LOCAL_DECODABLE.has(item.format);
+  const ownQuality =
+    item.conversion.status === 'done'
+      ? item.overrides?.[item.conversion.format]?.quality
+      : undefined;
+
   return (
-    <div className="flex items-center gap-3 rounded-(--radius-card) border border-zinc-200 bg-white p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
+    <div
+      id={`card-${item.id}`}
+      tabIndex={-1}
+      className="flex flex-wrap items-center gap-3 rounded-(--radius-card) border border-zinc-200 bg-white p-3 shadow-xs dark:border-zinc-800 dark:bg-zinc-900"
+    >
       <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-zinc-100 dark:bg-zinc-800">
         {item.previewUrl ? (
           // Object URLs can't go through next/image.
@@ -83,7 +101,8 @@ export const FileCard = memo(function FileCard({
           <FormatChip format={item.format} />
         )}
       </div>
-      <div className="min-w-0 flex-1">
+      {/* On small screens the buttons go below the text when they need the room. */}
+      <div className="min-w-0 flex-1 basis-40">
         <p className="truncate text-sm font-medium" title={item.file.name}>
           <bdi>{item.file.name}</bdi>
         </p>
@@ -117,69 +136,88 @@ export const FileCard = memo(function FileCard({
           format={item.format}
           before={item.file.size}
         />
+        {ownQuality !== undefined && (
+          <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+            {t('card.ownQuality', { quality: String(ownQuality) })}
+          </p>
+        )}
         {item.conversion.status === 'done' && item.conversion.cloudDeleted && (
           <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
             {t('status.deletedFromServer')}
           </p>
         )}
       </div>
-      {canStop && (
+      <div className="ms-auto flex shrink-0 items-center gap-2 sm:gap-3">
+        {canStop && (
+          <button
+            type="button"
+            onClick={() => cancelOne(item.id)}
+            aria-label={t('card.stop', { name: item.file.name })}
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            <CircleStop className="size-5" aria-hidden="true" />
+          </button>
+        )}
+        {canRetry && (
+          <button
+            type="button"
+            onClick={() => retry(item.id)}
+            aria-label={t('card.retry', { name: item.file.name })}
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-zinc-300 px-3 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:bg-zinc-800"
+          >
+            <RotateCcw className="size-4 rtl:-scale-x-100" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('card.retryShort')}</span>
+          </button>
+        )}
+        {canDeleteFromServer && (
+          <button
+            type="button"
+            onClick={() => void deleteFromServer(item.id).catch(() => undefined)}
+            aria-label={t('card.deleteFromServer', { name: item.file.name })}
+            title={t('card.deleteFromServer', { name: item.file.name })}
+            className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+          >
+            <Trash2 className="size-5" aria-hidden="true" />
+          </button>
+        )}
+        {canCompare && (
+          <button
+            id={`compare-${item.id}`}
+            type="button"
+            onClick={() => onCompare(item.id)}
+            aria-label={t('card.compare', { name: item.file.name })}
+            className="flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg border border-zinc-300 px-2 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent sm:px-3 dark:border-zinc-700 dark:hover:bg-zinc-800"
+          >
+            <SquareSplitHorizontal className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('card.compareShort')}</span>
+          </button>
+        )}
+        {item.conversion.status === 'done' && downloadName && (
+          <a
+            href={item.conversion.url}
+            download={downloadName}
+            onClick={() => {
+              markDownloaded([item.id]);
+              if (item.conversion.status === 'done') {
+                track({ name: 'image_download', props: { format: item.conversion.format } });
+              }
+            }}
+            aria-label={t('card.download', { name: downloadName })}
+            className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Download className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">{t('card.downloadShort')}</span>
+          </a>
+        )}
         <button
           type="button"
-          onClick={() => cancelOne(item.id)}
-          aria-label={t('card.stop', { name: item.file.name })}
+          onClick={() => remove(item.id)}
+          aria-label={t('card.remove', { name: item.file.name })}
           className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
         >
-          <CircleStop className="size-5" aria-hidden="true" />
+          <X className="size-5" aria-hidden="true" />
         </button>
-      )}
-      {canRetry && (
-        <button
-          type="button"
-          onClick={() => retry(item.id)}
-          aria-label={t('card.retry', { name: item.file.name })}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg border border-zinc-300 px-3 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:bg-zinc-800"
-        >
-          <RotateCcw className="size-4 rtl:-scale-x-100" aria-hidden="true" />
-          <span className="hidden sm:inline">{t('card.retryShort')}</span>
-        </button>
-      )}
-      {canDeleteFromServer && (
-        <button
-          type="button"
-          onClick={() => void deleteFromServer(item.id).catch(() => undefined)}
-          aria-label={t('card.deleteFromServer', { name: item.file.name })}
-          title={t('card.deleteFromServer', { name: item.file.name })}
-          className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-        >
-          <Trash2 className="size-5" aria-hidden="true" />
-        </button>
-      )}
-      {item.conversion.status === 'done' && downloadName && (
-        <a
-          href={item.conversion.url}
-          download={downloadName}
-          onClick={() => {
-            markDownloaded([item.id]);
-            if (item.conversion.status === 'done') {
-              track({ name: 'image_download', props: { format: item.conversion.format } });
-            }
-          }}
-          aria-label={t('card.download', { name: downloadName })}
-          className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg bg-accent px-3 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          <Download className="size-4" aria-hidden="true" />
-          <span className="hidden sm:inline">{t('card.downloadShort')}</span>
-        </a>
-      )}
-      <button
-        type="button"
-        onClick={() => remove(item.id)}
-        aria-label={t('card.remove', { name: item.file.name })}
-        className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
-      >
-        <X className="size-5" aria-hidden="true" />
-      </button>
+      </div>
     </div>
   );
 });
