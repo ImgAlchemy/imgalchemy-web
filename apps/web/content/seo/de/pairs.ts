@@ -804,36 +804,64 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'pdf-to-jpg': {
-    title: 'PDF in JPG umwandeln – gratis, 1. Seite',
+    title: 'PDF in JPG',
     description:
-      'Die erste Seite eines PDFs kostenlos in ein JPG-Bild umwandeln. Gerendert auf unserem sicheren Server, innerhalb einer Stunde gelöscht.',
-    answer:
-      'Um PDF in JPG umzuwandeln, zieh das PDF auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade das JPG der ersten Seite herunter. Das ist kostenlos, und die Datei wird innerhalb einer Stunde gelöscht.',
+      'Wandle PDF-Seiten im Browser in JPG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    answer: 'Wandle PDF-Seiten im Browser in JPG um. Wähle die Auflösung und die Hintergrundfarbe.',
     explainer: [
-      'PDF ist für Dokumente gemacht, nicht für Bilder. Brauchst du ein Bild einer Seite – um einen Flyer in sozialen Netzwerken zu posten, eine Seite in eine Präsentation einzufügen, ein Dokument als Vorschau zu zeigen oder es dort hochzuladen, wo nur Bilder erlaubt sind –, ist JPG das passende Format.',
-      'Unser Server rendert die Seite mit PDFium, der PDF-Engine des Chrome-Browsers, mit 150 dpi. Das ergibt ein scharfes Bild für Bildschirm und Dokumente, das anschließend als JPG gespeichert wird. Text, Vektorgrafiken und Fotos der Seite werden so gerendert, wie sie in einem PDF-Reader erscheinen.',
-      'Vorerst wird nur die erste Seite umgewandelt; ein vollständiger Export aller Seiten ist geplant. Dateien werden nur mit deiner Zustimmung hochgeladen und innerhalb einer Stunde gelöscht, kostenlos sind 20 Cloud-Umwandlungen pro Tag und 50 MB pro Datei.',
-      'Besteht eine Seite vor allem aus Text oder Strichzeichnungen, wähle lieber PNG als Zielformat: Die Buchstaben bleiben schärfer, und die Datei ist oft kleiner als ein JPG.',
+      'JPG spart Platz bei Seiten mit vielen Fotos. Lass das Feld leer, um das gesamte Dokument in JPG umzuwandeln. Mit der Eingabe 1-3,5 erhältst du die ersten drei Seiten und die fünfte Seite. Der Name jeder JPG-Datei enthält die ursprüngliche Seitenzahl. So findest du die Vorlage auch dann wieder, wenn du ein ganzes Kapitel auslässt.',
+      'Die Einstellung gilt für alle ausgewählten Seiten. Beginne mit 150 DPI für eine gut lesbare JPG-Datei auf dem Bildschirm. Wähle 72 DPI für kleine Vorschaubilder und 300 DPI für feine Details im Druck. Bei doppelter Auflösung hat jede Seite viermal so viele Pixel. Teste eine einzelne Seite, bevor du ein langes Dokument in JPG umwandelst.',
+      'Lade jedes JPG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP. Öffne eine Seite in Originalgröße und prüfe die Hintergrundfarbe und kleine Buchstaben, bevor du die übrigen JPG-Bilder an andere weitergibst. Der Browser erstellt die JPG-Bilder lokal. Entferne vorher den Passwortschutz.',
     ],
     faq: [
       {
-        q: 'Kann ich alle Seiten eines PDFs in JPG umwandeln?',
-        a: 'Noch nicht: Umgewandelt wird die erste Seite. Der Export aller Seiten ist geplant.',
+        q: 'Welche Seiten werden zu JPG?',
+        a: 'Lass das Feld leer, um das gesamte Dokument in JPG umzuwandeln.',
       },
       {
-        q: 'Welche Auflösung hat das JPG?',
-        a: 'Die Seite wird mit 150 dpi gerendert. Eine A4-Seite ergibt ein Bild von etwa 1240 × 1754 Pixeln.',
+        q: 'Welche Auflösung eignet sich für JPG?',
+        a: 'Beginne mit 150 DPI für eine gut lesbare JPG-Datei auf dem Bildschirm.',
       },
       {
-        q: 'Ist es sicher, ein PDF hochzuladen?',
-        a: 'Dateien werden nur mit deiner Zustimmung gesendet, sofort umgewandelt und innerhalb einer Stunde gelöscht. Vertrauliche Dokumente lädst du am besten bei keinem Onlinedienst hoch.',
+        q: 'Wie speichere ich mehrere JPG-Bilder?',
+        a: 'Lade jedes JPG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP.',
       },
       {
-        q: 'Sollte ich PDF lieber in PNG umwandeln?',
-        a: 'Bei Seiten voller Text und Diagramme liefert PNG schärfere Buchstaben; wähle im Konverter PNG als Zielformat.',
+        q: 'Muss ich für JPG die PDF hochladen?',
+        a: 'Der Browser erstellt die JPG-Bilder lokal.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF in PNG',
+    description:
+      'Wandle PDF-Seiten im Browser in PNG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    answer: 'Wandle PDF-Seiten im Browser in PNG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    explainer: [
+      'PNG bewahrt die scharfen Kanten von Buchstaben und Linien. Lass das Feld leer, um das gesamte Dokument in PNG umzuwandeln. Mit der Eingabe 1-3,5 erhältst du die ersten drei Seiten und die fünfte Seite. Der Name jeder PNG-Datei enthält die ursprüngliche Seitenzahl. So findest du die Vorlage auch dann wieder, wenn du ein ganzes Kapitel auslässt.',
+      'Die Einstellung gilt für alle ausgewählten Seiten. Beginne mit 150 DPI für eine gut lesbare PNG-Datei auf dem Bildschirm. Wähle 72 DPI für kleine Vorschaubilder und 300 DPI für feine Details im Druck. Bei doppelter Auflösung hat jede Seite viermal so viele Pixel. Teste eine einzelne Seite, bevor du ein langes Dokument in PNG umwandelst.',
+      'Lade jedes PNG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP. Öffne eine Seite in Originalgröße und prüfe die Hintergrundfarbe und kleine Buchstaben, bevor du die übrigen PNG-Bilder an andere weitergibst. Der Browser erstellt die PNG-Bilder lokal. Entferne vorher den Passwortschutz.',
+    ],
+    faq: [
+      {
+        q: 'Welche Seiten werden zu PNG?',
+        a: 'Lass das Feld leer, um das gesamte Dokument in PNG umzuwandeln.',
+      },
+      {
+        q: 'Welche Auflösung eignet sich für PNG?',
+        a: 'Beginne mit 150 DPI für eine gut lesbare PNG-Datei auf dem Bildschirm.',
+      },
+      {
+        q: 'Wie speichere ich mehrere PNG-Bilder?',
+        a: 'Lade jedes PNG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP.',
+      },
+      {
+        q: 'Muss ich für PNG die PDF hochladen?',
+        a: 'Der Browser erstellt die PNG-Bilder lokal.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'JPEG XL in JPG umwandeln – kostenlos & privat',

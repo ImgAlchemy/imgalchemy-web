@@ -21,6 +21,8 @@ _Turn any image into any format. Private, instant, free._
 
 </div>
 
+Drop a PDF to render selected pages locally with PDF.js. Set the background and resolution, then download images individually or in a ZIP.
+
 ImgAlchemy converts images between formats right in your browser: HEIC, WebP, AVIF, PNG, JPG,
 GIF, TIFF, BMP, SVG, ICO, JPEG XL and more. Files are converted on your device and never
 uploaded. There is no account and no ads, and it is available in English, French, Spanish,

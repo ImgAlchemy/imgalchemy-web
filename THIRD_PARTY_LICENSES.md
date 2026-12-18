@@ -1,5 +1,7 @@
 # Third-party licenses
 
+PDF.js (pdfjs-dist, Mozilla, Apache-2.0) is served locally on demand. The distribution license and bundled font and WASM notices ship under /pdfjs/.
+
 Libraries that ship to the browser with ImgAlchemy, with their license. Each license text is in
 the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly also include the
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).

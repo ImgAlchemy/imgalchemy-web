@@ -33,6 +33,7 @@ export const PAIR_SLUGS = [
   'dng-to-jpg',
   'psd-to-png',
   'pdf-to-jpg',
+  'pdf-to-png',
   'jxl-to-jpg',
   'jpg-to-jxl',
   'jpg-to-pdf',

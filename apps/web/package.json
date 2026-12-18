@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/inference.mjs && next dev --port 3000",
-    "build": "node scripts/inference.mjs && next build && node scripts/pages-build.ts",
+    "dev": "node scripts/inference.mjs && node scripts/pdf-assets.mjs && next dev --port 3000",
+    "build": "node scripts/inference.mjs && node scripts/pdf-assets.mjs && next build && node scripts/pages-build.ts",
     "start": "node scripts/pages-serve.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "i18n:check": "node scripts/i18n-check.js",
@@ -31,6 +31,7 @@
     "next": "16.4.6",
     "next-intl": "4.16.2",
     "onnxruntime-web": "1.22.0",
+    "pdfjs-dist": "^6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "utif2": "4.1.0",

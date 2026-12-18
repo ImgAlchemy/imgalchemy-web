@@ -46,7 +46,7 @@ const cases: Array<[FormatId, FormatId, ConvertOptions, Engine | null]> = [
   ['heic', 'tiff', {}, 'server'],
   ['raw', 'jpg', {}, 'server'],
   ['psd', 'png', {}, 'server'],
-  ['pdf', 'jpg', {}, 'server'],
+  ['pdf', 'jpg', {}, 'wasm'],
   ['jpg', 'pdf', {}, 'wasm'],
   ['svg', 'pdf', {}, 'wasm'],
   ['tga', 'png', {}, 'server'],

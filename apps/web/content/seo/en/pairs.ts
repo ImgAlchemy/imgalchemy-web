@@ -792,36 +792,66 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'pdf-to-jpg': {
-    title: 'PDF to JPG Converter — Free, First Page',
+    title: 'PDF to JPG',
     description:
-      'Turn the first page of a PDF into a JPG image for free. Rendered on our secure server, files deleted within an hour.',
+      'Convert selected PDF pages into JPG images in your browser. Choose the resolution and background before rendering.',
     answer:
-      'To convert PDF to JPG, drop the PDF on ImgAlchemy, agree to use our secure server, and download the JPG of its first page. It is free and the file is deleted within an hour.',
+      'Convert selected PDF pages into JPG images in your browser. Choose the resolution and background before rendering.',
     explainer: [
-      'PDF is made for documents, not images. When you need a picture of a page, to put a flyer on social media, insert a page into a slide, preview a document or upload it where only images are accepted, a JPG is the format to use.',
-      'Our server renders the page with PDFium, the PDF engine of the Chrome browser, at 150 dots per inch, which gives a sharp image for screens and documents, then saves it as a JPG. Text, vector graphics and photos on the page are all rendered as they appear in a PDF reader.',
-      'For now only the first page is converted; full multi-page export is planned. Files are uploaded only after you agree, are deleted within an hour, and the free limits are 20 cloud conversions per day and 50 MB per file.',
-      'For pages that are mostly text or line drawings, pick PNG as the target instead: letters stay sharper and the file is often smaller than a JPG.',
+      'JPG suits photo albums and keeps files small. Leave the field empty to export the entire PDF as JPG files, or enter 1-3,5 to include the first three pages and page five. The numbers in each JPG filename refer to the original document, so you can match an image to its source even when you skip a section.',
+      'Start with 150 DPI for a readable JPG preview on a screen. Choose 72 DPI for small thumbnails or 300 DPI for printing and fine details. Doubling the resolution creates four times as many pixels per page, so try a short range before converting a long document to JPG.',
+      'Download each JPG image separately or use the ZIP button once the queue finishes. Open one page at its actual size to check small text and the background color before sending the whole set of JPG images to someone else. Your browser renders the pages locally. Unlock protected documents before creating JPG images.',
     ],
     faq: [
       {
-        q: 'Can I convert every page of a PDF to JPG?',
-        a: 'Not yet: the first page is converted. Exporting all pages is planned.',
+        q: 'Which PDF pages become JPG images?',
+        a: 'Leave the field empty to export the entire PDF as JPG files, or enter 1-3,5 to include the first three pages and page five.',
       },
       {
-        q: 'What resolution is the JPG?',
-        a: 'The page is rendered at 150 DPI. An A4 page gives an image of about 1240×1754 pixels.',
+        q: 'Which resolution works for JPG?',
+        a: 'Start with 150 DPI for a readable JPG preview on a screen.',
       },
       {
-        q: 'Is it safe to upload a PDF?',
-        a: 'Files are sent only after you agree, converted right away and deleted within an hour. Avoid uploading confidential documents to any online service if you can.',
+        q: 'How do I save multiple JPG files?',
+        a: 'Download each JPG image separately or use the ZIP button once the queue finishes.',
       },
       {
-        q: 'Should I use PDF to PNG instead?',
-        a: 'For pages full of text and diagrams, PNG gives sharper letters; choose PNG as the target in the converter.',
+        q: 'Does PDF to JPG require an upload?',
+        a: 'Your browser renders the pages locally. Unlock protected documents before creating JPG images.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF to PNG',
+    description:
+      'Convert selected PDF pages into PNG images in your browser. Choose the resolution and background before rendering.',
+    answer:
+      'Convert selected PDF pages into PNG images in your browser. Choose the resolution and background before rendering.',
+    explainer: [
+      'PNG preserves sharp text and lines without compression artifacts. Leave the field empty to export the entire PDF as PNG files, or enter 1-3,5 to include the first three pages and page five. The numbers in each PNG filename refer to the original document, so you can match an image to its source even when you skip a section.',
+      'Start with 150 DPI for a readable PNG preview on a screen. Choose 72 DPI for small thumbnails or 300 DPI for printing and fine details. Doubling the resolution creates four times as many pixels per page, so try a short range before converting a long document to PNG.',
+      'Download each PNG image separately or use the ZIP button once the queue finishes. Open one page at its actual size to check small text and the background color before sending the whole set of PNG images to someone else. Your browser renders the pages locally. Unlock protected documents before creating PNG images.',
+    ],
+    faq: [
+      {
+        q: 'Which PDF pages become PNG images?',
+        a: 'Leave the field empty to export the entire PDF as PNG files, or enter 1-3,5 to include the first three pages and page five.',
+      },
+      {
+        q: 'Which resolution works for PNG?',
+        a: 'Start with 150 DPI for a readable PNG preview on a screen.',
+      },
+      {
+        q: 'How do I save multiple PNG files?',
+        a: 'Download each PNG image separately or use the ZIP button once the queue finishes.',
+      },
+      {
+        q: 'Does PDF to PNG require an upload?',
+        a: 'Your browser renders the pages locally. Unlock protected documents before creating PNG images.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'JPEG XL to JPG Converter — Free & Private',

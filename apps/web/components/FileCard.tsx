@@ -67,6 +67,7 @@ export const FileCard = memo(function FileCard({
   const canCompare =
     item.conversion.status === 'done' &&
     // Decoded on the device when the browser can't show them; a PDF isn't an image to compare.
+    item.conversion.format !== 'pdf' &&
     LOCAL_DECODABLE.has(item.conversion.format) &&
     LOCAL_DECODABLE.has(item.format);
   const ownQuality =

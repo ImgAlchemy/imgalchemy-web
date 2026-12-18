@@ -792,36 +792,66 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'pdf-to-jpg': {
-    title: 'Convertir PDF en JPG — gratuit, 1re page',
+    title: 'PDF en JPG',
     description:
-      'Transformez la première page d’un PDF en image JPG, gratuitement. Rendu sur notre serveur sécurisé, fichiers supprimés sous une heure.',
+      'Convertissez les pages du PDF en images JPG dans votre navigateur. Choisissez la résolution et la couleur du fond.',
     answer:
-      'Pour convertir un PDF en JPG, déposez le PDF sur ImgAlchemy, acceptez l’utilisation de notre serveur sécurisé et téléchargez le JPG de sa première page. C’est gratuit et le fichier est supprimé sous une heure.',
+      'Convertissez les pages du PDF en images JPG dans votre navigateur. Choisissez la résolution et la couleur du fond.',
     explainer: [
-      'Le PDF est fait pour les documents, pas pour les images. Quand il vous faut une image d’une page, pour publier un flyer sur les réseaux sociaux, insérer une page dans une présentation, prévisualiser un document ou le déposer là où seules les images sont acceptées, le JPG est le format qu’il faut.',
-      'Notre serveur rend la page avec PDFium, le moteur PDF du navigateur Chrome, à 150 points par pouce, ce qui donne une image nette pour l’écran et les documents, puis l’enregistre en JPG. Texte, graphiques vectoriels et photos de la page sont rendus tels qu’ils apparaissent dans un lecteur PDF.',
-      'Pour l’instant, seule la première page est convertie ; l’export complet multipage est prévu. Les fichiers ne sont envoyés qu’avec votre accord et sont supprimés sous une heure ; les limites gratuites sont de 20 conversions cloud par jour et de 50 Mo par fichier.',
-      'Pour une page surtout composée de texte ou de dessins au trait, choisissez plutôt le PNG comme format de sortie : les lettres restent plus nettes et le fichier est souvent plus léger qu’un JPG.',
+      'Le JPG convient aux pages de photos et limite leur poids. Laissez le champ vide pour convertir tout le PDF en JPG ou saisissez 1-3,5 pour obtenir les trois premières pages et la cinquième. Le nom de chaque image JPG reprend le numéro de la page dans le document original, même si vous sautez un chapitre.',
+      'Commencez à 150 DPI pour lire le fichier JPG sur un écran. Choisissez 72 DPI pour une vignette et 300 DPI pour imprimer des détails fins. Doubler la résolution multiplie par quatre le nombre de pixels. Essayez une page avant de convertir tout un rapport en JPG.',
+      'Téléchargez les fichiers JPG séparément ou récupérez le ZIP une fois la conversion terminée. Ouvrez une image à sa taille réelle pour vérifier le fond et la lisibilité des petites lettres avant de partager le reste des images JPG. Votre navigateur crée les images JPG localement. Déverrouillez les PDF protégés au préalable.',
     ],
     faq: [
       {
-        q: 'Peut-on convertir toutes les pages d’un PDF en JPG ?',
-        a: 'Pas encore : la première page est convertie. L’export de toutes les pages est prévu.',
+        q: 'Quelles pages seront converties en JPG ?',
+        a: 'Laissez le champ vide pour convertir tout le PDF en JPG ou saisissez 1-3,5 pour obtenir les trois premières pages et la cinquième.',
       },
       {
-        q: 'Quelle est la résolution du JPG ?',
-        a: 'La page est rendue à 150 DPI. Une page A4 donne une image d’environ 1240×1754 pixels.',
+        q: 'Quelle résolution choisir pour le format JPG ?',
+        a: 'Commencez à 150 DPI pour lire le fichier JPG sur un écran.',
       },
       {
-        q: 'Est-ce sûr d’envoyer un PDF ?',
-        a: 'Les fichiers ne partent qu’avec votre accord, sont convertis aussitôt et supprimés sous une heure. Évitez, si possible, d’envoyer des documents confidentiels à quelque service en ligne que ce soit.',
+        q: 'Comment récupérer plusieurs images JPG ?',
+        a: 'Téléchargez les fichiers JPG séparément ou récupérez le ZIP une fois la conversion terminée.',
       },
       {
-        q: 'Vaut-il mieux convertir le PDF en PNG ?',
-        a: 'Pour des pages pleines de texte et de schémas, le PNG donne des lettres plus nettes : choisissez PNG comme format de sortie dans le convertisseur.',
+        q: 'Faut-il envoyer le PDF pour obtenir un JPG ?',
+        a: 'Votre navigateur crée les images JPG localement.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF en PNG',
+    description:
+      'Convertissez les pages du PDF en images PNG dans votre navigateur. Choisissez la résolution et la couleur du fond.',
+    answer:
+      'Convertissez les pages du PDF en images PNG dans votre navigateur. Choisissez la résolution et la couleur du fond.',
+    explainer: [
+      'Le PNG conserve les contours nets des caractères et des dessins. Laissez le champ vide pour convertir tout le PDF en PNG ou saisissez 1-3,5 pour obtenir les trois premières pages et la cinquième. Le nom de chaque image PNG reprend le numéro de la page dans le document original, même si vous sautez un chapitre.',
+      'Commencez à 150 DPI pour lire le fichier PNG sur un écran. Choisissez 72 DPI pour une vignette et 300 DPI pour imprimer des détails fins. Doubler la résolution multiplie par quatre le nombre de pixels. Essayez une page avant de convertir tout un rapport en PNG.',
+      'Téléchargez les fichiers PNG séparément ou récupérez le ZIP une fois la conversion terminée. Ouvrez une image à sa taille réelle pour vérifier le fond et la lisibilité des petites lettres avant de partager le reste des images PNG. Votre navigateur crée les images PNG localement. Déverrouillez les PDF protégés au préalable.',
+    ],
+    faq: [
+      {
+        q: 'Quelles pages seront converties en PNG ?',
+        a: 'Laissez le champ vide pour convertir tout le PDF en PNG ou saisissez 1-3,5 pour obtenir les trois premières pages et la cinquième.',
+      },
+      {
+        q: 'Quelle résolution choisir pour le format PNG ?',
+        a: 'Commencez à 150 DPI pour lire le fichier PNG sur un écran.',
+      },
+      {
+        q: 'Comment récupérer plusieurs images PNG ?',
+        a: 'Téléchargez les fichiers PNG séparément ou récupérez le ZIP une fois la conversion terminée.',
+      },
+      {
+        q: 'Faut-il envoyer le PDF pour obtenir un PNG ?',
+        a: 'Votre navigateur crée les images PNG localement.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'Convertir JPEG XL en JPG — gratuit et privé',

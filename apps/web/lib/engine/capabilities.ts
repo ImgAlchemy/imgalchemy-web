@@ -21,6 +21,7 @@ export const LOCAL_DECODABLE: ReadonlySet<FormatId> = new Set([
   'tiff',
   'jxl',
   'heic',
+  'pdf',
 ]);
 
 /** Outputs the local engine writes today, in the order the target picker shows them. */

@@ -10,7 +10,6 @@ const CLOUD_ONLY = [
   'cr2-to-jpg',
   'dng-to-jpg',
   'psd-to-png',
-  'pdf-to-jpg',
   'jpg-to-jxl',
 ];
 
@@ -40,6 +39,7 @@ const PAIRS = [
   'dng-to-jpg',
   'psd-to-png',
   'pdf-to-jpg',
+  'pdf-to-png',
   'jxl-to-jpg',
   'jpg-to-jxl',
 ];
@@ -128,7 +128,7 @@ test('every pair page answers, with valid structured data', async ({ request }) 
 test('every language has its pages, and unknown pairs are 404', async ({ request }) => {
   for (const url of [
     '/foo-to-bar',
-    '/pdf-to-png',
+    '/pdf-to-xyz',
     '/de/foo-to-bar',
     '/convert/heic',
     '/formats/nope',
