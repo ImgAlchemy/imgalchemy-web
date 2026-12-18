@@ -12,10 +12,10 @@ export async function Header() {
   const t = await getTranslations();
   return (
     <header className="border-b border-zinc-200 dark:border-zinc-800">
-      <div className="mx-auto flex max-w-5xl items-center gap-1 px-4 py-2 sm:gap-2">
+      <div className="mx-auto flex max-w-5xl items-center gap-1 px-4 py-2 max-[375px]:gap-0 max-[375px]:px-2 sm:gap-2">
         <Link
           href="/"
-          className="me-auto flex min-h-11 items-center gap-2 rounded-lg pe-2 font-semibold focus-visible:outline-2 focus-visible:outline-accent"
+          className="me-auto flex min-h-11 items-center gap-2 rounded-lg pe-2 font-semibold focus-visible:outline-2 focus-visible:outline-accent max-[375px]:pe-0"
           aria-label={t('header.home')}
         >
           <Logo className="size-8" />
