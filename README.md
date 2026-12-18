@@ -30,6 +30,8 @@ German, Portuguese and Arabic.
   never leave your device.
 - **Batch conversion**: drop, pick, paste or add a whole folder. Hundreds of files are converted
   in parallel without freezing the page, as soon as a format is chosen.
+- **Format lookup**: search [supported formats](https://imgalchemy.com/formats) by name or file
+  extension to check read and write support.
 - **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
