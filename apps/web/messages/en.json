@@ -11,7 +11,8 @@
     "actions": {
       "converter": "Convert",
       "compress": "Compress",
-      "resize": "Resize"
+      "resize": "Resize",
+      "optimizeGif": "Optimize GIF"
     },
     "nav": {
       "label": "Main",
@@ -19,7 +20,8 @@
       "converter": "Image converter",
       "formats": "Formats",
       "compress": "Compress images",
-      "resize": "Resize images"
+      "resize": "Resize images",
+      "optimizeGif": "Optimize GIFs"
     }
   },
   "language": {
@@ -160,7 +162,7 @@
     "larger": "{percent} larger",
     "largerTip": "Larger than the original: try another format or a lower quality.",
     "firstPage": "Only the first page was converted (the file has {pages} pages).",
-    "firstFrame": "Animated GIF: only the first frame was kept.",
+    "firstFrame": "Animated image: only the first frame was kept.",
     "deletedFromServer": "Deleted from our server.",
     "problem": {
       "corrupt": "This file seems damaged and couldn't be read.",
@@ -174,9 +176,11 @@
       "offline": "You're offline — will retry when you're back.",
       "expired": "The converted file was already deleted from our server. Convert it again.",
       "timeout": "The conversion took too long. Try a smaller file.",
-      "soon": "Converting {from} to {to} is coming soon."
+      "soon": "Converting {from} to {to} is coming soon.",
+      "animationTooLarge": "This animation has too many frames for its size to be converted on this device."
     },
     "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller.",
+    "animated": "Animation kept: {frames, plural, one {# frame} other {# frames}}.",
     "kept": {
       "list": "Kept: {details}",
       "nothing": "The original has no such details to keep.",
@@ -233,10 +237,18 @@
     "colors": "Colors",
     "pageSize": "Page size",
     "marginMm": "Margin (mm)",
+    "dithering": "Dithering",
+    "loop": "Plays",
+    "speed": "Speed",
+    "dropFrames": "Drop every other frame",
     "pageSizes": {
       "fit": "Image size",
       "a4": "A4",
       "letter": "US Letter"
+    },
+    "loops": {
+      "source": "As in the original",
+      "forever": "Forever"
     }
   },
   "cloud": {
@@ -391,9 +403,17 @@
     "compress": {
       "title": "Target size per image",
       "custom": "Other (KB)",
-      "hint": "Each image gets the best quality that fits. Works with JPG, WebP and AVIF.",
+      "hint": "Each image gets the best quality that fits. Works with JPG, WebP, AVIF and GIF.",
       "invalid": "Enter a whole number from 1 to {max, number} KB. The target is still {current}.",
-      "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
+      "notLossy": "This format has no quality to lower: choose JPG, WebP, AVIF or GIF below to aim for a size."
+    },
+    "optimizeGif": {
+      "title": "GIF settings",
+      "width": "Width",
+      "original": "Original",
+      "size": "Maximum size",
+      "noLimit": "No limit",
+      "hint": "To reach a size, dithering goes first, then colors, then frames. Proportions are always kept."
     }
   },
   "compare": {

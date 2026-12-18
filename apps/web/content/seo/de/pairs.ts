@@ -123,14 +123,14 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich animierte WebP-Dateien in PNG umwandeln?',
-        a: 'Du bekommst ein PNG des ersten Frames. PNG hat keine breit unterstützte Animation; für bewegte Bilder wandle WebP in GIF um.',
+        a: 'Ja: Du bekommst ein animiertes PNG (APNG), das jeder aktuelle Browser abspielt. Manche Apps zeigen nur den ersten Frame, im Zweifel ist GIF die sichere Wahl.',
       },
       {
         q: 'Läuft die Umwandlung auf meinem Computer?',
         a: 'Ja. Dein Browser dekodiert das WebP und schreibt das PNG lokal, die Datei wird nie hochgeladen.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'png-to-jpg': {
     title: 'PNG in JPG umwandeln – kostenlos & privat',
@@ -458,7 +458,7 @@ export const pairs: SeoContent['pairs'] = {
       'Um GIF in WebP umzuwandeln, zieh die GIF-Dateien auf ImgAlchemy und lade die WebP-Bilder herunter. Das ist kostenlos und läuft auf deinem Gerät.',
     explainer: [
       'GIF stammt aus dem Jahr 1987. Es ist auf 256 Farben pro Frame begrenzt und komprimiert schlecht, deshalb sind GIF-Dateien oft erstaunlich groß. WebP unterstützt Millionen Farben und volle Transparenz und ist meist viel kleiner.',
-      'ImgAlchemy wandelt derzeit den ersten Frame eines GIFs in WebP um. Für statische GIFs wie alte Logos, Buttons und einfache Grafiken reicht das völlig: Das WebP sieht gleich oder besser aus und ist kleiner. Bei einem animierten GIF entsteht ein Standbild des ersten Frames, und die Dateikarte weist darauf hin; das Erhalten von Animationen ist für unseren sicheren Server geplant.',
+      'Animationen bleiben Animationen: Alle Frames werden umgewandelt, mit ihrer Anzeigedauer und der Zahl der Wiederholungen des Originals. ImgAlchemy speichert nur den Teil, der sich von Frame zu Frame ändert, deshalb ist das WebP oft nur halb so groß wie das GIF oder noch kleiner. In den Einstellungen änderst du Geschwindigkeit und Wiedergaben oder lässt jeden zweiten Frame weg. Statische GIFs wie alte Logos und Buttons lassen sich genauso gut umwandeln.',
       'Jeder aktuelle Browser zeigt WebP an, die umgewandelten Bilder können also direkt auf eine Website. Bei Grafiken mit Farbflächen und Text schalte in den Einstellungen „Verlustfrei“ ein, damit die Kanten scharf bleiben.',
       'Statische GIF-Buttons, Badges und alte Banner eignen sich besonders: Das WebP behält ihr Aussehen, erlaubt halbtransparente Kanten und lädt über Mobilfunk schneller.',
       'Wandle nach Möglichkeit das Original-GIF um, nicht eine bereits mehrfach bearbeitete Kopie.',
@@ -470,7 +470,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Bleibt bei GIF zu WebP die Animation erhalten?',
-        a: 'Noch nicht: Umgewandelt wird der erste Frame, und die Dateikarte zeigt an, wenn ein GIF animiert war.',
+        a: 'Ja. Alle Frames, ihre Dauer und die Zahl der Wiederholungen bleiben erhalten, und die Dateikarte zeigt, wie viele Frames das WebP hat.',
       },
       {
         q: 'Behält WebP die Transparenz des GIFs?',
@@ -481,7 +481,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Ja, jeder aktuelle Browser zeigt WebP an, und kleinere Bilder machen Seiten schneller.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'webp-to-gif': {
     title: 'WebP in GIF umwandeln – kostenlos & privat',
@@ -492,7 +492,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF ist alt und eingeschränkt, doch manche Stellen akzeptieren nichts anderes: Messenger und Foren, die GIF nehmen, aber kein WebP, betagte Content-Management-Systeme, E-Mail-Newsletter und Software aus der Zeit vor WebP. WebP in GIF umzuwandeln ist eine Frage der Kompatibilität.',
       'Die wichtigste Grenze ist die Farbe. Ein GIF enthält höchstens 256 Farben, ImgAlchemy erstellt dafür die bestmögliche Palette für dein Bild. Fotos können etwas Streifenbildung zeigen, Logos, Icons und flächige Illustrationen werden dagegen sauber umgewandelt. In den Einstellungen kannst du die Farbanzahl senken, um die Datei zu verkleinern.',
-      'Transparenz bleibt erhalten, aber GIF kennt nur vollständig transparente oder vollständig deckende Pixel, weiche Kanten werden also hart. Ein animiertes WebP wird vorerst zu einem statischen GIF des ersten Frames. Für Fotos, die du breit teilen willst, liefert WebP in JPG ein schöneres und kleineres Ergebnis.',
+      'Transparenz bleibt erhalten, aber GIF kennt nur vollständig transparente oder vollständig deckende Pixel, weiche Kanten werden also hart. Ein animiertes WebP wird zu einem animierten GIF mit denselben Frames und demselben Tempo, meist aber zu einer größeren Datei: Weniger Farben oder nur jeder zweite Frame machen sie kleiner. Für Fotos, die du breit teilen willst, liefert WebP in JPG ein schöneres und kleineres Ergebnis.',
       'Bei Stickern und einfachen Grafiken mit wenigen Farben ist das GIF oft klein und vom WebP nicht zu unterscheiden.',
     ],
     faq: [
@@ -502,7 +502,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Bleibt bei WebP zu GIF die Animation erhalten?',
-        a: 'Noch nicht. Du bekommst ein statisches GIF des ersten Frames.',
+        a: 'Ja. Aus einem animierten WebP wird ein animiertes GIF mit denselben Frames, demselben Tempo und gleich vielen Wiederholungen.',
       },
       {
         q: 'Wie wird das GIF kleiner?',
@@ -513,7 +513,39 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Ja, aber GIF kennt nur Transparenz an oder aus, halbtransparente Kanten werden also entweder deckend oder transparent.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'apng-to-gif': {
+    title: 'APNG in GIF umwandeln – kostenlos & privat',
+    description:
+      'Animierte PNG-Dateien in GIFs umwandeln, die überall laufen, mit allen Frames und ihrem Tempo. Kostenlos, im Browser, ohne Upload.',
+    answer:
+      'Um APNG in GIF umzuwandeln, zieh die animierten PNG-Dateien auf ImgAlchemy und lade die GIFs herunter. Alle Frames bleiben erhalten, es ist kostenlos, und die Dateien bleiben auf deinem Gerät.',
+    explainer: [
+      'APNG ist die animierte Variante von PNG. Es zeigt Millionen Farben und weiche Transparenz, und jeder aktuelle Browser spielt es ab. Anderswo sieht das anders aus: E-Mail-Programme, Office-Pakete, ältere Handys und etliche Messenger zeigen nur ein eingefrorenes erstes Bild. GIF ist das Animationsformat, das alle verstehen.',
+      'ImgAlchemy liest jeden Frame des APNG mit Position, Dauer und Überblendung und schreibt ein GIF im selben Rhythmus. Für die ganze Animation wird eine gemeinsame Palette mit höchstens 256 Farben gewählt, damit die Farben nicht von Frame zu Frame flackern, und Dithering deutet die fehlenden Töne an.',
+      'Zwei Dinge ändern sich. Halbtransparente Pixel werden ganz transparent oder ganz deckend, weil GIF nichts dazwischen kennt, und Animationen mit Fotos oder Verläufen können größer werden. Kleiner wird die Datei mit weniger Farben, ohne jeden zweiten Frame oder mit einer maximalen Dateigröße auf der Seite „GIF optimieren“.',
+      'Typische Fälle sind animierte Sticker, als APNG gespeicherte Bildschirmaufnahmen, Ladeanzeigen und Emojis aus Designprogrammen. Ein normales PNG ohne Animation funktioniert ebenfalls und ergibt ein statisches GIF.',
+    ],
+    faq: [
+      {
+        q: 'Was ist der Unterschied zwischen APNG und GIF?',
+        a: 'APNG bietet Millionen Farben und weiche Transparenz, GIF nur 256 Farben und Transparenz an oder aus. Dafür verstehen weit mehr Apps GIF.',
+      },
+      {
+        q: 'Woran erkenne ich, ob mein PNG animiert ist?',
+        a: 'Öffne es im Browser: Ein APNG bewegt sich. Nach der Umwandlung zeigt auch die Dateikarte, wie viele Frames übernommen wurden.',
+      },
+      {
+        q: 'Wird das GIF größer als das APNG?',
+        a: 'Manchmal, vor allem bei Fotos und Verläufen. Flächige Zeichnungen mit wenigen Farben werden oft kleiner.',
+      },
+      {
+        q: 'Bleibt die Geschwindigkeit der Animation gleich?',
+        a: 'Ja, Frame für Frame. In den Einstellungen kannst du sie auch verlangsamen oder beschleunigen, von ×0,5 bis ×2.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jfif-to-jpg': {
     title: 'JFIF in JPG umwandeln – kostenlos & privat',
@@ -908,7 +940,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF und PNG sind beide verlustfrei, aber PNG wurde in den 1990er-Jahren genau dafür entwickelt, GIF abzulösen. Es ist nicht auf 256 Farben beschränkt, unterstützt weiche, halbtransparente Kanten, und Bildbearbeitung, Office-Programme und Designtools kommen viel besser damit zurecht.',
       'Beim Umwandeln von GIF in PNG bleibt jedes Pixel genau so, wie es ist: Es geht keine Qualität verloren, und transparente Bereiche bleiben transparent. Das ist der richtige Schritt, wenn du eine alte GIF-Grafik bearbeiten, in ein Dokument einfügen oder als Sticker oder Overlay wiederverwenden willst. Das PNG ist oft sogar etwas kleiner, weil seine Kompression effizienter ist.',
-      'ImgAlchemy wandelt das erste Bild eines GIFs um. Bei einem animierten GIF bekommst du ein Standbild dieses ersten Bildes, und die Dateikarte zeigt dir, dass die Datei animiert war; so holst du dir schnell ein Vorschaubild oder Titelbild aus einer Animation.',
+      'Ein animiertes GIF wird zu einem animierten PNG, auch APNG genannt: gleiche Frames, gleiches Tempo, und jeder Browser spielt es ab. Apps, die APNG nicht kennen, zeigen das erste Bild wie ein normales PNG. Willst du bewusst ein Standbild aus einer Animation holen, wandle das GIF in JPG um: Dabei wird nur das erste Bild verwendet.',
       'Alte Website-Buttons, Cliparts und Diagramme im GIF-Format sind typische Kandidaten: Als PNG lassen sie sich überall öffnen und ohne Verlust nachbearbeiten. Auch große Sammlungen wandelst du in einem Rutsch um und lädst sie als ZIP herunter.',
     ],
     faq: [
@@ -918,7 +950,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Was passiert mit einem animierten GIF, das ich in PNG umwandle?',
-        a: 'Du bekommst das erste Bild als statisches PNG, und die Dateikarte weist darauf hin, dass das GIF animiert war.',
+        a: 'Es bleibt animiert: Das Ergebnis ist ein APNG mit allen Frames. Apps ohne APNG-Unterstützung zeigen einfach das erste Bild.',
       },
       {
         q: 'Behält das PNG den transparenten Hintergrund meines GIFs?',
@@ -929,7 +961,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'PNG hat keine Grenze von 256 Farben und wird von jedem Bildprogramm unterstützt, du kannst also retuschieren, umfärben und wieder speichern, ohne Qualität zu verlieren.',
       },
     ],
-    updated: '2026-12-05',
+    updated: '2026-12-18',
   },
   'ico-to-png': {
     title: 'ICO in PNG umwandeln – kostenlos & privat',

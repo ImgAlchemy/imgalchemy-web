@@ -122,14 +122,14 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Puedo convertir un WebP animado a PNG?',
-        a: 'Obtendrás un PNG del primer fotograma. El PNG no tiene una animación con soporte amplio; para imágenes en movimiento, convierte el WebP a GIF.',
+        a: 'Sí: obtienes un PNG animado (APNG), que reproducen todos los navegadores actuales. Algunas apps solo muestran su primer fotograma, así que elige GIF si tienes dudas.',
       },
       {
         q: '¿La conversión se hace en mi ordenador?',
         a: 'Sí. Tu navegador decodifica el WebP y escribe el PNG en local; el archivo nunca se sube.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'png-to-jpg': {
     title: 'Convertir PNG a JPG — gratis y privado',
@@ -450,7 +450,7 @@ export const pairs: SeoContent['pairs'] = {
       'Para convertir GIF a WebP, suelta los archivos GIF en ImgAlchemy y descarga las imágenes WebP. Es gratis y funciona en tu dispositivo.',
     explainer: [
       'El GIF es de 1987. Está limitado a 256 colores por fotograma y comprime mal, por eso los archivos GIF suelen pesar sorprendentemente mucho. El WebP admite millones de colores y transparencia completa, y normalmente es mucho más ligero.',
-      'Por ahora, ImgAlchemy convierte a WebP el primer fotograma de un GIF. Para los GIF estáticos, como logotipos antiguos, botones y gráficos sencillos, no hace falta más: el WebP se ve igual o mejor y pesa menos. En un GIF animado el resultado es una imagen fija de su primer fotograma, y la tarjeta del archivo te lo indica; mantener las animaciones está previsto en nuestro servidor seguro.',
+      'Las animaciones siguen siendo animaciones: se convierten todos los fotogramas, con su duración y el número de repeticiones del original. ImgAlchemy guarda solo la parte que cambia de un fotograma a otro, y el WebP suele pesar la mitad que el GIF o menos. En Ajustes puedes cambiar la velocidad, el número de reproducciones o quitar uno de cada dos fotogramas para aligerarlo más. Los GIF estáticos, como logotipos antiguos y botones, se convierten igual de bien.',
       'Todos los navegadores actuales muestran WebP, así que las imágenes convertidas pueden ir directas a una web. Para gráficos de colores planos con texto, activa el modo sin pérdida en Ajustes y los bordes quedarán nítidos.',
       'Los botones, insignias y banners antiguos en GIF son buenos candidatos: el WebP conserva su aspecto, admite bordes semitransparentes y carga antes en conexiones móviles.',
     ],
@@ -461,7 +461,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Pasar de GIF a WebP mantiene la animación?',
-        a: 'Todavía no: se convierte el primer fotograma y la tarjeta del archivo te avisa cuando un GIF estaba animado.',
+        a: 'Sí. Se conservan todos los fotogramas, su duración y las repeticiones, y la tarjeta del archivo indica cuántos fotogramas tiene el WebP.',
       },
       {
         q: '¿El WebP conserva la transparencia del GIF?',
@@ -472,7 +472,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Sí, todos los navegadores actuales muestran WebP, y las imágenes más ligeras aceleran las páginas.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'webp-to-gif': {
     title: 'Convertir WebP a GIF — gratis y privado',
@@ -483,7 +483,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'El GIF es antiguo y limitado, pero hay sitios que no aceptan otra cosa: apps de mensajería y foros que admiten GIF pero no WebP, gestores de contenido veteranos, newsletters y programas anteriores al WebP. Convertir WebP a GIF es una cuestión de compatibilidad.',
       'El límite principal es el color. Un GIF admite como máximo 256 colores, así que ImgAlchemy crea la mejor paleta posible para tu imagen; en las fotos pueden aparecer bandas, mientras que logotipos, iconos e ilustraciones planas se convierten sin problemas. Puedes reducir el número de colores en Ajustes para aligerar el archivo.',
-      'La transparencia se mantiene, pero el GIF solo conoce píxeles totalmente transparentes o totalmente opacos, así que los bordes suaves se vuelven duros. Por ahora, un WebP animado se convierte en un GIF fijo de su primer fotograma. Para fotos que vas a compartir mucho, convertir WebP a JPG da un resultado más bonito y ligero.',
+      'La transparencia se mantiene, pero el GIF solo conoce píxeles totalmente transparentes o totalmente opacos, así que los bordes suaves se vuelven duros. Un WebP animado se convierte en un GIF animado con los mismos fotogramas y el mismo ritmo, normalmente más pesado: reduce los colores o quita uno de cada dos fotogramas para aligerarlo. Para fotos que vas a compartir mucho, convertir WebP a JPG da un resultado más bonito y ligero.',
       'Con stickers y gráficos sencillos de pocos colores, el GIF suele quedar ligero e idéntico al WebP.',
     ],
     faq: [
@@ -493,7 +493,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Pasar de WebP a GIF mantiene la animación?',
-        a: 'Todavía no. Obtienes un GIF fijo del primer fotograma.',
+        a: 'Sí. Un WebP animado da un GIF animado con los mismos fotogramas, el mismo ritmo y las mismas repeticiones.',
       },
       {
         q: '¿Cómo hago que el GIF pese menos?',
@@ -504,7 +504,39 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Sí, pero el GIF solo tiene transparencia de todo o nada, así que los bordes semitransparentes pasan a ser sólidos o transparentes.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'apng-to-gif': {
+    title: 'Convertir APNG a GIF — gratis y privado',
+    description:
+      'Convierte PNG animados en GIF que se ven en todas partes, con todos los fotogramas y su ritmo. Gratis, en tu navegador y sin subir nada.',
+    answer:
+      'Para convertir APNG a GIF, suelta los PNG animados en ImgAlchemy y descarga los GIF. Se conservan todos los fotogramas, es gratis y los archivos se quedan en tu dispositivo.',
+    explainer: [
+      'El APNG es la versión animada del PNG. Muestra millones de colores y transparencia suave, y todos los navegadores actuales lo reproducen, pero en otros sitios no es así: clientes de correo, programas de oficina, móviles antiguos y varias apps de chat enseñan solo el primer fotograma, quieto. El GIF es la animación que todos entienden.',
+      'ImgAlchemy lee cada fotograma del APNG, con su posición, su duración y su mezcla, y escribe un GIF con el mismo ritmo. Se elige una sola paleta de hasta 256 colores para toda la animación, así los tonos no parpadean de un fotograma a otro, y el tramado sugiere los matices que faltan.',
+      'Cambian dos cosas. Los píxeles semitransparentes pasan a ser transparentes u opacos, porque el GIF no tiene nada intermedio, y una animación con fotos o degradados puede pesar más. Para aligerarla, baja el número de colores, quita uno de cada dos fotogramas o fija un peso máximo en la página Optimizar GIF.',
+      'Los casos habituales son stickers animados, grabaciones de pantalla guardadas como APNG, indicadores de carga y emojis exportados de programas de diseño. Un PNG normal, sin animación, también sirve y da un GIF fijo.',
+    ],
+    faq: [
+      {
+        q: '¿Qué diferencia hay entre APNG y GIF?',
+        a: 'El APNG tiene millones de colores y transparencia suave; el GIF, 256 colores y transparencia de todo o nada. A cambio, muchas más apps entienden el GIF.',
+      },
+      {
+        q: '¿Cómo sé si mi PNG está animado?',
+        a: 'Ábrelo en un navegador: un APNG se mueve. Tras la conversión, la tarjeta del archivo indica también cuántos fotogramas se conservaron.',
+      },
+      {
+        q: '¿El GIF pesará más que el APNG?',
+        a: 'A veces, sobre todo con fotos y degradados. Los dibujos planos con pocos colores suelen quedar más ligeros.',
+      },
+      {
+        q: '¿Se mantiene la velocidad de la animación?',
+        a: 'Sí, fotograma a fotograma. También puedes ralentizarla o acelerarla, de ×0,5 a ×2, en Ajustes.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jfif-to-jpg': {
     title: 'Convertir JFIF a JPG — gratis y privado',
@@ -896,7 +928,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'El GIF y el PNG son formatos sin pérdida, pero el PNG se creó en los años noventa precisamente para sustituir al GIF. No tiene el límite de 256 colores, admite bordes suaves semitransparentes y los programas de edición, las suites ofimáticas y las herramientas de diseño lo manejan mucho mejor.',
       'Convertir un GIF a PNG conserva cada píxel tal cual: no se pierde calidad y las zonas transparentes siguen siéndolo. Es lo adecuado para retocar un gráfico GIF antiguo, insertarlo en un documento o reutilizarlo como pegatina o superposición. Además, el PNG suele pesar algo menos porque su compresión es más eficiente.',
-      'ImgAlchemy convierte el primer fotograma de un GIF. En un GIF animado obtienes una imagen fija de ese fotograma y la tarjeta del archivo te avisa de que era animado; resulta práctico para sacar una miniatura o una imagen de portada de una animación.',
+      'Un GIF animado se convierte en un PNG animado, también llamado APNG: mismos fotogramas, mismo ritmo, y todos los navegadores lo reproducen. Las apps que no conocen el APNG muestran el primer fotograma como una imagen normal. Si quieres sacar a propósito una imagen fija de una animación, convierte el GIF a JPG: solo se usa su primer fotograma.',
       'Botones de webs antiguas, cliparts y esquemas guardados en GIF son los candidatos típicos: en PNG se abren en cualquier sitio y se pueden retocar sin perder nada.',
     ],
     faq: [
@@ -906,7 +938,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: '¿Qué pasa con un GIF animado convertido a PNG?',
-        a: 'Obtienes el primer fotograma como PNG fijo, y la tarjeta del archivo indica que el GIF era animado.',
+        a: 'Sigue animado: el resultado es un APNG con todos los fotogramas. Las apps que no admiten APNG muestran solo el primero.',
       },
       {
         q: '¿El PNG conserva el fondo transparente de mi GIF?',
@@ -917,7 +949,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'El PNG no tiene límite de 256 colores y todos los editores lo admiten, así que puedes retocar, cambiar colores y volver a guardar sin perder calidad.',
       },
     ],
-    updated: '2026-12-05',
+    updated: '2026-12-18',
   },
   'ico-to-png': {
     title: 'Convertir ICO a PNG — gratis y privado',

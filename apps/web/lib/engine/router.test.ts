@@ -17,7 +17,10 @@ describe('planConversion', () => {
     expect(planConversion('jxl', 'jpg', {})).toEqual({ kind: 'local', engine: 'wasm' });
     expect(planConversion('png', 'gif', {})).toEqual({ kind: 'local', engine: 'wasm' });
     expect(planConversion('png', 'jxl', {})).toEqual({ kind: 'cloud' });
-    expect(planConversion('gif', 'gif', { animated: true })).toEqual({ kind: 'cloud' });
+    expect(planConversion('gif', 'gif', { animated: true })).toEqual({
+      kind: 'local',
+      engine: 'wasm',
+    });
     expect(planConversion('psd', 'png', {})).toEqual({ kind: 'cloud' });
   });
 

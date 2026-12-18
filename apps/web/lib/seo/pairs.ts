@@ -23,6 +23,7 @@ export const PAIR_SLUGS = [
   'svg-to-png',
   'gif-to-webp',
   'webp-to-gif',
+  'apng-to-gif',
   'jfif-to-jpg',
   'tiff-to-jpg',
   'bmp-to-jpg',

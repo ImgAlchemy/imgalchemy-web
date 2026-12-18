@@ -13,7 +13,24 @@ describe('inspectFile', () => {
       claimed: null,
       displayable: true,
       large: false,
+      animated: false,
     });
+  });
+
+  it('tells animated files from still ones', async () => {
+    const ascii = (text: string) => [...text].map((c) => c.charCodeAt(0));
+    const image = [0x2c, 0, 0, 0, 0, 1, 0, 1, 0, 0, 2, 2, 0x44, 1, 0];
+    // A long comment pushes the second frame past the bytes read for detection.
+    const comment = [
+      0x21,
+      0xfe,
+      ...Array.from({ length: 80 }, () => [255, ...ascii('x'.repeat(255))]).flat(),
+      0,
+    ];
+    const gif = (...frames: number[][]) =>
+      file([...ascii('GIF89a'), 1, 0, 1, 0, 0, 0, 0, ...frames.flat(), 0x3b], 'a.gif');
+    expect(await inspectFile(gif(image, comment, image))).toMatchObject({ animated: true });
+    expect(await inspectFile(gif(image, comment))).toMatchObject({ animated: false });
   });
 
   it('reports a lying extension', async () => {

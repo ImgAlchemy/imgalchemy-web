@@ -37,13 +37,14 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(36);
+    expect(PAIRS).toHaveLength(37);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
       fromLabel: 'NEF',
       toLabel: 'JPG',
     });
+    expect(findPair('apng-to-gif')).toMatchObject({ from: 'png', to: 'gif', fromLabel: 'APNG' });
     expect(findPair('jfif-to-jpg')).toMatchObject({ from: 'jpg', fromLabel: 'JFIF' });
     expect(findPair('webp-to-png')).toMatchObject({ fromLabel: 'WebP', toLabel: 'PNG' });
     expect(findPair('jxl-to-jpg')).toMatchObject({ fromLabel: 'JPEG XL' });
@@ -307,6 +308,8 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/formats/heic');
     expect(paths).toContain('/compress');
     expect(paths).toContain('/resize');
+    expect(paths).toContain('/optimize-gif');
+    expect(paths).toContain('/apng-to-gif');
     expect(paths).toContain('/jpg-to-pdf');
     // v1: pages of conversions that need our server stay out of the sitemap.
     expect(paths).not.toContain('/raw-to-jpg');

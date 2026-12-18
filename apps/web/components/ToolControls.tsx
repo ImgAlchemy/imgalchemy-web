@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowLeftRight } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useState } from 'react';
 
@@ -8,7 +9,12 @@ import { planResize } from '@/lib/engine/local/resize.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
 
-export type Tool = 'resize' | 'compress';
+/** Loaded on its own page only. */
+const OptimizeGifControls = dynamic(() =>
+  import('./OptimizeGifControls.tsx').then((m) => m.OptimizeGifControls),
+);
+
+export type Tool = 'resize' | 'compress' | 'optimize-gif';
 
 /** Resize presets (spec Phase 2): social formats, screens and the usual shop photo. */
 export const RESIZE_PRESETS = [
@@ -34,7 +40,8 @@ const RESIZE_KEY = 'imgalchemy:resize';
 const COMPRESS_KEY = 'imgalchemy:compressKb';
 
 const FITS = ['inside', 'cover', 'fill'] as const;
-const LOSSY = new Set(['jpg', 'webp', 'avif']);
+/** Formats a target size works with: quality goes down, or the number of colors (GIF). */
+const SIZED = new Set(['jpg', 'webp', 'avif', 'gif']);
 
 function readJson<T>(key: string): T | null {
   try {
@@ -85,6 +92,7 @@ export function ToolControls({ tool }: { tool: Tool }) {
   const setTransform = useQueue((s) => s.setTransform);
   // Leaving the page: the converter elsewhere converts without resizing or size target.
   useEffect(() => () => setTransform(NO_TRANSFORM), [setTransform]);
+  if (tool === 'optimize-gif') return <OptimizeGifControls />;
   return tool === 'resize' ? <ResizeControls /> : <CompressControls />;
 }
 
@@ -291,7 +299,7 @@ function CompressControls() {
         </p>
       )}
       <p className="text-xs text-zinc-600 dark:text-zinc-400">
-        {LOSSY.has(target) ? t('tools.compress.hint') : t('tools.compress.notLossy')}
+        {SIZED.has(target) ? t('tools.compress.hint') : t('tools.compress.notLossy')}
       </p>
     </fieldset>
   );

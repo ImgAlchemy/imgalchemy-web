@@ -7,6 +7,7 @@ import {
   CircleStop,
   Cloud,
   Download,
+  Film,
   Info,
   LoaderCircle,
   Lock,
@@ -47,6 +48,11 @@ export const FileCard = memo(function FileCard({
   const retry = useQueue((s) => s.retry);
   const markDownloaded = useQueue((s) => s.markDownloaded);
   const deleteFromServer = useQueue((s) => s.deleteFromServer);
+  // An animated result plays on the card, with its own speed and frames.
+  const result =
+    item.conversion.status === 'done' && item.conversion.animatedFrames
+      ? item.conversion.url
+      : null;
   const { status } = item.conversion;
   const canStop = status === 'queued' || status === 'converting';
   // Retrying only helps when the failure wasn't about the file or the format itself.
@@ -79,15 +85,17 @@ export const FileCard = memo(function FileCard({
           // Object URLs can't go through next/image.
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src={item.previewUrl}
+            src={result ?? item.previewUrl}
             alt={item.file.name}
             decoding="async"
             loading="lazy"
             className="size-full object-cover"
-            onLoad={(e) =>
-              setDimensions(item.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight)
-            }
-            onError={() => dropPreview(item.id)}
+            onLoad={(e) => {
+              // The card shows the size of the original, not of the result.
+              if (result) return;
+              setDimensions(item.id, e.currentTarget.naturalWidth, e.currentTarget.naturalHeight);
+            }}
+            onError={() => !result && dropPreview(item.id)}
           />
         ) : (
           <FormatChip format={item.format} />
@@ -336,6 +344,12 @@ function ConversionStatus({
               {t('status.firstFrame')}
             </p>
           )}
+          {conversion.animatedFrames && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
+              <Film className="size-3.5 shrink-0" aria-hidden="true" />
+              {t('status.animated', { frames: conversion.animatedFrames })}
+            </p>
+          )}
           {conversion.pages && (
             <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
               <Info className="size-3.5 shrink-0" aria-hidden="true" />
@@ -406,6 +420,8 @@ function problemMessage(
       return t('status.problem.corrupt');
     case 'tooLarge':
       return t('status.problem.tooLarge');
+    case 'animationTooLarge':
+      return t('status.problem.animationTooLarge');
     case 'unsupported':
       return t('status.problem.unsupported');
     case 'internal':
