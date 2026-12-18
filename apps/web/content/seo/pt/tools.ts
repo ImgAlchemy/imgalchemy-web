@@ -11,7 +11,7 @@ export const tools: SeoContent['tools'] = {
       'Para comprimir uma imagem, escolha um tamanho desejado como 200 KB, solte suas imagens e baixe: o ImgAlchemy encontra a melhor qualidade que cabe. É grátis e acontece no seu navegador, sem upload.',
     explainer: [
       'Formulários online, sites de vagas, pedidos de visto e serviços de e-mail costumam recusar imagens acima de um limite: 100 KB para uma foto 3x4, 500 KB para uma foto de perfil, 2 MB para um anexo. Acertar a qualidade na mão exige várias tentativas, e a maioria dos compressores entrega um arquivo menor sem dizer se ele vai ser aceito.',
-      'O ImgAlchemy faz o contrário. Você escolhe o tamanho que cada imagem não pode passar, e o conversor testa as qualidades por você, cerca de seis codificações por imagem, ficando com a mais alta que cabe. O resultado é salvo em JPG por padrão, o formato que todo site aceita; WebP e AVIF chegam ao mesmo tamanho com mais detalhe quando o site aceita esses formatos. PNG, GIF e os outros formatos sem perdas não têm qualidade para reduzir, então não servem para mirar em um tamanho.',
+      'O ImgAlchemy faz o contrário. Você escolhe o tamanho que cada imagem não pode passar, e o conversor testa as qualidades por você, cerca de seis codificações por imagem, ficando com a mais alta que cabe. O resultado é salvo em JPG por padrão, o formato que todo site aceita; WebP e AVIF chegam ao mesmo tamanho com mais detalhe quando o site aceita esses formatos. PNG e os outros formatos sem perdas não têm qualidade para reduzir, então não servem para mirar em um tamanho; em um GIF, são as cores que diminuem.',
       'Quando nem a qualidade mais baixa é suficiente, o card do arquivo avisa. Isso acontece com fotos muito grandes e tamanhos desejados pequenos: redimensione a imagem antes com a ferramenta Redimensionar, porque menos pixels reduzem o arquivo muito mais do que a qualidade. Suas imagens são comprimidas no seu dispositivo, nunca são enviadas, e a localização é removida.',
     ],
     faq: [
@@ -69,5 +69,37 @@ export const tools: SeoContent['tools'] = {
       },
     ],
     updated: '2026-12-06',
+  },
+  'optimize-gif': {
+    title: 'Otimizar GIF online — grátis',
+    description:
+      'Deixe GIFs animados menores: menos cores, largura menor, menos quadros ou um tamanho máximo, como 1 MB. Grátis, no navegador, sem upload.',
+    h1: 'Otimizar GIFs animados',
+    answer:
+      'Para diminuir um GIF, solte o arquivo aqui e escolha um tamanho máximo, uma largura ou um número de cores: a animação é gravada de novo, mais leve, e você baixa. É grátis e roda no seu navegador.',
+    explainer: [
+      'O GIF é um formato antigo, e alguns segundos de gravação de tela podem pesar 10 MB. Fóruns, aplicativos de conversa e serviços de e-mail costumam recusar arquivos assim, ou reproduzem mal no celular. Boa parte desse peso pode sumir sem ninguém perceber.',
+      'Três coisas definem o peso de um GIF: as dimensões, o número de quadros e o número de cores. Reduzir a largura pela metade divide os pixels por quatro, e é o que mais faz diferença. Remover um a cada dois quadros deixa o arquivo quase pela metade, sem mudar a duração total. Ir de 256 para 64 cores quase não aparece em desenhos e gravações de tela. Sem pontilhamento, áreas chapadas comprimem melhor; com ele, as fotos ficam mais bonitas.',
+      'Se você define um tamanho máximo, o ImgAlchemy faz os testes por você: diminui o número de cores aos poucos, depois remove quadros e para assim que o arquivo cabe. Em cada quadro é guardada só a parte que muda, e quadros idênticos são unidos. Se não der para chegar à meta, o cartão do arquivo avisa: escolha uma largura menor. WebPs e PNGs animados também são aceitos.',
+    ],
+    faq: [
+      {
+        q: 'Como deixar um GIF com menos de 1 MB?',
+        a: 'Escolha 1 MB como tamanho máximo e solte o arquivo. Se o cartão avisar que a meta não foi atingida, escolha uma largura menor, como 320 pixels.',
+      },
+      {
+        q: 'Otimizar muda a velocidade?',
+        a: 'Não, a menos que você peça. Mesmo com menos quadros, cada um fica mais tempo na tela e a animação dura o mesmo que antes.',
+      },
+      {
+        q: 'Quantas cores devo manter?',
+        a: 'Experimente 64 para desenhos e gravações de tela, e 128 ou mais para fotos e cenas de filmes.',
+      },
+      {
+        q: 'Outro formato ficaria menor?',
+        a: 'Sim, um WebP animado costuma ter metade do peso, com cores melhores. Use quando o site de destino aceitar WebP.',
+      },
+    ],
+    updated: '2026-12-18',
   },
 };

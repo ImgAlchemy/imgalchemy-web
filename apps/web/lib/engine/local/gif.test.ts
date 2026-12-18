@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { encodeGif, gifFrameCount } from './gif.ts';
+import { gifFrameCount } from './animation/detect.ts';
+import { encodeGif } from './gif.ts';
 
 const pixels = (w: number, h: number, alphaAt = -1) => {
   const data = new Uint8ClampedArray(w * h * 4);

@@ -3,6 +3,9 @@ import type { ConvertOptions, Engine, FormatId } from './types.ts';
 
 const isLocal = (e: Engine) => e !== 'server';
 
+/** Formats whose animations are read and written on the device (PNG: APNG). */
+export const ANIMATED_FORMATS: ReadonlySet<FormatId> = new Set(['gif', 'webp', 'png']);
+
 /** Default WebP effort (libwebp "method"): the only one the browser encoder produces. */
 const WEBP_NATIVE_EFFORT = FORMATS.webp.options.find((o) => o.key === 'effort')?.default;
 
@@ -25,9 +28,10 @@ function needsWasmEncoder(to: FormatId, opts: ConvertOptions): boolean {
 /** Output options only the server can honour. */
 function needsServer(from: FormatId, to: FormatId, opts: ConvertOptions): boolean {
   if (to === 'avif' && Number(opts.bitDepth) === 10) return true;
-  // Animations are kept by the server only: the browser encoders write a single frame
-  // (gifenc for static GIF; gifsicle is GPL, spec decision on step 8).
-  return keepsAnimation(from, to, opts);
+  // Animated AVIF and JPEG XL: no local encoder or reader for their frames.
+  return (
+    keepsAnimation(from, to, opts) && !(ANIMATED_FORMATS.has(from) && ANIMATED_FORMATS.has(to))
+  );
 }
 
 /** True when the input is animated and the output can keep the animation. */
@@ -63,7 +67,8 @@ export function route(from: FormatId, to: FormatId, opts: ConvertOptions = {}): 
   const encodesLocally = dst.encode.some(isLocal);
   if (decodesLocally && encodesLocally) {
     const nativeBothEnds = src.decode.includes('native') && dst.encode.includes('native');
-    return nativeBothEnds && !needsWasmEncoder(to, opts) ? 'native' : 'wasm';
+    const wasm = needsWasmEncoder(to, opts) || keepsAnimation(from, to, opts);
+    return nativeBothEnds && !wasm ? 'native' : 'wasm';
   }
 
   return canServer(from, to) ? 'server' : null;

@@ -22,7 +22,12 @@ const def = (format: Parameters<typeof getFormat>[0], key: string): OptionDef =>
 
 describe('visibleOptions', () => {
   it('hides the options the device cannot honour yet', () => {
-    expect(visibleOptions('png').map((d) => d.key)).toEqual(['optimize']);
+    expect(visibleOptions('png').map((d) => d.key)).toEqual([
+      'optimize',
+      'loop',
+      'speed',
+      'dropFrames',
+    ]);
     expect(visibleOptions('avif').map((d) => d.key)).toEqual(['quality', 'effort']);
     expect(visibleOptions('jpg').map((d) => d.key)).toEqual([
       'quality',

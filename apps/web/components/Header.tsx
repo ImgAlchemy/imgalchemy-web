@@ -31,6 +31,7 @@ export async function Header() {
                 ['/', t('header.actions.converter')],
                 ['/compress', t('header.actions.compress')],
                 ['/resize', t('header.actions.resize')],
+                ['/optimize-gif', t('header.actions.optimizeGif')],
               ] as const
             ).map(([href, label]) => (
               <Link

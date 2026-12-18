@@ -18,14 +18,12 @@ export type Settings = Partial<Record<FormatId, FormatSettings>>;
 
 /**
  * Registry options this build can't honour on the device yet, so the panel doesn't offer
- * them: PNG palette quantization and compression level (no local encoder for them),
- * 10-bit AVIF (server only, roadmap step 9) and GIF dithering (gifenc has none).
+ * them: PNG palette quantization and compression level (no local encoder for them) and
+ * 10-bit AVIF (server only, roadmap step 9).
  */
 const NOT_LOCAL: Partial<Record<FormatId, readonly string[]>> = {
   png: ['compressionLevel', 'palette'],
   avif: ['bitDepth'],
-  // gifenc has no dithering.
-  gif: ['dithering'],
 };
 
 /** The options the panel shows for this output format, in registry order. */
@@ -33,6 +31,10 @@ export function visibleOptions(format: FormatId): OptionDef[] {
   const hidden = NOT_LOCAL[format] ?? [];
   return getFormat(format).options.filter((def) => !hidden.includes(def.key));
 }
+
+/** Loop count, speed, dropped frames: only offered when a file of the list is animated. */
+export const isAnimationOption = (def: OptionDef): boolean =>
+  'animationOnly' in def && def.animationOnly === true;
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
@@ -106,6 +108,8 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
   const parts: SummaryPart[] = [];
   for (const def of visibleOptions(format)) {
     const value = valueOf(def, values);
+    // Animation settings only matter to animated files: shown once changed.
+    if (isAnimationOption(def) && value === def.default) continue;
     if (def.type === 'boolean') {
       if (value === true) parts.push({ kind: 'flag', labelKey: def.labelKey });
     } else if (def.type === 'color') {
@@ -127,10 +131,13 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
 /** How a choice reads in the UI: ICO sizes "16,32,48,256" → "16, 32, 48, 256 px". */
 export function choiceLabel(def: OptionDef, value: OptionValue): string {
   if (def.key === 'sizes') return `${String(value).split(',').join(', ')} px`;
+  if (def.key === 'speed') return `×${String(value)}`;
   return String(value);
 }
 
-/** Choices that are words, not numbers, read from the messages: PDF page sizes. */
+/** Choices that are words, not numbers, read from the messages: PDF page sizes, loops. */
 export function choiceKey(def: OptionDef, value: OptionValue): string | undefined {
-  return def.key === 'pageSize' ? `options.pageSizes.${String(value)}` : undefined;
+  if (def.key === 'pageSize') return `options.pageSizes.${String(value)}`;
+  if (def.key === 'loop' && !/^\d+$/.test(String(value))) return `options.loops.${String(value)}`;
+  return undefined;
 }

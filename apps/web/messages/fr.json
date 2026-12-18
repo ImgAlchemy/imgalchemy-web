@@ -11,7 +11,8 @@
     "actions": {
       "converter": "Convertir",
       "compress": "Compresser",
-      "resize": "Redimensionner"
+      "resize": "Redimensionner",
+      "optimizeGif": "Optimiser un GIF"
     },
     "nav": {
       "label": "Principal",
@@ -19,7 +20,8 @@
       "converter": "Convertisseur d'images",
       "formats": "Formats",
       "compress": "Compresser des images",
-      "resize": "Redimensionner des images"
+      "resize": "Redimensionner des images",
+      "optimizeGif": "Optimiser des GIF"
     }
   },
   "language": {
@@ -157,7 +159,7 @@
     "larger": "{percent} plus lourd",
     "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
     "firstPage": "Seule la première page a été convertie (le fichier en compte {pages}).",
-    "firstFrame": "GIF animé : seule la première image a été conservée.",
+    "firstFrame": "Image animée : seule la première image a été conservée.",
     "deletedFromServer": "Supprimé de notre serveur.",
     "problem": {
       "corrupt": "Ce fichier semble endommagé et n'a pas pu être lu.",
@@ -171,9 +173,11 @@
       "offline": "Vous êtes hors ligne — nouvel essai dès votre retour.",
       "expired": "Le fichier converti a déjà été supprimé de notre serveur. Convertissez-le à nouveau.",
       "timeout": "La conversion a pris trop de temps. Essayez avec un fichier plus petit.",
-      "soon": "La conversion de {from} en {to} arrive bientôt."
+      "soon": "La conversion de {from} en {to} arrive bientôt.",
+      "animationTooLarge": "Cette animation compte trop d’images pour sa taille : elle ne peut pas être convertie sur cet appareil."
     },
-    "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image."
+    "targetMissed": "Toujours au-dessus de la taille visée, même à la qualité minimale : choisissez une taille plus grande ou réduisez les dimensions de l’image.",
+    "animated": "Animation conservée : {frames, plural, one {# image} many {# images} other {# images}}."
   },
   "settings": {
     "title": "Réglages {format}",
@@ -208,10 +212,18 @@
     "colors": "Couleurs",
     "pageSize": "Format de page",
     "marginMm": "Marge (mm)",
+    "dithering": "Tramage",
+    "loop": "Lectures",
+    "speed": "Vitesse",
+    "dropFrames": "Retirer une image sur deux",
     "pageSizes": {
       "fit": "Taille de l’image",
       "a4": "A4",
       "letter": "Lettre US"
+    },
+    "loops": {
+      "source": "Comme l’original",
+      "forever": "En boucle"
     }
   },
   "cloud": {
@@ -345,9 +357,17 @@
     "compress": {
       "title": "Taille visée par image",
       "custom": "Autre (Ko)",
-      "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP et AVIF.",
+      "hint": "Chaque image reçoit la meilleure qualité qui tient dans cette taille. Fonctionne avec JPG, WebP, AVIF et GIF.",
       "invalid": "Saisissez un nombre entier de 1 à {max, number} Ko. La cible reste à {current}.",
-      "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP ou AVIF plus bas pour viser une taille."
+      "notLossy": "Ce format n’a pas de qualité à baisser : choisissez JPG, WebP, AVIF ou GIF plus bas pour viser une taille."
+    },
+    "optimizeGif": {
+      "title": "Réglages du GIF",
+      "width": "Largeur",
+      "original": "D’origine",
+      "size": "Poids maximum",
+      "noLimit": "Sans limite",
+      "hint": "Pour atteindre un poids, le tramage est retiré d’abord, puis des couleurs, puis des images. Les proportions sont toujours gardées."
     }
   }
 }

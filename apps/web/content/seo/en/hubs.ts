@@ -116,7 +116,7 @@ export const hubs: SeoContent['hubs'] = {
     faq: [
       {
         q: 'Can I make an animated GIF here?',
-        a: 'Not yet: ImgAlchemy writes still GIF images. When the source is animated, only its first frame is kept.',
+        a: 'Yes, from another animation: an animated WebP or PNG becomes an animated GIF with the same frames and timing. Joining separate photos into an animation is not possible yet.',
       },
       {
         q: 'How many colors can a GIF have?',
@@ -131,7 +131,7 @@ export const hubs: SeoContent['hubs'] = {
         a: 'Partly. A GIF pixel is either fully transparent or fully opaque, so soft shadows and smooth edges become hard edges.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   jxl: {
     title: 'Convert to JPEG XL — Free JXL Converter',

@@ -36,6 +36,11 @@ export async function ToolsMenu() {
             {t('header.nav.resize')}
           </Link>
         </li>
+        <li>
+          <Link href="/optimize-gif" className={itemClass}>
+            {t('header.nav.optimizeGif')}
+          </Link>
+        </li>
       </ul>
     </NavigationDisclosure>
   );

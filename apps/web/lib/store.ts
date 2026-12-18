@@ -22,6 +22,8 @@ import {
 export type ConversionProblem =
   | 'corrupt'
   | 'tooLarge'
+  /** Too many frames for their size. */
+  | 'animationTooLarge'
   | 'unsupported'
   | 'internal'
   /** Our secure server can't be reached (but the device is online). */
@@ -68,8 +70,10 @@ export type Conversion =
       format: FormatId;
       /** Pages in a multi-page input (TIFF): only the first one was converted. */
       pages?: number;
-      /** Frames in an animated input (GIF): only the first one was kept. */
+      /** Frames in an animated input: only the first one was kept… */
       frames?: number;
+      /** …or the result is animated: frames it has. */
+      animatedFrames?: number;
       /** Output size in pixels, when a tool resized the image. */
       width?: number;
       height?: number;
@@ -96,6 +100,8 @@ export interface QueueItem {
   /** Format the extension claims, when it differs. */
   claimed: FormatId | null;
   large: boolean;
+  /** Several frames (GIF, WebP, PNG). */
+  animated?: boolean;
   /** Object URL for the thumbnail, when the browser can show the format. */
   previewUrl: string | null;
   width: number | null;
@@ -291,6 +297,7 @@ export function downloadNames(
 const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   CORRUPT_FILE: 'corrupt',
   TOO_MANY_PIXELS: 'tooLarge',
+  ANIMATION_TOO_LARGE: 'animationTooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
 };
 
@@ -424,6 +431,7 @@ export const useQueue = create<QueueState>()((set, get) => {
                   format: to,
                   ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
+                  ...(result.animatedFrames ? { animatedFrames: result.animatedFrames } : {}),
                   ...(resize ? { width: result.width, height: result.height } : {}),
                   ...(result.targetMissed ? { targetMissed: true } : {}),
                 },
@@ -766,6 +774,7 @@ export const useQueue = create<QueueState>()((set, get) => {
           format: info.format,
           claimed: info.claimed,
           large: info.large,
+          ...(info.animated ? { animated: true } : {}),
           previewUrl: info.displayable ? URL.createObjectURL(file) : null,
           width: null,
           height: null,

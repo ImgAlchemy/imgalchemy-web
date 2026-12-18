@@ -10,6 +10,7 @@ import {
   type OptionValue,
   choiceKey,
   choiceLabel,
+  isAnimationOption,
   isDefault,
   valueOf,
   visibleOptions,
@@ -39,7 +40,8 @@ export function SettingsPanel({
   const setOption = useQueue((s) => s.setOption);
   const resetOptions = useQueue((s) => s.resetOptions);
   const setAutoConvert = useQueue((s) => s.setAutoConvert);
-  const defs = visibleOptions(format);
+  const animated = useQueue((s) => s.items.some((i) => i.animated));
+  const defs = visibleOptions(format).filter((def) => animated || !isAnimationOption(def));
 
   return (
     <section
@@ -108,7 +110,7 @@ export function SettingsPanel({
   );
 }
 
-function OptionControl({
+export function OptionControl({
   def,
   value,
   onChange,

@@ -20,7 +20,7 @@ Before adding a codec, add it here and check its license (see the project spec, 
 | [@jsquash/jxl](https://github.com/jamsinclair/jSquash)         | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
 | [utif2](https://github.com/photopea/UTIF.js)                   | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
 | [pako](https://github.com/nodeca/pako)                         | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
-| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | static GIF encode                              | —                                        |
+| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | GIF encode (animated too)                      | —                                        |
 | [libheif-js](https://github.com/catdad-experiments/libheif-js) | 1.23.5  | LGPL-3.0     | HEIC/HEIF decode (browsers other than Safari)  | libheif + libde265 (LGPL-3.0)            |
 
 libheif-js is LGPL-3.0. It is used unmodified, as its own lazily loaded chunk (fetched only when a
@@ -80,8 +80,8 @@ Decisions for step 10 (no GPL code in the image):
 
 ## Not used, on purpose
 
-| Library                        | Why                                                                                               |
-| ------------------------------ | ------------------------------------------------------------------------------------------------- |
-| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). Static GIF output uses gifenc; animated GIF is for the server, later. |
-| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server.                     |
-| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                                       |
+| Library                        | Why                                                                           |
+| ------------------------------ | ----------------------------------------------------------------------------- |
+| gifsicle-wasm-browser          | Bundles gifsicle (GPL-2.0). GIF output, still or animated, uses gifenc.       |
+| JPEG XL encoder                | About 500 KB gzipped of WebAssembly: JPEG XL output is handled by the server. |
+| x265, poppler, libimagequant 4 | GPL (see the Docker image decisions above).                                   |
