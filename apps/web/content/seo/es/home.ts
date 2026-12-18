@@ -28,7 +28,7 @@ export const home: SeoContent['home'] = {
     },
     {
       q: '¿Qué pasa con la ubicación y los datos de cámara de mis fotos?',
-      a: 'Se eliminan. Los archivos convertidos no conservan ubicación, modelo de cámara ni otros metadatos, así que es más seguro compartirlos.',
+      a: 'Se eliminan por defecto, así que es más seguro compartir los archivos convertidos. En los ajustes puedes conservar la fecha de captura, o todos los datos menos la ubicación, que tiene su propia casilla.',
     },
   ],
 };

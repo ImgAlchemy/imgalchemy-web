@@ -1,4 +1,4 @@
-import { FORMAT_IDS, type OptionDef, getFormat } from '@imgalchemy/formats';
+import { FORMAT_IDS, type FormatId, type OptionDef, getFormat } from '@imgalchemy/formats';
 import { describe, expect, it } from 'vitest';
 
 import en from '../messages/en.json' with { type: 'json' };
@@ -137,6 +137,16 @@ describe('summaryParts', () => {
       { kind: 'value', labelKey: 'options.icoSizes', value: '16, 32 px' },
       { kind: 'noMetadata' },
     ]);
+  });
+
+  it('says what is kept, for the formats that can hold it', () => {
+    const last = (format: FormatId, keep: 'none' | 'date' | 'all', location = false) =>
+      summaryParts(format, undefined, { keep, location }).at(-1)?.kind;
+    expect(last('jpg', 'none')).toBe('noMetadata');
+    expect(last('png', 'date')).toBe('keepDate');
+    expect(last('avif', 'all')).toBe('keepAll');
+    expect(last('webp', 'all', true)).toBe('keepLocation');
+    expect(last('gif', 'all', true)).toBe('noMetadata');
   });
 });
 

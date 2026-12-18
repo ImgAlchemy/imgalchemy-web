@@ -37,6 +37,7 @@ export function ConvertBar() {
   const items = useQueue((s) => s.items);
   const target = useQueue(targetFor);
   const values = useQueue((s) => s.settings[targetFor(s)]);
+  const metadata = useQueue((s) => s.metadata);
   const autoConvert = useQueue((s) => s.autoConvert);
   const converting = useQueue((s) => s.converting);
   const setTarget = useQueue((s) => s.setTarget);
@@ -150,7 +151,7 @@ export function ConvertBar() {
         <SlidersHorizontal className="size-4 shrink-0" aria-hidden="true" />
         <span className="font-medium">{t('convert.settings')}</span>
         <span className="min-w-0 flex-1 truncate text-zinc-600 dark:text-zinc-400">
-          <Summary format={target} parts={summaryParts(target, values)} />
+          <Summary format={target} parts={summaryParts(target, values, metadata)} />
         </span>
         <ChevronDown
           className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${settingsOpen ? 'rotate-180' : ''}`}
@@ -180,6 +181,12 @@ function Summary({ format, parts }: { format: FormatId; parts: SummaryPart[] }) 
         return t('settings.summary.background', { color: part.color });
       case 'noMetadata':
         return t('settings.summary.noMetadata');
+      case 'keepDate':
+        return t('settings.summary.keepDate');
+      case 'keepAll':
+        return t('settings.summary.keepAll');
+      case 'keepLocation':
+        return t('settings.summary.keepLocation');
     }
   });
   return (
