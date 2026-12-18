@@ -270,17 +270,20 @@ export const extensionOf = (format: FormatId) => getFormat(format).extensions[0]
 export function downloadNames(
   items: readonly QueueItem[],
   pattern: string,
+  // Preview only the first results without rendering the entire batch on every keystroke.
+  limit = Infinity,
 ): ReadonlyMap<string, string> {
   const done: Array<{ id: string; name: string }> = [];
-  items.forEach((item, index) => {
-    if (item.conversion.status !== 'done') return;
+  for (const [index, item] of items.entries()) {
+    if (done.length >= limit) break;
+    if (item.conversion.status !== 'done') continue;
     const name = renderName(pattern, {
       name: item.file.name,
       ext: extensionOf(item.conversion.format),
       n: index + 1,
     });
     done.push({ id: item.id, name });
-  });
+  }
   const unique = uniqueNames(done.map((d) => d.name));
   return new Map(done.map((d, i) => [d.id, unique[i] ?? d.name]));
 }
