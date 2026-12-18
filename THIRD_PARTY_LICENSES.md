@@ -96,3 +96,5 @@ Decisions for step 10 (no GPL code in the image):
 - [Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN), Xintao Wang, BSD-3-Clause. Unmodified 256 px FP32 ONNX exports by Tomoali for [general](https://huggingface.co/Tomoali/realesr-general-x4v3-onnx) and [anime](https://huggingface.co/Tomoali/realesr-animevideov3-onnx). License at /inference/esr-license.txt.
 
 The build manifest in apps/web/scripts/inference.mjs pins model and license checksums. No model is downloaded from an external host by visitors.
+
+The offline service worker uses native browser APIs without an additional library.
