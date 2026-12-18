@@ -6,6 +6,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+- Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
+
 ### Converter
 
 - Add an image from a link: type or paste its address, and the browser downloads it straight from
