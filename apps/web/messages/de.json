@@ -337,6 +337,8 @@
         "cover": "Zuschneiden und füllen",
         "fill": "Strecken"
       },
+      "swap": "Breite und Höhe tauschen",
+      "preview": "Erstes Bild nach der Größenänderung",
       "noEnlarge": "Kleinere Bilder nicht vergrößern",
       "hint": "Lass Breite oder Höhe leer, um die Proportionen zu behalten. Das Ausgabeformat wählst du weiter unten."
     },

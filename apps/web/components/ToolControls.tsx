@@ -1,9 +1,11 @@
 'use client';
 
+import { ArrowLeftRight } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useState } from 'react';
 
-import { formatBytes } from '@/lib/format.ts';
+import { planResize } from '@/lib/engine/local/resize.ts';
+import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
 
 export type Tool = 'resize' | 'compress';
@@ -103,6 +105,15 @@ function ResizeControls() {
     if (clean) writeJson(RESIZE_KEY, clean);
   };
 
+  const locale = useLocale();
+  const first = useQueue((s) => s.items[0]);
+  const dimensions =
+    first?.width && first.height
+      ? (planResize(first.width, first.height, spec) ?? {
+          width: first.width,
+          height: first.height,
+        })
+      : null;
   const preset = RESIZE_PRESETS.find(
     (p) => p.width === spec.width && p.height === spec.height && p.fit === spec.fit,
   );
@@ -131,9 +142,12 @@ function ResizeControls() {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:grid-cols-[1fr_auto_1fr_1.5fr]">
         {(['width', 'height'] as const).map((key) => (
-          <div key={key} className="flex flex-col gap-1">
+          <div
+            key={key}
+            className={`flex min-w-0 flex-col gap-1 ${key === 'height' ? 'col-start-3 row-start-1' : ''}`}
+          >
             <label htmlFor={`${id}-${key}`} className="text-sm font-medium">
               {key === 'width' ? t('tools.resize.width') : t('tools.resize.height')}
             </label>
@@ -146,11 +160,27 @@ function ResizeControls() {
               value={spec[key] ?? ''}
               placeholder={t('tools.resize.auto')}
               onChange={(e) => side(key, e.target.value)}
-              className={`${fieldClass} w-32 tabular-nums`}
+              className={`${fieldClass} w-full min-w-0 px-2 tabular-nums`}
             />
           </div>
         ))}
-        <div className="flex flex-col gap-1">
+        <button
+          type="button"
+          className="col-start-2 row-start-1 grid size-11 place-items-center rounded-lg border border-zinc-300 hover:bg-violet-100 dark:border-zinc-600 dark:hover:bg-violet-950"
+          aria-label={t('tools.resize.swap')}
+          title={t('tools.resize.swap')}
+          onClick={() => {
+            const { width, height, ...rest } = spec;
+            apply({
+              ...rest,
+              ...(height ? { width: height } : {}),
+              ...(width ? { height: width } : {}),
+            });
+          }}
+        >
+          <ArrowLeftRight aria-hidden="true" className="size-4" />
+        </button>
+        <div className="col-span-full flex min-w-0 flex-col gap-1 sm:col-span-1 sm:col-start-4 sm:row-start-1">
           <label htmlFor={`${id}-fit`} className="text-sm font-medium">
             {t('tools.resize.fit')}
           </label>
@@ -168,6 +198,12 @@ function ResizeControls() {
           </select>
         </div>
       </div>
+      {dimensions && (
+        <p className="text-sm font-medium" aria-live="polite">
+          {t('tools.resize.preview')}{' '}
+          <bdi dir="ltr">{formatDimensions(dimensions.width, dimensions.height, locale)} px</bdi>
+        </p>
+      )}
       <label className="flex min-h-11 items-center gap-2 text-sm">
         <input
           type="checkbox"

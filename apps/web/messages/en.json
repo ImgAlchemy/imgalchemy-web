@@ -337,6 +337,8 @@
         "cover": "Crop to fill",
         "fill": "Stretch"
       },
+      "swap": "Swap width and height",
+      "preview": "First image after resizing",
       "noEnlarge": "Don't enlarge smaller images",
       "hint": "Leave the width or the height empty to keep the proportions. Pick the output format below."
     },

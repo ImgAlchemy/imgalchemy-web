@@ -106,3 +106,17 @@ test('custom size can be cleared without losing the last valid target', async ({
   await page.getByRole('button', { name: /^50 kB$/i }).click();
   await expect(kb).toHaveValue('50');
 });
+
+test('swaps dimensions and previews proportional sizing', async ({ page }) => {
+  await page.goto('/resize');
+  const w = page.getByLabel('Width (px)');
+  const h = page.getByLabel('Height (px)');
+  await w.fill('120');
+  await h.clear();
+  await page.getByTestId('file-input').setInputFiles(await photo(page, 320, 240));
+  await expect(page.getByText('First image after resizing')).toContainText('120 × 90');
+  await page.getByRole('button', { name: 'Swap width and height' }).press('Enter');
+  await expect(w).toHaveValue('');
+  await expect(h).toHaveValue('120');
+  await expect(page.getByText('First image after resizing')).toContainText('160 × 120');
+});

@@ -337,6 +337,8 @@
         "cover": "Cortar para preencher",
         "fill": "Esticar"
       },
+      "swap": "Trocar largura e altura",
+      "preview": "Primeira imagem após redimensionar",
       "noEnlarge": "Não ampliar imagens menores",
       "hint": "Deixe a largura ou a altura em branco para manter as proporções. Escolha o formato de saída abaixo."
     },

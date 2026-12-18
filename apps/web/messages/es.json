@@ -337,6 +337,8 @@
         "cover": "Recortar para llenar",
         "fill": "Estirar"
       },
+      "swap": "Intercambiar ancho y alto",
+      "preview": "Primera imagen tras el cambio",
       "noEnlarge": "No ampliar las imágenes más pequeñas",
       "hint": "Deja vacío el ancho o el alto para mantener las proporciones. Elige el formato de salida abajo."
     },
