@@ -3,6 +3,7 @@ import { type FormatId, getFormat } from '@imgalchemy/formats';
 import { expose, transfer } from 'comlink';
 
 import { EngineError, type WorkerResponse, type ConvertRequest } from '../types.ts';
+import type { MetadataChoice } from './metadata/types.ts';
 import { MAX_PIXELS, decode, decodeBitmap, encode, mimeOf } from './codecs.ts';
 import { resizePixels } from './resize.ts';
 import { encodeToSize } from './target-size.ts';
@@ -17,6 +18,20 @@ import { encodeToSize } from './target-size.ts';
 /** Lossy outputs whose size the quality controls: the only ones a target size applies to. */
 const SIZED_FORMATS = new Set<FormatId>(['jpg', 'webp', 'avif']);
 
+/** Metadata code is only loaded by those who keep some. */
+async function readMetadata(request: ConvertRequest, output: { width: number; height: number }) {
+  const { options, from, input, metadataSource } = request;
+  if (!options.metadata) return null;
+  const metadata = await import('./metadata/index.ts');
+  const selected = metadata.selectMetadata(
+    metadataSource ?? input,
+    from,
+    options.metadata as MetadataChoice,
+    output,
+  );
+  return { selected, add: metadata.addMetadata };
+}
+
 const api = {
   async convert(request: ConvertRequest): Promise<WorkerResponse> {
     try {
@@ -27,7 +42,13 @@ const api = {
       const { pages, frames } = decoded;
       const pixels = resizePixels(decoded.pixels, options.resize, MAX_PIXELS);
       const { width, height } = pixels;
-      const maxBytes = typeof options.maxBytes === 'number' ? options.maxBytes : 0;
+      const metadata = await readMetadata(request, { width, height });
+      const selected = metadata?.selected;
+      // The target size is for the whole file, metadata included.
+      const maxBytes =
+        typeof options.maxBytes === 'number'
+          ? Math.max(1, options.maxBytes - (selected?.byteLength ?? 0))
+          : 0;
       const sized =
         maxBytes > 0 && SIZED_FORMATS.has(to)
           ? await encodeToSize(
@@ -36,7 +57,9 @@ const api = {
               typeof options.quality === 'number' ? options.quality : 100,
             )
           : null;
-      const output = sized ? sized.output : await encode(pixels, to, engine, options);
+      const encoded = sized ? sized.output : await encode(pixels, to, engine, options);
+      const tagged = selected ? metadata.add(encoded, to, selected, { width, height }) : null;
+      const output = tagged ?? encoded;
       const result = {
         output,
         mime: mimeOf(to),
@@ -45,6 +68,7 @@ const api = {
         pages,
         frames,
         ...(sized?.missed ? { targetMissed: true } : {}),
+        ...(metadata ? { kept: tagged && selected ? selected.kept : [] } : {}),
       };
       return transfer({ ok: true, result }, [output]);
     } catch (error) {

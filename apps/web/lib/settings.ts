@@ -7,6 +7,9 @@ import {
   getFormat,
 } from '@imgalchemy/formats';
 
+import { METADATA_OUTPUTS } from './engine/capabilities.ts';
+import type { MetadataChoice } from './engine/local/metadata/types.ts';
+
 /**
  * Output settings (spec §8.3) as the settings panel edits them: one set of values per output
  * format, built from the registry's OptionDefs and remembered on the device.
@@ -27,6 +30,24 @@ const NOT_LOCAL: Partial<Record<FormatId, readonly string[]>> = {
   // gifenc has no dithering.
   gif: ['dithering'],
 };
+
+/** What happens to the metadata of the source files (spec §8.3): one choice for every format. */
+export interface MetadataSetting {
+  keep: 'none' | MetadataChoice['keep'];
+  /** Keep the GPS position and place names too: only ever with `all`. */
+  location: boolean;
+}
+
+export const NO_METADATA: MetadataSetting = { keep: 'none', location: false };
+export const METADATA_CHOICES = ['none', 'date', 'all'] as const;
+
+/** Anything unexpected means "remove everything", and location needs `all`. */
+export function sanitizeMetadata(raw: unknown): MetadataSetting {
+  if (!raw || typeof raw !== 'object') return NO_METADATA;
+  const { keep, location } = raw as Record<string, unknown>;
+  if (keep !== 'date' && keep !== 'all') return NO_METADATA;
+  return { keep, location: keep === 'all' && location === true };
+}
 
 /** The options the panel shows for this output format, in registry order. */
 export function visibleOptions(format: FormatId): OptionDef[] {
@@ -95,14 +116,17 @@ export type SummaryPart =
   | { kind: 'value'; labelKey: string; value: string; valueKey?: string }
   | { kind: 'flag'; labelKey: string }
   | { kind: 'background'; color: string }
-  | { kind: 'noMetadata' };
+  | { kind: 'noMetadata' | 'keepDate' | 'keepAll' | 'keepLocation' };
 
 /**
  * The summary line, in registry order: numbers and choices as "Label value", switches only
- * when on, the background color, and always "No metadata" (local conversions never copy
- * EXIF/GPS data).
+ * when on, the background color, and always what happens to the metadata.
  */
-export function summaryParts(format: FormatId, values: FormatSettings | undefined): SummaryPart[] {
+export function summaryParts(
+  format: FormatId,
+  values: FormatSettings | undefined,
+  metadata: MetadataSetting = NO_METADATA,
+): SummaryPart[] {
   const parts: SummaryPart[] = [];
   for (const def of visibleOptions(format)) {
     const value = valueOf(def, values);
@@ -120,7 +144,17 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
       });
     }
   }
-  parts.push({ kind: 'noMetadata' });
+  const { keep, location } = METADATA_OUTPUTS.has(format) ? metadata : NO_METADATA;
+  parts.push({
+    kind:
+      keep === 'none'
+        ? 'noMetadata'
+        : keep === 'date'
+          ? 'keepDate'
+          : location
+            ? 'keepLocation'
+            : 'keepAll',
+  });
   return parts;
 }
 

@@ -28,7 +28,7 @@ export const home: SeoContent['home'] = {
     },
     {
       q: 'O que acontece com a localização e os dados da câmera das minhas fotos?',
-      a: 'Eles são removidos. Os arquivos convertidos não guardam localização, modelo da câmera nem outros metadados, então é mais seguro compartilhá-los.',
+      a: 'Eles são removidos por padrão, então é mais seguro compartilhar os arquivos convertidos. Nas configurações, você pode manter a data da foto, ou todos os dados, menos a localização, que tem uma caixa própria.',
     },
   ],
 };

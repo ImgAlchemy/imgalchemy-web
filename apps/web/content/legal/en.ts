@@ -127,7 +127,7 @@ const en: LegalContent = {
     privacy: {
       0: [
         'Every conversion runs entirely in your browser: the file is read and converted on your device and never sent to us. There is no upload, so there is nothing for us to store, look at or delete.',
-        'Location, camera details and other metadata are removed from the converted file.',
+        'Location, camera details and other metadata are removed from the converted file by default. In Settings you can choose to keep the capture date, or every detail except the location; the location is kept only if you tick a separate box. This also happens on your device.',
         'If you add an image from a link, your browser downloads it directly from the site that hosts it. That site sees the request, with your IP address, as if you had opened the image there; we send it no cookie and don’t tell it which page you came from. The link and the image never reach us.',
         'Some formats need more than a browser can do (camera RAW, PSD, PDF, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
       ],

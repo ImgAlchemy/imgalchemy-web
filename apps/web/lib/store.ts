@@ -1,18 +1,21 @@
 import { type ConvertOptions, type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
 import { create } from 'zustand';
 
-import { LOCAL_ENCODABLE } from './engine/capabilities.ts';
+import { LOCAL_ENCODABLE, METADATA_OUTPUTS } from './engine/capabilities.ts';
 import type * as Cloud from './cloud/client.ts';
 import type * as Engine from './engine/convert.ts';
+import type { KeptKind } from './engine/local/metadata/types.ts';
 import type * as Pool from './engine/pool.ts';
 import { planConversion } from './engine/router.ts';
 import { CLOUD_ENABLED } from './flags.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
 import {
+  type MetadataSetting,
   type OptionValue,
   type Settings,
   optionsFor,
+  sanitizeMetadata,
   sanitizeSettings,
   sanitizeValue,
   valueOf,
@@ -76,6 +79,8 @@ export type Conversion =
       height?: number;
       /** Compress tool: even the lowest quality is above the target size. */
       targetMissed?: boolean;
+      /** Metadata was to be kept: what this file kept (empty: the original had none). */
+      kept?: KeptKind[];
       /** Converted by our server: its job, for "Delete from our server now". */
       cloudJobId?: string;
       cloudDeleted?: boolean;
@@ -137,6 +142,8 @@ export interface QueueState {
   target: FormatId | null;
   /** Output settings per format (spec §8.3), remembered on the device. */
   settings: Settings;
+  /** What to keep of the originals' metadata, for every format; remembered on the device. */
+  metadata: MetadataSetting;
   /** Resize / compress tools: applied to every conversion on their page, never remembered. */
   transform: Transform;
   /** Section 3, rule 4: convert as soon as files and a target exist (default on). */
@@ -159,6 +166,7 @@ export interface QueueState {
   resetOptions: (format: FormatId) => void;
   /** Changes one option of the current output format for one file, and converts it again. */
   setItemOption: (id: string, key: string, value: OptionValue) => void;
+  setMetadata: (patch: Partial<MetadataSetting>) => void;
   setAutoConvert: (on: boolean) => void;
   setRename: (pattern: string) => void;
   markDownloaded: (ids: readonly string[]) => void;
@@ -249,6 +257,7 @@ interface StoredSettings {
   settings: Settings;
   autoConvert: boolean;
   rename: string;
+  metadata: MetadataSetting;
 }
 
 export function parseStoredSettings(json: string | null): StoredSettings {
@@ -259,14 +268,20 @@ export function parseStoredSettings(json: string | null): StoredSettings {
       settings: sanitizeSettings(record.formats),
       autoConvert: record.autoConvert !== false,
       rename: cleanPattern(record.rename),
+      metadata: sanitizeMetadata(record.metadata),
     };
   } catch {
-    return { settings: {}, autoConvert: true, rename: cleanPattern(null) };
+    return {
+      settings: {},
+      autoConvert: true,
+      rename: cleanPattern(null),
+      metadata: sanitizeMetadata(null),
+    };
   }
 }
 
-function saveSettings({ settings, autoConvert, rename }: StoredSettings) {
-  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert, rename }));
+function saveSettings({ settings, autoConvert, rename, metadata }: StoredSettings) {
+  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert, rename, metadata }));
 }
 
 /**
@@ -394,10 +409,12 @@ export const useQueue = create<QueueState>()((set, get) => {
   const convertOne = async (item: QueueItem, engineModule: typeof Engine) => {
     const to = targetFor(get());
     const { resize, maxBytes } = get().transform;
+    const { metadata } = get();
     const options = {
       ...optionsFor(to, settingsOf(item, to, get().settings)),
       ...(resize ? { resize } : {}),
       ...(maxBytes ? { maxBytes } : {}),
+      ...(metadata.keep !== 'none' && METADATA_OUTPUTS.has(to) ? { metadata } : {}),
     };
     const plan = planConversion(item.format, to, options);
     if (plan.kind === 'cloud') {
@@ -444,6 +461,7 @@ export const useQueue = create<QueueState>()((set, get) => {
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
                   ...(resize ? { width: result.width, height: result.height } : {}),
                   ...(result.targetMissed ? { targetMissed: true } : {}),
+                  ...(result.kept ? { kept: result.kept } : {}),
                 },
               }
             : i,
@@ -636,6 +654,7 @@ export const useQueue = create<QueueState>()((set, get) => {
     rejected: [],
     target: null,
     settings: stored.settings,
+    metadata: stored.metadata,
     transform: NO_TRANSFORM,
     autoConvert: stored.autoConvert,
     rename: stored.rename,
@@ -734,6 +753,15 @@ export const useQueue = create<QueueState>()((set, get) => {
         conversion: { status: 'queued' },
       });
       void run();
+    },
+
+    setMetadata: (patch) => {
+      const before = get().metadata;
+      const metadata = sanitizeMetadata({ ...before, ...patch });
+      if (metadata.keep === before.keep && metadata.location === before.location) return;
+      set({ metadata });
+      saveSettings(get());
+      if (METADATA_OUTPUTS.has(targetFor(get()))) invalidate();
     },
 
     setAutoConvert: (on) => {

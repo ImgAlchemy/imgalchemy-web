@@ -1,12 +1,14 @@
 'use client';
 
 import { type FormatId, type OptionDef, getFormat } from '@imgalchemy/formats';
-import { RotateCcw, ShieldCheck, X } from 'lucide-react';
+import { RotateCcw, ShieldCheck, TriangleAlert, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
+import { METADATA_OUTPUTS } from '@/lib/engine/capabilities.ts';
 import { DEFAULT_RENAME_PATTERN, MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
 import {
+  METADATA_CHOICES,
   type OptionValue,
   choiceKey,
   choiceLabel,
@@ -80,10 +82,7 @@ export function SettingsPanel({
 
         <RenameField format={format} />
 
-        <p className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-          <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
-          {t('settings.metadata')}
-        </p>
+        <MetadataField format={format} />
 
         <div className="border-t border-zinc-200 pt-3 dark:border-zinc-800">
           <Checkbox
@@ -105,6 +104,76 @@ export function SettingsPanel({
         </button>
       </div>
     </section>
+  );
+}
+
+/**
+ * What to keep of the original's metadata (default: nothing). One choice for every format. The
+ * location has its own checkbox and warning, and is never part of "everything".
+ */
+function MetadataField({ format }: { format: FormatId }) {
+  const t = useTranslations();
+  const name = useId();
+  const { keep, location } = useQueue((s) => s.metadata);
+  const setMetadata = useQueue((s) => s.setMetadata);
+
+  if (!METADATA_OUTPUTS.has(format)) {
+    return (
+      <p className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
+        {t('settings.metadata.unsupported', { format: getFormat(format).label })}
+      </p>
+    );
+  }
+  const choices = {
+    none: { label: t('settings.metadata.none'), hint: t('settings.metadata.noneHint') },
+    date: { label: t('settings.metadata.date'), hint: t('settings.metadata.dateHint') },
+    all: { label: t('settings.metadata.all'), hint: t('settings.metadata.allHint') },
+  };
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium">{t('settings.metadata.title')}</legend>
+      {METADATA_CHOICES.map((choice) => (
+        <div key={choice}>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+            <input
+              type="radio"
+              name={name}
+              value={choice}
+              checked={keep === choice}
+              aria-describedby={`${name}-${choice}`}
+              onChange={() => setMetadata({ keep: choice })}
+              className="size-5 cursor-pointer accent-accent"
+            />
+            {choices[choice].label}
+          </label>
+          <p
+            id={`${name}-${choice}`}
+            className="ms-8 -mt-2 text-xs text-zinc-600 dark:text-zinc-400"
+          >
+            {choices[choice].hint}
+          </p>
+        </div>
+      ))}
+      {keep === 'all' && (
+        <div className="ms-8 mt-1">
+          <Checkbox
+            label={t('settings.metadata.location')}
+            checked={location}
+            onChange={(on) => setMetadata({ location: on })}
+          />
+          {location && (
+            <p
+              role="alert"
+              className="flex items-start gap-2 text-xs font-medium text-amber-800 dark:text-amber-300"
+            >
+              <TriangleAlert className="mt-px size-4 shrink-0" aria-hidden="true" />
+              {t('settings.metadata.locationWarning')}
+            </p>
+          )}
+        </div>
+      )}
+    </fieldset>
   );
 }
 

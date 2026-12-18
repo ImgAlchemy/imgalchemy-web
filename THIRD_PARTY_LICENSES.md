@@ -6,6 +6,7 @@ license of the upstream project (`codec/LICENSE.codec.md` in the jSquash package
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
 The comparison view is ImgAlchemy’s own code, without a third-party library.
+Metadata (EXIF and XMP) is read and written by ImgAlchemy’s own code, without a third-party library.
 
 Before adding a codec, add it here and check its license (see the project spec, §18.3).
 

@@ -127,7 +127,7 @@ const de: LegalContent = {
     privacy: {
       0: [
         'Jede Umwandlung läuft vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Es gibt keinen Upload, also auch nichts, was wir speichern, ansehen oder löschen müssten.',
-        'Standort, Kameradaten und andere Metadaten werden aus der umgewandelten Datei entfernt.',
+        'Standort, Kameradaten und andere Metadaten werden standardmäßig aus der umgewandelten Datei entfernt. In den Einstellungen kannst du das Aufnahmedatum behalten oder alle Angaben außer dem Standort; dieser bleibt nur erhalten, wenn du ein eigenes Kästchen ankreuzt. Auch das geschieht auf deinem Gerät.',
         'Wenn du ein Bild über einen Link hinzufügst, lädt dein Browser es direkt von der Website, auf der es liegt. Diese Website sieht die Anfrage mit deiner IP-Adresse, als hättest du das Bild dort geöffnet; wir senden ihr kein Cookie und teilen ihr nicht mit, von welcher Seite du kommst. Weder der Link noch das Bild erreichen uns.',
         'Manche Formate brauchen mehr, als ein Browser kann (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
       ],

@@ -80,7 +80,13 @@ const TIFF = Uint8Array.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0]);
 
 beforeEach(() => {
   useQueue.getState().clear();
-  useQueue.setState({ target: 'webp', settings: {}, autoConvert: true, cloudConsent: 'ask' });
+  useQueue.setState({
+    target: 'webp',
+    settings: {},
+    metadata: { keep: 'none', location: false },
+    autoConvert: true,
+    cloudConsent: 'ask',
+  });
   calls.length = 0;
   for (const fn of Object.values(cloud)) fn.mockReset();
   cloud.upload.mockImplementation(async (_f, _to, _o, onProgress: (n: number) => void) => {
@@ -608,18 +614,79 @@ describe('settings of one file', () => {
   });
 });
 
+describe('metadata to keep', () => {
+  const png = () => new File([PNG], 'photo.png', { type: 'image/png' });
+
+  it('asks for nothing by default, then for what was chosen', async () => {
+    await useQueue.getState().addFiles([png()]);
+    useQueue.getState().convertNew();
+    await settle();
+    expect(calls[0]?.options).not.toHaveProperty('metadata');
+    calls[0]?.finish();
+    await idle();
+
+    useQueue.getState().setMetadata({ keep: 'all' });
+    expect(useQueue.getState().items[0]?.conversion.status).not.toBe('done');
+    useQueue.getState().convertNew();
+    await settle();
+    expect(calls[1]?.options.metadata).toEqual({ keep: 'all', location: false });
+  });
+
+  it('forgets the location choice as soon as "everything" is left', () => {
+    const { setMetadata } = useQueue.getState();
+    setMetadata({ location: true });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'none', location: false });
+    setMetadata({ keep: 'all', location: true });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'all', location: true });
+    setMetadata({ keep: 'date' });
+    setMetadata({ keep: 'all' });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'all', location: false });
+  });
+
+  it('does not ask for it, or redo the results, when the format cannot hold any', async () => {
+    useQueue.setState({ target: 'bmp' });
+    await useQueue.getState().addFiles([png()]);
+    useQueue.getState().convertNew();
+    await settle();
+    calls[0]?.finish();
+    await idle();
+    useQueue.getState().setMetadata({ keep: 'all' });
+    expect(useQueue.getState().items[0]?.conversion.status).toBe('done');
+    expect(calls[0]?.options).not.toHaveProperty('metadata');
+  });
+
+  it('reads the stored choice, never a location without "everything"', () => {
+    const stored = (metadata: unknown) =>
+      parseStoredSettings(JSON.stringify({ metadata })).metadata;
+    expect(stored({ keep: 'all', location: true })).toEqual({ keep: 'all', location: true });
+    expect(stored({ keep: 'date', location: true })).toEqual({ keep: 'date', location: false });
+    expect(stored({ keep: 'gps', location: true })).toEqual({ keep: 'none', location: false });
+    expect(stored('all')).toEqual({ keep: 'none', location: false });
+  });
+});
+
 describe('stored settings', () => {
   it('reads valid settings and the auto-convert choice', () => {
     expect(
       parseStoredSettings(
         JSON.stringify({ formats: { jpg: { quality: 60, x: 1 } }, autoConvert: false }),
       ),
-    ).toEqual({ settings: { jpg: { quality: 60 } }, autoConvert: false, rename: '{name}.{ext}' });
+    ).toEqual({
+      settings: { jpg: { quality: 60 } },
+      autoConvert: false,
+      rename: '{name}.{ext}',
+      metadata: { keep: 'none', location: false },
+    });
     expect(parseStoredSettings(JSON.stringify({ rename: 'img-{n}' })).rename).toBe('img-{n}');
   });
 
   it('falls back to the defaults on missing or broken data', () => {
-    const defaults = { settings: {}, autoConvert: true, rename: '{name}.{ext}' };
+    const defaults = {
+      settings: {},
+      autoConvert: true,
+      rename: '{name}.{ext}',
+      metadata: { keep: 'none', location: false },
+    };
     expect(parseStoredSettings(null)).toEqual(defaults);
     expect(parseStoredSettings('{not json')).toEqual(defaults);
     expect(parseStoredSettings('42')).toEqual(defaults);
