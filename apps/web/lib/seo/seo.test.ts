@@ -37,7 +37,7 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(37);
+    expect(PAIRS).toHaveLength(38);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
@@ -216,7 +216,7 @@ describe('v1 page set', () => {
       expect(slugs).toContain(slug);
       expect(findPair(slug)?.where).toBe('device');
     }
-    for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
+    for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'jpg-to-jxl']) {
       expect(slugs).not.toContain(slug);
     }
     expect(LIVE_HUBS).not.toContain('jxl');

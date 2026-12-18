@@ -143,6 +143,7 @@ export const NO_TRANSFORM: Transform = { resize: null, maxBytes: null };
 
 export interface QueueState {
   items: QueueItem[];
+  documents: File[];
   rejected: RejectedFile[];
   /** The format the user picked; null = smart default (see `targetFor`). */
   target: FormatId | null;
@@ -659,6 +660,7 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   return {
     items: [],
+    documents: [],
     rejected: [],
     target: null,
     settings: stored.settings,
@@ -827,8 +829,17 @@ export const useQueue = create<QueueState>()((set, get) => {
       );
       const items: QueueItem[] = [];
       const rejected: RejectedFile[] = [];
+      const documents: File[] = [];
       for (const { file, info } of results) {
         const id = crypto.randomUUID();
+        if (
+          info.ok
+            ? info.format === 'pdf'
+            : file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
+        ) {
+          documents.push(file);
+          continue;
+        }
         if (!info.ok) {
           rejected.push({ id, name: file.name, reason: info.reason });
           continue;
@@ -848,7 +859,11 @@ export const useQueue = create<QueueState>()((set, get) => {
           where: null,
         });
       }
-      set((s) => ({ items: [...s.items, ...items], rejected: [...s.rejected, ...rejected] }));
+      set((s) => ({
+        items: [...s.items, ...items],
+        documents: [...s.documents, ...documents],
+        rejected: [...s.rejected, ...rejected],
+      }));
     },
 
     setDimensions: (id, width, height) =>
@@ -879,7 +894,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         revoke(item.previewUrl);
         revoke(outputUrl(item));
       }
-      set({ items: [], rejected: [] });
+      set({ items: [], documents: [], rejected: [] });
     },
 
     dismissRejected: () => set({ rejected: [] }),

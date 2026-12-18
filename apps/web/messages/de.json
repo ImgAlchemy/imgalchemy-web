@@ -3,6 +3,15 @@
     "title": "ImgAlchemy — Kostenloser, privater Bildkonverter",
     "description": "Wandle jedes Bild in jedes Format um: HEIC, WebP, AVIF, PNG, JPG und mehr. Kostenlos, ohne Anmeldung, und deine Dateien bleiben auf deinem Gerät."
   },
+  "pages": {
+    "range": "Seiten (leer für alle)",
+    "color": "Hintergrund",
+    "render": "Seiten umwandeln",
+    "remove": "PDF entfernen",
+    "invalid": "Ungültiger Seitenbereich",
+    "locked": "Passwortgeschützte PDF zuerst entsperren.",
+    "failed": "PDF überprüfen oder Auflösung reduzieren."
+  },
   "a11y": {
     "skipToContent": "Zum Inhalt springen"
   },

@@ -793,36 +793,66 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'pdf-to-jpg': {
-    title: 'Converter PDF em JPG — grátis, 1ª página',
+    title: 'PDF para JPG',
     description:
-      'Transforme a primeira página de um PDF em uma imagem JPG, de graça. Renderizada no nosso servidor seguro e excluída em até uma hora.',
+      'Converta páginas do PDF em imagens JPG no navegador. Escolha a resolução e a cor de fundo.',
     answer:
-      'Para converter PDF em JPG, solte o PDF no ImgAlchemy, autorize o uso do nosso servidor seguro e baixe o JPG da primeira página. É grátis e o arquivo é excluído em até uma hora.',
+      'Converta páginas do PDF em imagens JPG no navegador. Escolha a resolução e a cor de fundo.',
     explainer: [
-      'O PDF é feito para documentos, não para imagens. Quando você precisa de uma imagem de uma página, para postar um folheto nas redes sociais, colocar uma página em uma apresentação, mostrar a prévia de um documento ou enviá-lo onde só se aceitam imagens, o JPG é o formato certo.',
-      'Nosso servidor renderiza a página com o PDFium, o motor de PDF do navegador Chrome, a 150 pontos por polegada, o que gera uma imagem nítida para tela e documentos, e depois a salva como JPG. Texto, gráficos vetoriais e fotos da página são renderizados como aparecem em um leitor de PDF.',
-      'Por enquanto só a primeira página é convertida; a exportação completa de várias páginas está prevista. Os arquivos só são enviados com a sua autorização, são excluídos em até uma hora, e os limites gratuitos são de 20 conversões na nuvem por dia e 50 MB por arquivo.',
-      'Para páginas com muito texto ou desenhos de linhas, escolha PNG como formato de saída: as letras ficam mais nítidas e o arquivo muitas vezes é menor que um JPG.',
+      'JPG economiza espaço em páginas com fotografias. Deixe o campo vazio para converter o PDF inteiro em JPG ou digite 1-3,5 para obter as três primeiras páginas e a quinta. O nome de cada imagem JPG inclui o número da página original para facilitar a busca mesmo quando você deixa um capítulo de fora.',
+      'Comece com 150 DPI para ler o arquivo JPG na tela. Escolha 72 DPI para miniaturas ou 300 DPI para imprimir detalhes finos. Ao dobrar a resolução, a quantidade de pixels por página aumenta quatro vezes. Teste uma página antes de converter um relatório longo em JPG.',
+      'Baixe cada arquivo JPG separadamente ou salve o ZIP quando a conversão terminar. Abra uma página no tamanho real para conferir a cor do fundo e as letras pequenas antes de compartilhar o restante das imagens JPG. O navegador cria as imagens JPG localmente. Desbloqueie os documentos protegidos primeiro.',
     ],
     faq: [
       {
-        q: 'Posso converter todas as páginas de um PDF em JPG?',
-        a: 'Ainda não: a primeira página é convertida. A exportação de todas as páginas está prevista.',
+        q: 'Quais páginas serão convertidas em JPG?',
+        a: 'Deixe o campo vazio para converter o PDF inteiro em JPG ou digite 1-3,5 para obter as três primeiras páginas e a quinta.',
       },
       {
-        q: 'Qual é a resolução do JPG?',
-        a: 'A página é renderizada a 150 DPI. Uma página A4 gera uma imagem de cerca de 1240×1754 pixels.',
+        q: 'Qual resolução usar para JPG?',
+        a: 'Comece com 150 DPI para ler o arquivo JPG na tela.',
       },
       {
-        q: 'É seguro enviar um PDF?',
-        a: 'Os arquivos só são enviados com a sua autorização, convertidos na hora e excluídos em até uma hora. Se puder, evite enviar documentos confidenciais para qualquer serviço on-line.',
+        q: 'Como baixar várias imagens JPG?',
+        a: 'Baixe cada arquivo JPG separadamente ou salve o ZIP quando a conversão terminar.',
       },
       {
-        q: 'É melhor converter o PDF em PNG?',
-        a: 'Para páginas cheias de texto e diagramas, o PNG deixa as letras mais nítidas: escolha PNG como formato de saída no conversor.',
+        q: 'Preciso enviar o PDF para criar um JPG?',
+        a: 'O navegador cria as imagens JPG localmente.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF para PNG',
+    description:
+      'Converta páginas do PDF em imagens PNG no navegador. Escolha a resolução e a cor de fundo.',
+    answer:
+      'Converta páginas do PDF em imagens PNG no navegador. Escolha a resolução e a cor de fundo.',
+    explainer: [
+      'PNG preserva os contornos das letras e dos desenhos. Deixe o campo vazio para converter o PDF inteiro em PNG ou digite 1-3,5 para obter as três primeiras páginas e a quinta. O nome de cada imagem PNG inclui o número da página original para facilitar a busca mesmo quando você deixa um capítulo de fora.',
+      'Comece com 150 DPI para ler o arquivo PNG na tela. Escolha 72 DPI para miniaturas ou 300 DPI para imprimir detalhes finos. Ao dobrar a resolução, a quantidade de pixels por página aumenta quatro vezes. Teste uma página antes de converter um relatório longo em PNG.',
+      'Baixe cada arquivo PNG separadamente ou salve o ZIP quando a conversão terminar. Abra uma página no tamanho real para conferir a cor do fundo e as letras pequenas antes de compartilhar o restante das imagens PNG. O navegador cria as imagens PNG localmente. Desbloqueie os documentos protegidos primeiro.',
+    ],
+    faq: [
+      {
+        q: 'Quais páginas serão convertidas em PNG?',
+        a: 'Deixe o campo vazio para converter o PDF inteiro em PNG ou digite 1-3,5 para obter as três primeiras páginas e a quinta.',
+      },
+      {
+        q: 'Qual resolução usar para PNG?',
+        a: 'Comece com 150 DPI para ler o arquivo PNG na tela.',
+      },
+      {
+        q: 'Como baixar várias imagens PNG?',
+        a: 'Baixe cada arquivo PNG separadamente ou salve o ZIP quando a conversão terminar.',
+      },
+      {
+        q: 'Preciso enviar o PDF para criar um PNG?',
+        a: 'O navegador cria as imagens PNG localmente.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'Converter JPEG XL em JPG — grátis e privado',

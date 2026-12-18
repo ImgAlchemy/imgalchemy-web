@@ -21,6 +21,7 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ### Converter
 
+- Render selected PDF pages locally with PDF.js.
 - Compare a converted image with its original, full screen: a divider to drag, zoom up to 400 %, and
   the quality of that file alone, with the new size and look right away.
 - Add an image from a link: type or paste its address, and the browser downloads it straight from

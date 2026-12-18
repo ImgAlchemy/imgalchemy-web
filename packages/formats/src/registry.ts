@@ -414,7 +414,7 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['application/pdf'],
     color: '#e11d48',
     magic: [ascii(0, '%PDF-')],
-    decode: ['server'],
+    decode: ['wasm', 'server'],
     // Written on the device (one JPEG per page, apps/web/lib/engine/local/pdf.ts).
     encode: ['wasm', 'server'],
     features: { ...NO_FEATURES, transparency: true, multiPage: true, metadata: true },

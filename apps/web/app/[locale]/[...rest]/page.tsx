@@ -265,7 +265,7 @@ function CompareTable({
 }) {
   return (
     <div
-      role="region"
+      role="group"
       aria-label={label}
       tabIndex={0}
       className="overflow-x-auto rounded-(--radius-card) border border-zinc-200 dark:border-zinc-800"
