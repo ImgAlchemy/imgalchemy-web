@@ -12,7 +12,7 @@ const de: LegalContent = {
         heading: 'Deine Bilder',
         body: [
           'Die meisten Umwandlungen laufen vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Der Konverter zeigt bei jeder Datei an, ob sie auf deinem Gerät bleibt oder unseren sicheren Server braucht.',
-          'Manche Formate lassen sich im Browser nicht umwandeln (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe …). Dafür fragen wir dich, bevor etwas gesendet wird. Stimmst du zu, gelangt die Datei über eine verschlüsselte Verbindung auf unseren Server, wird sofort umgewandelt, und:',
+          'Manche Formate lassen sich im Browser nicht umwandeln (PDF, JPEG-XL-Ausgabe …). Dafür fragen wir dich, bevor etwas gesendet wird. Stimmst du zu, gelangt die Datei über eine verschlüsselte Verbindung auf unseren Server, wird sofort umgewandelt, und:',
           {
             list: [
               'die Originaldatei wird gelöscht, sobald die Umwandlung abgeschlossen ist;',
@@ -129,7 +129,7 @@ const de: LegalContent = {
         'Jede Umwandlung läuft vollständig in deinem Browser: Die Datei wird auf deinem Gerät gelesen und umgewandelt und nie an uns gesendet. Es gibt keinen Upload, also auch nichts, was wir speichern, ansehen oder löschen müssten.',
         'Standort, Kameradaten und andere Metadaten werden standardmäßig aus der umgewandelten Datei entfernt. In den Einstellungen kannst du das Aufnahmedatum behalten oder alle Angaben außer dem Standort; dieser bleibt nur erhalten, wenn du ein eigenes Kästchen ankreuzt. Auch das geschieht auf deinem Gerät.',
         'Wenn du ein Bild über einen Link hinzufügst, lädt dein Browser es direkt von der Website, auf der es liegt. Diese Website sieht die Anfrage mit deiner IP-Adresse, als hättest du das Bild dort geöffnet; wir senden ihr kein Cookie und teilen ihr nicht mit, von welcher Seite du kommst. Weder der Link noch das Bild erreichen uns.',
-        'Manche Formate brauchen mehr, als ein Browser kann (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
+        'Manche Formate brauchen mehr, als ein Browser kann (PDF, JPEG-XL-Ausgabe). Sie sind als „demnächst“ angekündigt, und bis dahin wird nirgendwohin etwas gesendet.',
       ],
       1: [
         'ImgAlchemy hat keinen Server, der deine Dateien empfängt. Wie bei jeder Website werden die Seiten von unserem Hoster und seinem Netzwerk ausgeliefert, die technische Daten wie deine IP-Adresse nur verarbeiten, um die Seiten bereitzustellen und vor Angriffen zu schützen.',
@@ -146,7 +146,7 @@ const de: LegalContent = {
     terms: {
       0: [
         'ImgAlchemy wandelt Bilder in deinem Browser zwischen Formaten um. Der Dienst ist kostenlos, ohne Registrierung, ohne Werbung, ohne kostenpflichtige Optionen und ohne Limit.',
-        'Einige Formate, die einen Server brauchen (Kamera-RAW, PSD, PDF, JPEG-XL-Ausgabe …), folgen bald.',
+        'Einige Formate, die einen Server brauchen (PDF, JPEG-XL-Ausgabe …), folgen bald.',
       ],
       1: [
         'Alle Rechte an den Dateien, die du umwandelst, bleiben bei dir; wir beanspruchen keine. Du bist dafür verantwortlich, sie nutzen zu dürfen. Deine Dateien bleiben auf deinem Gerät: Wir erhalten sie nie.',

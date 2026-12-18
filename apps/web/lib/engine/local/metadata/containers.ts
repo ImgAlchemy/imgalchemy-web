@@ -1,7 +1,8 @@
 import type { FormatId } from '@imgalchemy/formats';
 
+import { findPreview, readCr3Exif } from '../raw.ts';
 import { type Bytes, ascii, concat, fromAscii, u16, u32, viewOf } from './bytes.ts';
-import { parseExif, xmpOfTiff } from './exif.ts';
+import { parseExif, writeExif, xmpOfTiff } from './exif.ts';
 import { readHeifMetadata, readJxlMetadata, writeAvifMetadata } from './isobmff.ts';
 import type { MetadataBlocks } from './types.ts';
 
@@ -170,6 +171,36 @@ function writeWebp(
   return concat(fromAscii('RIFF'), u32(body.length, true), body);
 }
 
+/** EXIF and XMP are two of the "image resources" between a PSD's header and its layers. */
+function readPsd(file: Bytes): MetadataBlocks {
+  const found: MetadataBlocks = { exif: null, xmp: null };
+  const view = viewOf(file);
+  let at = 26 + 4 + view.getUint32(26);
+  const end = Math.min(file.length, at + 4 + view.getUint32(at));
+  at += 4;
+  while (at + 12 <= end) {
+    const id = view.getUint16(at + 4);
+    const nameLength = view.getUint8(at + 6) + 1;
+    const start = at + 6 + nameLength + (nameLength % 2);
+    const length = view.getUint32(start);
+    const body = file.subarray(start + 4, start + 4 + length);
+    if (id === 1058) found.exif = body;
+    if (id === 1060) found.xmp = body;
+    at = start + 4 + length + (length % 2);
+  }
+  return found;
+}
+
+/** Most RAW files are TIFF files; Fujifilm keeps the details in the embedded JPEG only. */
+function readRaw(file: Bytes): MetadataBlocks {
+  const cr3 = readCr3Exif(file);
+  if (cr3) return { exif: writeExif(cr3), xmp: null };
+  const tiff = parseExif(file);
+  if (tiff) return { exif: file, xmp: xmpOfTiff(tiff) };
+  const preview = findPreview(file);
+  return preview ? readJpeg(preview.jpeg) : { exif: null, xmp: null };
+}
+
 export function readBlocks(file: Bytes, format: FormatId): MetadataBlocks {
   switch (format) {
     case 'jpg':
@@ -183,6 +214,10 @@ export function readBlocks(file: Bytes, format: FormatId): MetadataBlocks {
       return readHeifMetadata(file);
     case 'jxl':
       return readJxlMetadata(file);
+    case 'psd':
+      return readPsd(file);
+    case 'raw':
+      return readRaw(file);
     case 'tiff': {
       const exif = parseExif(file);
       return { exif: exif ? file : null, xmp: exif ? xmpOfTiff(exif) : null };

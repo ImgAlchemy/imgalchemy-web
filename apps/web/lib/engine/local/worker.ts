@@ -37,9 +37,9 @@ const api = {
     try {
       const { input, from, to, engine, options, bitmap } = request;
       const decoded = bitmap
-        ? { pixels: decodeBitmap(bitmap), pages: undefined, frames: undefined }
+        ? { pixels: decodeBitmap(bitmap), pages: undefined, frames: undefined, preview: undefined }
         : await decode(input, from, getFormat(from).mime[0] ?? '');
-      const { pages, frames } = decoded;
+      const { pages, frames, preview } = decoded;
       const pixels = resizePixels(decoded.pixels, options.resize, MAX_PIXELS);
       const { width, height } = pixels;
       const metadata = await readMetadata(request, { width, height });
@@ -67,6 +67,7 @@ const api = {
         height,
         pages,
         frames,
+        preview,
         ...(sized?.missed ? { targetMissed: true } : {}),
         ...(metadata ? { kept: tagged && selected ? selected.kept : [] } : {}),
       };

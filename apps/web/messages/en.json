@@ -171,7 +171,10 @@
       "offline": "You're offline — will retry when you're back.",
       "expired": "The converted file was already deleted from our server. Convert it again.",
       "timeout": "The conversion took too long. Try a smaller file.",
-      "soon": "Converting {from} to {to} is coming soon."
+      "soon": "Converting {from} to {to} is coming soon.",
+      "noComposite": "This PSD was saved without its flattened image. In Photoshop, turn on “Maximize compatibility” and save it again.",
+      "colorMode": "This PSD uses a color mode that can't be read here. Convert it to RGB in Photoshop and save it again.",
+      "noPreview": "This RAW file has no JPEG preview inside, so it can't be converted here."
     },
     "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller.",
     "kept": {
@@ -181,7 +184,8 @@
       "camera": "camera details",
       "text": "title and author",
       "location": "location"
-    }
+    },
+    "rawPreview": "Made from the JPEG preview your camera saved in the RAW file (<size></size>), not from the sensor data."
   },
   "settings": {
     "title": "{format} settings",

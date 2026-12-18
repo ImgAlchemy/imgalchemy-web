@@ -18,7 +18,7 @@ describe('planConversion', () => {
     expect(planConversion('png', 'gif', {})).toEqual({ kind: 'local', engine: 'wasm' });
     expect(planConversion('png', 'jxl', {})).toEqual({ kind: 'cloud' });
     expect(planConversion('gif', 'gif', { animated: true })).toEqual({ kind: 'cloud' });
-    expect(planConversion('psd', 'png', {})).toEqual({ kind: 'cloud' });
+    expect(planConversion('tga', 'png', {})).toEqual({ kind: 'cloud' });
   });
 
   it('reads TIFF and HEIC in every browser', () => {
@@ -37,7 +37,7 @@ describe('planConversion', () => {
   });
 
   it('sends server-only pairs to the cloud', () => {
-    expect(planConversion('psd', 'png', {})).toEqual({ kind: 'cloud' });
+    expect(planConversion('tga', 'png', {})).toEqual({ kind: 'cloud' });
   });
 });
 

@@ -298,6 +298,25 @@ function ConversionStatus({
               {t('status.firstFrame')}
             </p>
           )}
+          {conversion.preview && (
+            <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
+              <Info className="size-3.5 shrink-0" aria-hidden="true" />
+              <span>
+                {t.rich('status.rawPreview', {
+                  // Width × height reads left to right in every language.
+                  size: () => (
+                    <bdi dir="ltr">
+                      {formatDimensions(
+                        conversion.preview?.width ?? 0,
+                        conversion.preview?.height ?? 0,
+                        locale,
+                      )}
+                    </bdi>
+                  ),
+                })}
+              </span>
+            </p>
+          )}
           {conversion.pages && (
             <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
               <Info className="size-3.5 shrink-0" aria-hidden="true" />
@@ -372,6 +391,12 @@ function problemMessage(
       return t('status.problem.unsupported');
     case 'internal':
       return t('status.problem.internal');
+    case 'noComposite':
+      return t('status.problem.noComposite');
+    case 'colorMode':
+      return t('status.problem.colorMode');
+    case 'noPreview':
+      return t('status.problem.noPreview');
     case 'cloud':
       return t('status.problem.cloud');
     case 'pending':

@@ -12,7 +12,7 @@ const pt: LegalContent = {
         heading: 'Suas imagens',
         body: [
           'A maioria das conversões acontece inteiramente no seu navegador: o arquivo é lido e convertido no seu dispositivo e nunca é enviado para nós. Para cada arquivo, o conversor mostra se ele fica no seu dispositivo ou se precisa do nosso servidor seguro.',
-          'Alguns formatos não podem ser convertidos em um navegador (RAW de câmera, PSD, PDF, saída em JPEG XL…). Nesses casos, pedimos sua autorização antes de enviar qualquer coisa. Se você aceitar, o arquivo vai por uma conexão criptografada até nosso servidor, é convertido na hora e:',
+          'Alguns formatos não podem ser convertidos em um navegador (PDF, saída em JPEG XL…). Nesses casos, pedimos sua autorização antes de enviar qualquer coisa. Se você aceitar, o arquivo vai por uma conexão criptografada até nosso servidor, é convertido na hora e:',
           {
             list: [
               'o arquivo original é excluído assim que a conversão termina;',
@@ -129,7 +129,7 @@ const pt: LegalContent = {
         'Todas as conversões acontecem inteiramente no seu navegador: o arquivo é lido e convertido no seu dispositivo e nunca é enviado para nós. Não há upload, então não há nada para guardarmos, olharmos ou excluirmos.',
         'A localização, os dados da câmera e os demais metadados são removidos do arquivo convertido por padrão. Nas configurações, você pode manter a data da foto ou todos os dados, menos a localização; ela só é mantida se você marcar uma caixa separada. Isso também acontece no seu dispositivo.',
         'Se você adicionar uma imagem a partir de um link, seu navegador a baixa diretamente do site que a hospeda. Esse site vê a solicitação, com seu endereço IP, como se você tivesse aberto a imagem nele; não enviamos nenhum cookie nem informamos de qual página você veio. Nem o link nem a imagem chegam até nós.',
-        'Alguns formatos precisam de mais do que um navegador consegue fazer (RAW de câmera, PSD, PDF, saída em JPEG XL). Eles aparecem como disponíveis em breve e, enquanto isso, nada é enviado para lugar nenhum.',
+        'Alguns formatos precisam de mais do que um navegador consegue fazer (PDF, saída em JPEG XL). Eles aparecem como disponíveis em breve e, enquanto isso, nada é enviado para lugar nenhum.',
       ],
       1: [
         'O ImgAlchemy não tem nenhum servidor que receba seus arquivos. Como em qualquer site, as páginas são entregues pela nossa hospedagem e pela rede dela, que tratam dados técnicos como seu endereço IP apenas para exibir as páginas e protegê-las contra ataques.',
@@ -146,7 +146,7 @@ const pt: LegalContent = {
     terms: {
       0: [
         'O ImgAlchemy converte imagens entre formatos no seu navegador. Ele é oferecido de graça, sem cadastro, sem anúncios, sem opções pagas e sem limite.',
-        'Alguns formatos que precisam de um servidor (RAW de câmera, PSD, PDF, saída em JPEG XL…) chegam em breve.',
+        'Alguns formatos que precisam de um servidor (PDF, saída em JPEG XL…) chegam em breve.',
       ],
       1: [
         'Você mantém todos os direitos sobre os arquivos que converte; não reivindicamos nenhum. É sua responsabilidade ter o direito de usá-los. Seus arquivos ficam no seu dispositivo: nunca os recebemos.',

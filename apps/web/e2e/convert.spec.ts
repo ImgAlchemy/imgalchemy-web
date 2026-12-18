@@ -241,15 +241,15 @@ test('the settings panel works with the keyboard', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
-const PSD_FILE = {
-  name: 'layers.psd',
-  mimeType: 'image/vnd.adobe.photoshop',
-  buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
+const TGA_FILE = {
+  name: 'layers.tga',
+  mimeType: 'image/x-tga',
+  buffer: Buffer.alloc(18),
 };
 
 test('asks before sending formats without a local codec to the secure server', async ({ page }) => {
   test.skip(!CLOUD, 'cloud path off');
-  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
+  await page.getByTestId('file-input').setInputFiles(TGA_FILE);
   await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
 });
 
@@ -259,8 +259,8 @@ test('v1: formats that need the server are coming soon, and nothing is sent', as
   page.on('request', (r) => {
     if (r.url().includes(':4000')) toApi.push(r.url());
   });
-  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
-  await expect(page.getByText('Converting PSD to WebP is coming soon.')).toBeVisible();
+  await page.getByTestId('file-input').setInputFiles(TGA_FILE);
+  await expect(page.getByText('Converting TGA to WebP is coming soon.')).toBeVisible();
   await expect(page.getByText('All converted')).toHaveCount(0);
   await expect(page.getByRole('region', { name: /secure server/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Convert/ })).toHaveCount(0);

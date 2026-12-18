@@ -27,6 +27,8 @@ export interface ConvertResult {
   pages?: number;
   /** Frames in an animated input (GIF): only the first is converted. */
   frames?: number;
+  /** RAW: size of the camera's built-in JPEG preview, which is what was converted. */
+  preview?: { width: number; height: number };
   /** A target file size was asked for and even the lowest quality is above it. */
   targetMissed?: boolean;
   /** Metadata was to be kept: what the output really has (empty: the input had none). */
@@ -39,6 +41,12 @@ export type EngineErrorCode =
   | 'UNSUPPORTED_PAIR'
   | 'TOO_MANY_PIXELS'
   | 'INTERNAL'
+  /** PSD saved without its flattened image ("Maximize compatibility" off). */
+  | 'NO_COMPOSITE'
+  /** PSD in a color mode we don't read (Lab, duotone, multichannel). */
+  | 'COLOR_MODE'
+  /** RAW file without a built-in JPEG preview. */
+  | 'NO_PREVIEW'
   /** This device can't read the file, our server can (HEIC the browser refuses). */
   | 'NEEDS_SERVER';
 

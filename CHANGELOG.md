@@ -14,6 +14,12 @@ All notable changes to ImgAlchemy are documented here. The format follows
 - Keep the capture date, or all metadata except the location, in JPG, PNG, WebP and AVIF files.
   Everything is still removed by default, the location needs its own checkbox, and each file card
   lists what was kept.
+- Photoshop files (PSD) are read on the device: the flattened image, with its transparency. A file
+  saved without it gets a clear message instead of a blank picture.
+- Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2) are converted on the device from the
+  largest JPEG preview stored by the camera, turned the right way up. The file card says so and
+  shows its size.
+- The PSD to PNG, RAW, NEF, CR2 and DNG to JPG pages are live in the six languages.
 
 ## [1.2.0] - 2026-12-06
 
