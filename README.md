@@ -4,6 +4,8 @@
 
 # ImgAlchemy
 
+Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
+
 _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**

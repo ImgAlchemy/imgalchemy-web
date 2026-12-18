@@ -5,6 +5,7 @@ the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly 
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
+The crop editor uses native Canvas APIs.
 The comparison view is ImgAlchemy’s own code, without a third-party library.
 Metadata (EXIF and XMP) is read and written by ImgAlchemy’s own code, without a third-party library.
 

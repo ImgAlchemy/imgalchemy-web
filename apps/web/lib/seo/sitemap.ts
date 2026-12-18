@@ -33,7 +33,7 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
   };
   const pages: SitemapPage[] = [
     { path: '/', locales: [...LOCALE_CODES], lastModified: HOME_UPDATED },
-    ...['/remove-background', '/upscale'].map((path) => ({
+    ...['/remove-background', '/upscale', '/crop', '/rotate'].map((path) => ({
       path,
       locales: [...LOCALE_CODES],
       lastModified: '2026-12-18',

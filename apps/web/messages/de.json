@@ -7,6 +7,27 @@
   "a11y": {
     "skipToContent": "Zum Inhalt springen"
   },
+  "edit": {
+    "crop": "Bilder zuschneiden",
+    "rotate": "Bilder drehen",
+    "pick": "Fotos auswählen",
+    "keys": "Pfeiltasten zum Bewegen, Umschalt + Pfeiltasten für die Größe",
+    "left": "Nach links drehen",
+    "right": "Nach rechts drehen",
+    "horizontal": "Horizontal spiegeln",
+    "vertical": "Vertikal spiegeln",
+    "batch": "Alle bearbeiten",
+    "ratio": "Verhältnis",
+    "free": "Frei",
+    "width": "Breite",
+    "height": "Höhe",
+    "same": "Alle mit diesem Verhältnis zentrieren",
+    "source": "Originalformat",
+    "export": "Exportieren",
+    "error": "Bildverarbeitung fehlgeschlagen",
+    "q": "Wo werden Fotos bearbeitet?",
+    "a": "Bilder im Browser zuschneiden, drehen und spiegeln. Die Bilder bleiben auf deinem Gerät."
+  },
   "header": {
     "home": "ImgAlchemy Startseite",
     "actions": {

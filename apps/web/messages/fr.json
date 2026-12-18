@@ -7,6 +7,27 @@
   "a11y": {
     "skipToContent": "Aller au contenu"
   },
+  "edit": {
+    "crop": "Rogner des images",
+    "rotate": "Pivoter des images",
+    "pick": "Choisir des photos",
+    "keys": "Flèches pour déplacer, Maj + flèches pour redimensionner",
+    "left": "Tourner à gauche",
+    "right": "Tourner à droite",
+    "horizontal": "Retourner horizontalement",
+    "vertical": "Retourner verticalement",
+    "batch": "Transformer tout le lot",
+    "ratio": "Proportions",
+    "free": "Libre",
+    "width": "Largeur",
+    "height": "Hauteur",
+    "same": "Tout centrer avec ces proportions",
+    "source": "Format original",
+    "export": "Exporter",
+    "error": "Traitement impossible",
+    "q": "Où les images sont-elles modifiées ?",
+    "a": "Rognez, pivotez et retournez vos photos dans le navigateur. Les images restent sur cet appareil."
+  },
   "header": {
     "home": "Accueil ImgAlchemy",
     "actions": {
