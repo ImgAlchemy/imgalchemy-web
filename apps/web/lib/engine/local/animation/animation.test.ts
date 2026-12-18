@@ -251,15 +251,17 @@ describe('encodeAnimation', () => {
       ...picture(20, 20, (x, y) => [(x * 6 + i * 20) % 256, (y * 6) % 256, (x * y + i) % 256, 255]),
       delay: 100,
     }));
-    const full = (await convert(photo)).result.output.byteLength;
-    const fewer = (await convert(photo, { maxBytes: Math.round(full * 0.6) })).result;
+    // Few colors to start from: fewer sizes to try.
+    const colors = 32;
+    const full = (await convert(photo, { colors })).result.output.byteLength;
+    const fewer = (await convert(photo, { colors, maxBytes: Math.round(full * 0.6) })).result;
     expect(fewer.missed).toBe(false);
     expect(fewer.output.byteLength).toBeLessThanOrEqual(full * 0.6);
     expect(fewer.frames).toBe(8);
-    const tight = (await convert(photo, { maxBytes: Math.round(full * 0.2) })).result;
+    const tight = (await convert(photo, { colors, maxBytes: Math.round(full * 0.2) })).result;
     expect(tight.missed).toBe(false);
     expect(tight.frames).toBeLessThan(8);
-    expect((await convert(photo, { maxBytes: 100 })).result.missed).toBe(true);
+    expect((await convert(photo, { colors, maxBytes: 100 })).result.missed).toBe(true);
   });
 
   it('never makes a GIF larger than the original just to dither it', async () => {
