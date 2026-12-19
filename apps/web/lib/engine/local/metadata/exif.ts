@@ -7,7 +7,7 @@ import type { KeptKind, MetadataChoice } from './types.ts';
  * (undocumented, sometimes with a position) and anything unknown can't slip through.
  */
 
-interface Entry {
+export interface Entry {
   tag: number;
   type: number;
   count: number;
@@ -15,18 +15,19 @@ interface Entry {
   data: Bytes;
 }
 
-interface Exif {
+export interface Exif {
   little: boolean;
   ifd0: Entry[];
   exif: Entry[];
   gps: Entry[];
 }
 
-/** Bytes per value, by TIFF type (1 BYTE … 12 DOUBLE). */
-const TYPE_SIZE = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8];
+/** Bytes per value, by TIFF type (1 BYTE … 12 DOUBLE, 13 IFD). */
+const TYPE_SIZE = [0, 1, 1, 2, 4, 8, 1, 1, 2, 4, 8, 4, 8, 4];
 const ASCII = 2;
 const SHORT = 3;
 const LONG = 4;
+const IFD = 13;
 
 const TAG = {
   orientation: 0x0112,
@@ -81,7 +82,7 @@ const DROPPED_EXIF = new Set<number>([
 /** The standard Exif tags: private ones are left out. */
 const isStandardExif = (tag: number) => tag >= 0x829a && tag <= 0xa4ff;
 
-function readIfd(b: Bytes, offset: number, little: boolean): Entry[] {
+export function readIfd(b: Bytes, offset: number, little: boolean): Entry[] {
   const view = viewOf(b);
   if (offset < 8 || offset + 2 > b.length) return [];
   const count = Math.min(view.getUint16(offset, little), MAX_ENTRIES);
@@ -105,22 +106,25 @@ function readIfd(b: Bytes, offset: number, little: boolean): Entry[] {
   return entries;
 }
 
-const find = (entries: Entry[], tag: number) => entries.find((e) => e.tag === tag);
+export const find = (entries: Entry[], tag: number) => entries.find((e) => e.tag === tag);
 
-function numberOf(entry: Entry | undefined, little: boolean): number | null {
+export function numberOf(entry: Entry | undefined, little: boolean): number | null {
   if (entry?.type === SHORT) return viewOf(entry.data).getUint16(0, little);
-  if (entry?.type === LONG) return viewOf(entry.data).getUint32(0, little);
+  if (entry?.type === LONG || entry?.type === IFD) return viewOf(entry.data).getUint32(0, little);
   return null;
 }
 
-/** Reads a TIFF structure: an EXIF block, or a whole TIFF file. Null when it isn't one. */
+/** TIFF's 42, and what Olympus ("RO", "RS") and Panasonic RAW files have in its place. */
+const TIFF_VERSIONS = new Set([42, 0x4f52, 0x5352, 0x55]);
+
+/** Reads a TIFF structure: an EXIF block, a TIFF file or most RAW files. Null when it isn't one. */
 export function parseExif(bytes: Bytes): Exif | null {
   if (bytes.length < 14) return null;
   const order = String.fromCharCode(bytes[0] ?? 0, bytes[1] ?? 0);
   if (order !== 'II' && order !== 'MM') return null;
   const little = order === 'II';
   const view = viewOf(bytes);
-  if (view.getUint16(2, little) !== 42) return null;
+  if (!TIFF_VERSIONS.has(view.getUint16(2, little))) return null;
   const ifd0 = readIfd(bytes, view.getUint32(4, little), little);
   const sub = (tag: number) => {
     const offset = numberOf(find(ifd0, tag), little);
@@ -226,7 +230,7 @@ function writeIfd(entries: Entry[], offset: number, little: boolean): Bytes {
   return concat(...table, u32(0, little), ...values);
 }
 
-function writeExif({ little, ifd0, exif, gps }: Exif): Bytes {
+export function writeExif({ little, ifd0, exif, gps }: Exif): Bytes {
   const pointer = (tag: number, value: number): Entry => ({
     tag,
     type: LONG,

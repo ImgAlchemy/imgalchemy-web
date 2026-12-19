@@ -7,7 +7,8 @@ import type { FormatId } from '@imgalchemy/formats';
 
 /**
  * Inputs the local engine reads in every browser (TIFF: utif2, JPEG XL: jSquash decoder, HEIC:
- * the browser in Safari, libheif elsewhere).
+ * the browser in Safari, libheif elsewhere, PSD: the flattened image with ag-psd, RAW: the JPEG
+ * preview the camera stores in the file).
  */
 export const LOCAL_DECODABLE: ReadonlySet<FormatId> = new Set([
   'jpg',
@@ -21,6 +22,8 @@ export const LOCAL_DECODABLE: ReadonlySet<FormatId> = new Set([
   'tiff',
   'jxl',
   'heic',
+  'psd',
+  'raw',
   'pdf',
 ]);
 

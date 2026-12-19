@@ -210,6 +210,9 @@
       "expired": "Die umgewandelte Datei wurde bereits von unserem Server gelöscht. Wandle sie erneut um.",
       "timeout": "Die Umwandlung hat zu lange gedauert. Versuche es mit einer kleineren Datei.",
       "soon": "Die Umwandlung von {from} in {to} kommt bald.",
+      "noComposite": "Diese PSD wurde ohne ihr reduziertes Gesamtbild gespeichert. Aktiviere in Photoshop „Kompatibilität maximieren“ und speichere sie erneut.",
+      "colorMode": "Diese PSD verwendet einen Farbmodus, der hier nicht gelesen werden kann. Wandle sie in Photoshop in RGB um und speichere sie erneut.",
+      "noPreview": "Diese RAW-Datei enthält keine JPEG-Vorschau und kann hier nicht umgewandelt werden.",
       "animationTooLarge": "Diese Animation hat für ihre Größe zu viele Frames, um sie auf diesem Gerät umzuwandeln."
     },
     "targetMissed": "Auch bei der niedrigsten Qualität noch über der Zielgröße: Wähl eine größere Zielgröße oder verkleinere das Bild.",
@@ -221,7 +224,8 @@
       "camera": "Kameradaten",
       "text": "Titel und Autor",
       "location": "Standort"
-    }
+    },
+    "rawPreview": "Aus der JPEG-Vorschau erstellt, die deine Kamera in der RAW-Datei gespeichert hat (<size></size>), nicht aus den Sensordaten."
   },
   "settings": {
     "title": "{format}-Einstellungen",

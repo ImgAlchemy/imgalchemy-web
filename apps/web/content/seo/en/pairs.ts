@@ -637,44 +637,44 @@ export const pairs: SeoContent['pairs'] = {
   'raw-to-jpg': {
     title: 'RAW to JPG Converter — Free Camera RAW',
     description:
-      'Convert camera RAW files (NEF, CR2, ARW, DNG and more) to JPG, free. Processed on our secure server, deleted within an hour.',
+      'Convert camera RAW files (NEF, CR2, CR3, ARW, DNG and more) to JPG for free, in your browser. No upload, no sign-up, whole batches at once.',
     answer:
-      'To convert RAW to JPG, drop your camera files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free, and the files are deleted within an hour.',
+      'To convert RAW to JPG, drop your camera files on ImgAlchemy and download the JPGs. Each one comes from the JPEG preview your camera saved inside the RAW file, and nothing leaves your device.',
     explainer: [
       'A RAW file is what the camera sensor recorded, before any processing: Nikon NEF, Canon CR2 and CR3, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF and Adobe DNG are all RAW formats. They keep far more information than a JPG, which is great for editing exposure and white balance, but they are large and need special software to open.',
-      'Browsers cannot read RAW files, so this conversion runs on our server with LibRaw, the open-source library behind many RAW tools. It applies the white balance chosen by your camera and outputs a standard sRGB image, which we then save as a JPG. The result is close to the photo you saw on the camera screen, ready to share.',
-      'This is a quick development, not a replacement for a full RAW editor: there is no manual exposure or color grading. Before uploading we always ask for your agreement; files are deleted within an hour, the free daily limit is 20 cloud conversions, and each file can be up to 50 MB.',
+      'Next to the sensor data, nearly every camera also stores a finished JPEG: the picture you see on its screen when you review a shot. ImgAlchemy finds the largest one, turns it the right way up and converts it. The colors are the ones your camera chose, and a folder of heavy files is done in seconds.',
+      'This is not a RAW development: exposure and white balance cannot be changed here. Most recent cameras store the preview at full size, while some older models only keep a smaller one, so each file card shows the resolution you get. For serious editing, keep the RAW and use a RAW editor.',
     ],
     faq: [
       {
         q: 'Which RAW formats can I convert?',
-        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF, RW2 and other formats supported by LibRaw.',
+        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF and RW2.',
       },
       {
-        q: 'Why do RAW files need a server?',
-        a: 'Browsers cannot decode camera RAW, so we use LibRaw on our secure server. Files are deleted within an hour.',
+        q: 'Are my RAW files uploaded?',
+        a: 'No. Your browser reads them on your device, so even very large files start converting at once.',
       },
       {
         q: 'Will the JPG look like my camera’s JPG?',
-        a: 'Close, since the camera white balance is used, but cameras apply their own picture styles that LibRaw does not copy exactly.',
+        a: 'Yes. It is the preview made by the camera itself, with its own colors and picture style.',
       },
       {
-        q: 'Is there a limit?',
-        a: 'Up to 50 MB per file and 20 cloud conversions per day for free. Formats your browser converts have no limit.',
+        q: 'Why is my JPG smaller than the photo?',
+        a: 'Some cameras only store a reduced preview in the RAW file. The card shows its size; a RAW editor can develop the full photo.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'nef-to-jpg': {
     title: 'NEF to JPG Converter — Free Nikon RAW',
     description:
-      'Convert Nikon NEF RAW photos to JPG for free. Processed on our secure server with LibRaw, deleted within an hour.',
+      'Convert Nikon NEF RAW photos to JPG for free, right in your browser. Nothing is uploaded, and you can drop a whole shoot at once.',
     answer:
-      'To convert NEF to JPG, drop your Nikon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and the files are deleted within an hour.',
+      'To convert NEF to JPG, drop your Nikon RAW files on ImgAlchemy and download the JPGs. They are made from the JPEG your Nikon stored in each NEF, on your own device.',
     explainer: [
       'NEF, short for Nikon Electronic Format, is the RAW format of Nikon cameras, from entry-level DSLRs to the Z mirrorless series. A NEF keeps all the data the sensor captured, usually in 12 or 14 bits per channel, along with the camera settings. That flexibility is invaluable when editing, but NEF files are large and most phones, websites and office apps cannot open them.',
-      'Converting NEF to JPG gives you a light, universal copy to share, upload or send to someone who does not own a RAW editor. Our server develops the file with LibRaw, using the white balance recorded by the camera, and saves a standard sRGB JPG.',
-      'Because browsers cannot read NEF, we ask for your agreement before uploading; the files are deleted within an hour. Keep the NEF originals: they remain the best source for any serious editing in software such as Nikon NX Studio, Lightroom or darktable.',
+      'Nikon cameras also write a JPEG version of the photo in every NEF, usually at full resolution. ImgAlchemy extracts it, applies the rotation and saves it with the quality you choose. You get the Picture Control and white balance set on the camera, without installing anything.',
+      'It is the quickest way to sort, send or publish pictures from a shoot. Keep the NEF originals: they remain the best source for any serious editing in software such as Nikon NX Studio, Lightroom or darktable, where you can still recover highlights and shadows.',
     ],
     faq: [
       {
@@ -687,25 +687,25 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Are NEF files from Z cameras supported?',
-        a: 'Yes, as long as LibRaw supports the camera model, which covers current Nikon cameras.',
+        a: 'Yes. They hold a JPEG preview like those of Nikon DSLRs, even when the sensor data uses a newer compression.',
       },
       {
-        q: 'Are my NEF files kept on your server?',
-        a: 'No. They are converted right away and deleted within an hour; you can also delete them at once.',
+        q: 'Do my NEF files leave my computer?',
+        a: 'No. They are read by your browser and never sent anywhere.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'cr2-to-jpg': {
     title: 'CR2 to JPG Converter — Free Canon RAW',
     description:
-      'Convert Canon CR2 RAW photos to JPG for free, on our secure server with LibRaw. Files deleted within an hour, no sign-up.',
+      'Convert Canon CR2 and CR3 RAW photos to JPG for free, on your own device. No upload, no sign-up, and no limit on the number of files.',
     answer:
-      'To convert CR2 to JPG, drop your Canon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and nothing is kept more than an hour.',
+      'To convert CR2 to JPG, drop your Canon RAW files on ImgAlchemy and download the JPGs. The full-size JPEG your Canon saved in each file is extracted in your browser.',
     explainer: [
       'CR2 is the RAW format Canon used for more than a decade, roughly from 2004 to 2018, in EOS cameras such as the 5D, 6D, 7D and the Rebel series. Newer Canon cameras save CR3 instead. Like every RAW file, a CR2 stores the unprocessed sensor data, which leaves a lot of room for editing but cannot be opened by most everyday apps.',
-      'Converting CR2 to JPG produces a ready-to-share photo using the white balance your camera recorded. The development is done with LibRaw on our secure server, because no browser can decode CR2. The output is a standard sRGB JPG at the quality you choose.',
-      'If you shot many CR2 files, drop them all at once: they are processed one after another and you can download everything as a ZIP. Free use includes 20 cloud conversions a day and files of up to 50 MB. CR3 files are supported the same way.',
+      'What few people know is that a CR2 also holds a ready-made JPEG of the photo, normally as large as the photo itself. ImgAlchemy reads that picture, turns portrait shots upright and converts them at the quality you choose, so the result matches what you saw on the back of the camera.',
+      'If you shot many CR2 files, drop them all at once and download everything as a ZIP. CR3 files work the same way. To change exposure or white balance after the shot, open the original in Canon Digital Photo Professional or another RAW editor instead.',
     ],
     faq: [
       {
@@ -714,30 +714,29 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert CR2 to JPG on a phone?',
-        a: 'Yes. The phone sends the file to our server, which develops it and sends back the JPG.',
+        a: 'Yes. Open this page in the phone’s browser and choose the files: the conversion happens on the phone.',
       },
       {
-        q: 'Why does the JPG look flatter than on my camera?',
-        a: 'Cameras apply picture styles to their own JPGs. Our development uses neutral processing with the camera white balance.',
+        q: 'Does the JPG keep the colors of my Canon?',
+        a: 'Yes. The camera made it with the Picture Style and white balance chosen for the shot.',
       },
       {
-        q: 'How long are CR2 files kept?',
-        a: 'They are deleted within an hour, and you can delete them yourself right after downloading.',
+        q: 'Is there a size limit for CR2 files?',
+        a: 'No fixed limit. A typical CR2 of 20 to 40 MB converts in a moment on a recent device.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'dng-to-jpg': {
     title: 'DNG to JPG Converter — Free & Private',
     description:
-      'Convert DNG raw photos from phones and cameras to JPG for free. Processed on our secure server, deleted within an hour.',
+      'Convert DNG raw photos from phones and cameras to JPG for free. The files stay on your device and the JPGs are ready in seconds.',
     answer:
-      'To convert DNG to JPG, drop the DNG files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and files are deleted within an hour.',
+      'To convert DNG to JPG, drop the DNG files on ImgAlchemy and download the JPGs. Your browser extracts the JPEG preview stored in each DNG, without sending the file anywhere.',
     explainer: [
       'DNG, the Digital Negative, is an open RAW format published by Adobe in 2004. Some cameras such as Leica and Pentax models save DNG directly, smartphones use it for their pro or RAW modes, including Apple ProRAW on iPhone, and photographers convert other RAW formats to DNG for archiving.',
-      'A DNG is technically a TIFF-based file, but the image inside is raw sensor data that must be developed. That is why browsers and most apps cannot show it, and why we develop it on our secure server with LibRaw, using the camera white balance, before saving a standard JPG.',
-      'Phone DNGs can be large, often 20 to 40 MB; our free cloud limit is 50 MB per file and 20 conversions per day. We always ask before uploading, and the files are deleted within an hour. Keep the DNG if you plan to edit the photo later.',
-      'The result is a standard sRGB JPG, ready for any phone, website or print service.',
+      'A DNG is technically a TIFF-based file whose main image is raw sensor data that must be developed, which is why browsers and most apps cannot show it. Most DNG files also carry a JPEG preview, so other software can display the photo quickly. That preview is what ImgAlchemy converts.',
+      'Its size depends on the app that wrote the file: Adobe software and many cameras can embed a full-size preview, while some phone apps store a small one or none at all. The file card tells you the resolution, or says clearly when there is no preview. Keep the DNG if you plan to edit the photo later.',
     ],
     faq: [
       {
@@ -746,7 +745,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert iPhone ProRAW DNG to JPG?',
-        a: 'Yes. Drop the DNG here; it is developed on our secure server and returned as a JPG.',
+        a: 'Yes, when the file contains a JPEG preview. If it has none, the card says so; the Photos app can then export a JPG.',
       },
       {
         q: 'Why is my DNG file so big?',
@@ -754,21 +753,21 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Is converting DNG to JPG safe?',
-        a: 'Files are uploaded only after you agree, converted right away and deleted within an hour. Location data is removed by default.',
+        a: 'Yes. The file is never uploaded, and the location is removed from the JPG unless you choose to keep it.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'psd-to-png': {
     title: 'PSD to PNG Converter — Free & Private',
     description:
-      'Turn Photoshop PSD files into PNG images without Photoshop. Free, on our secure server, files deleted within an hour.',
+      'Turn Photoshop PSD files into PNG images without Photoshop, transparency included. Free, in your browser, with no upload.',
     answer:
-      'To convert PSD to PNG, drop the PSD files on ImgAlchemy, agree to use our secure server, and download the PNGs. It is free and the files are deleted within an hour.',
+      'To convert PSD to PNG, drop the PSD files on ImgAlchemy and download the PNGs. Your browser reads the flattened image Photoshop saved in the file, and your design stays on your device.',
     explainer: [
       'PSD is Adobe Photoshop’s working format. It stores layers, masks, adjustment layers and text separately, which is what makes it editable, and it is why you cannot open a PSD in a browser or in most image viewers.',
-      'Fortunately, Photoshop saves a flattened composite image inside each PSD when “Maximize compatibility” is on, which is the default. ImgAlchemy reads that composite with ImageMagick on our secure server and saves it as a PNG, keeping transparency. You get exactly what the document looked like when it was last saved.',
-      'Layers are not exported separately, and if a PSD was saved without the compatibility option the composite may be missing; re-saving it with the option fixes that. Because PSD needs a server, we ask before uploading; files are deleted within an hour, with 20 free cloud conversions per day and up to 50 MB per file.',
+      'Fortunately, Photoshop saves a flattened composite image inside each PSD when “Maximize compatibility” is on, which is the default. ImgAlchemy reads that composite and saves it as a PNG, keeping transparency. You get what the document looked like when it was last saved, including effects and fonts you do not have.',
+      'RGB, CMYK, grayscale and indexed documents are supported, in 8, 16 or 32 bits per channel. Layers are not exported separately. If a PSD was saved without the compatibility option, there is nothing to read: you get a message instead of a blank picture, and saving it again with the option fixes that.',
       'That makes it easy to share a design with a client or a teammate who does not use Photoshop.',
     ],
     faq: [
@@ -785,11 +784,11 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Not here: we export the flattened image. Use an editor to export layers one by one.',
       },
       {
-        q: 'Why does my converted PSD look different?',
-        a: 'The composite is stored when the file is saved. If the PSD was saved without “Maximize compatibility”, re-save it with that option.',
+        q: 'Why are the colors of my PSD slightly different?',
+        a: 'A CMYK document, or one with a wide-gamut profile, is converted to screen colors in a simple way. Convert it to sRGB in Photoshop first for exact colors.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'pdf-to-jpg': {
     title: 'PDF to JPG',

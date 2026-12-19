@@ -8,17 +8,17 @@ import { isWebp, readZip } from './zip.ts';
 // The cloud path is off in v1 (lib/flags.ts): these run in the CI job that builds with it on.
 test.skip(!CLOUD, 'cloud path off (NEXT_PUBLIC_CLOUD_ENABLED)');
 
-const PSD = new URL('../../api/test/fixtures/sunset.psd', import.meta.url);
+const TGA = new URL('../../api/test/fixtures/sunset.tga', import.meta.url);
 const API = 'http://127.0.0.1:4000/v1';
 
 /**
- * Picks PNGs made in the page and the PSD fixture at once, like a user selecting a folder:
- * PNG converts on the device, PSD needs the secure server.
+ * Picks PNGs made in the page and the TGA fixture at once, like a user selecting a folder:
+ * PNG converts on the device, TGA needs the secure server.
  */
-async function pickMixed(page: Page, pngs: string[], psds: string[]) {
-  const psd = [...(await readFile(PSD))];
+async function pickMixed(page: Page, pngs: string[], tgas: string[]) {
+  const tga = [...(await readFile(TGA))];
   await page.evaluate(
-    async ({ pngs, psds, psd }) => {
+    async ({ pngs, tgas, tga }) => {
       const transfer = new DataTransfer();
       for (const [n, name] of pngs.entries()) {
         const canvas = new OffscreenCanvas(48, 32);
@@ -28,17 +28,15 @@ async function pickMixed(page: Page, pngs: string[], psds: string[]) {
         ctx.fillRect(0, 0, 48, 32);
         transfer.items.add(new File([await canvas.convertToBlob({ type: 'image/png' })], name));
       }
-      for (const name of psds) {
-        transfer.items.add(
-          new File([new Uint8Array(psd)], name, { type: 'image/vnd.adobe.photoshop' }),
-        );
+      for (const name of tgas) {
+        transfer.items.add(new File([new Uint8Array(tga)], name, { type: 'image/x-tga' }));
       }
       const input = document.querySelector<HTMLInputElement>('[data-testid="file-input"]');
       if (!input) throw new Error('file input missing');
       input.files = transfer.files;
       input.dispatchEvent(new Event('change', { bubbles: true }));
     },
-    { pngs, psds, psd },
+    { pngs, tgas, tga },
   );
 }
 
@@ -55,7 +53,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test('a mixed batch (device + secure server) ends in one ZIP', async ({ page }) => {
-  await pickMixed(page, ['a.png', 'b.png'], ['poster.psd']);
+  await pickMixed(page, ['a.png', 'b.png'], ['poster.tga']);
   await expect(page.getByText('Converted to WebP')).toHaveCount(2);
   // Nothing leaves the device before the user agrees.
   await expect(notice(page)).toContainText(
@@ -81,13 +79,13 @@ test('a mixed batch (device + secure server) ends in one ZIP', async ({ page }) 
 test('"Skip these files" keeps them on the device, and the answer lasts for the session', async ({
   page,
 }) => {
-  await pickMixed(page, ['a.png'], ['one.psd', 'two.psd']);
+  await pickMixed(page, ['a.png'], ['one.tga', 'two.tga']);
   await notice(page).getByRole('button', { name: 'Skip these files' }).click();
   await expect(page.getByText('Skipped: needs our secure server')).toHaveCount(2);
   await expect(page.getByText('Converted to WebP')).toHaveCount(1);
 
   await page.reload();
-  await pickMixed(page, [], ['three.psd']);
+  await pickMixed(page, [], ['three.tga']);
   await expect(page.getByText('Skipped: needs our secure server')).toBeVisible();
   await expect(notice(page)).toHaveCount(0);
 });
@@ -100,12 +98,12 @@ test('deletes a cloud result from the server on request', async ({ page, request
       jobs.push(((await res.json()) as { jobId: string }).jobId);
     }
   });
-  await pickMixed(page, [], ['poster.psd']);
+  await pickMixed(page, [], ['poster.tga']);
   await expect(page.getByText('Converted to WebP')).toBeVisible();
   expect(jobs).toHaveLength(1);
   expect((await request.get(`${API}/jobs/${jobs[0]}`)).status()).toBe(200);
 
-  await page.getByRole('button', { name: 'Delete poster.psd from our server now' }).click();
+  await page.getByRole('button', { name: 'Delete poster.tga from our server now' }).click();
   await expect(page.getByText('Deleted from our server.')).toBeVisible();
   expect((await request.get(`${API}/jobs/${jobs[0]}`)).status()).toBe(404);
   // The converted copy in the browser stays downloadable.
@@ -131,7 +129,7 @@ test('explains API refusals: daily quota, file too large', async ({ page }) => {
           },
     );
   });
-  await pickMixed(page, [], ['one.psd', 'two.psd']);
+  await pickMixed(page, [], ['one.tga', 'two.tga']);
   await expect(
     page.getByText(
       "Today's free cloud conversions are used up. Formats your browser converts still work.",
@@ -153,7 +151,7 @@ test('offline: says so, then retries by itself when the connection is back', asy
   await pickMixed(page, ['before.png'], []);
   await expect(page.getByText('Converted to WebP')).toBeVisible();
   await context.setOffline(true);
-  await pickMixed(page, [], ['poster.psd']);
+  await pickMixed(page, [], ['poster.tga']);
   await expect(page.getByText("You're offline — will retry when you're back.")).toBeVisible();
   await context.setOffline(false);
   await expect(page.getByText('Converted to WebP')).toHaveCount(2);
@@ -161,7 +159,7 @@ test('offline: says so, then retries by itself when the connection is back', asy
 
 test('the cloud notice is accessible in Arabic (RTL)', async ({ page }) => {
   await page.goto('/ar');
-  await pickMixed(page, [], ['poster.psd']);
+  await pickMixed(page, [], ['poster.tga']);
   const region = page.getByRole('region', { name: /خادمنا الآمن/ });
   await expect(region).toBeVisible();
   await expect(region.getByRole('button', { name: 'متابعة' })).toBeVisible();

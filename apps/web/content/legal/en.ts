@@ -12,7 +12,7 @@ const en: LegalContent = {
         heading: 'Your images',
         body: [
           'Most conversions run entirely in your browser: the file is read and converted on your device and never sent to us. The converter shows, for each file, whether it stays on your device or needs our secure server.',
-          'Some formats cannot be converted in a browser (camera RAW, PSD, PDF, JPEG XL output…). For those, we ask before anything is sent. If you agree, the file travels over an encrypted connection to our server, is converted right away, and:',
+          'Some formats cannot be converted in a browser (PDF, JPEG XL output…). For those, we ask before anything is sent. If you agree, the file travels over an encrypted connection to our server, is converted right away, and:',
           {
             list: [
               'the original file is deleted as soon as the conversion ends;',
@@ -129,7 +129,7 @@ const en: LegalContent = {
         'Every conversion runs entirely in your browser: the file is read and converted on your device and never sent to us. There is no upload, so there is nothing for us to store, look at or delete.',
         'Location, camera details and other metadata are removed from the converted file by default. In Settings you can choose to keep the capture date, or every detail except the location; the location is kept only if you tick a separate box. This also happens on your device.',
         'If you add an image from a link, your browser downloads it directly from the site that hosts it. That site sees the request, with your IP address, as if you had opened the image there; we send it no cookie and don’t tell it which page you came from. The link and the image never reach us.',
-        'Some formats need more than a browser can do (camera RAW, PSD, PDF, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
+        'Some formats need more than a browser can do (PDF, JPEG XL output). They are announced as coming soon, and nothing is sent anywhere in the meantime.',
       ],
       1: [
         'ImgAlchemy has no server that receives your files. Like any website, the pages are delivered by our host and its network, which process technical data such as your IP address only to serve the pages and protect them against attacks.',
@@ -146,7 +146,7 @@ const en: LegalContent = {
     terms: {
       0: [
         'ImgAlchemy converts images between formats, in your browser. It is offered free of charge, without registration, advertising or paid options, and without limits.',
-        'Some formats that need a server (camera RAW, PSD, PDF, JPEG XL output…) are coming soon.',
+        'Some formats that need a server (PDF, JPEG XL output…) are coming soon.',
       ],
       1: [
         'You keep every right over the files you convert, and we claim none. You are responsible for having the right to use them. Your files stay on your device: we never receive them.',

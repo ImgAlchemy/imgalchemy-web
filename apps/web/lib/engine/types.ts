@@ -37,6 +37,8 @@ export interface ConvertResult {
   pages?: number;
   /** Frames in an animated input (GIF, WebP, PNG): only the first is converted… */
   frames?: number;
+  /** RAW: size of the camera's built-in JPEG preview, which is what was converted. */
+  preview?: { width: number; height: number };
   /** …or the output is animated too: frames it has. */
   animatedFrames?: number;
   /** A target file size was asked for and even the lowest quality is above it. */
@@ -53,6 +55,12 @@ export type EngineErrorCode =
   /** Too many frames for their size. */
   | 'ANIMATION_TOO_LARGE'
   | 'INTERNAL'
+  /** PSD saved without its flattened image ("Maximize compatibility" off). */
+  | 'NO_COMPOSITE'
+  /** PSD in a color mode we don't read (Lab, duotone, multichannel). */
+  | 'COLOR_MODE'
+  /** RAW file without a built-in JPEG preview. */
+  | 'NO_PREVIEW'
   /** This device can't read the file, our server can (HEIC the browser refuses). */
   | 'NEEDS_SERVER';
 

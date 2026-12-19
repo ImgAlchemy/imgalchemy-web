@@ -190,7 +190,7 @@ export const formats: SeoContent['formats'] = {
     answer:
       'Le PSD est le format natif d’Adobe Photoshop. Il stocke calques, masques, textes et effets pour que le document reste modifiable.',
     body: [
-      'Un PSD conserve séparément chaque élément d’un document Photoshop, d’où des fichiers lourds et propres aux éditeurs d’images. Photoshop y enregistre aussi un aperçu aplati de l’image entière quand l’option « Optimiser la compatibilité » est active.',
+      'Un PSD conserve séparément chaque élément d’un document Photoshop, d’où des fichiers lourds et propres aux éditeurs d’images. Photoshop y enregistre aussi un aperçu aplati de l’image entière quand l’option « Maximiser la compatibilité » est active.',
       'Visionneuses et navigateurs n’affichent pas le PSD ; des éditeurs comme Photopea, GIMP ou Affinity Photo en ouvrent beaucoup.',
       'Pour partager une maquette, convertissez le PSD en PNG, qui garde la transparence, ou en JPG pour les photos.',
     ],

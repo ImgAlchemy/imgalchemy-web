@@ -34,6 +34,11 @@ export type ConversionProblem =
   | 'animationTooLarge'
   | 'unsupported'
   | 'internal'
+  /** PSD without its flattened image, or in a color mode we don't read. */
+  | 'noComposite'
+  | 'colorMode'
+  /** RAW file without a built-in JPEG preview. */
+  | 'noPreview'
   /** Our secure server can't be reached (but the device is online). */
   | 'cloud'
   /** The local codec for this format isn't shipped yet. */
@@ -80,6 +85,8 @@ export type Conversion =
       pages?: number;
       /** Frames in an animated input: only the first one was kept… */
       frames?: number;
+      /** RAW: size of the camera's built-in JPEG preview that was converted. */
+      preview?: { width: number; height: number };
       /** …or the result is animated: frames it has. */
       animatedFrames?: number;
       /** Output size in pixels, when a tool resized the image. */
@@ -360,7 +367,16 @@ const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   TOO_MANY_PIXELS: 'tooLarge',
   ANIMATION_TOO_LARGE: 'animationTooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
+  NO_COMPOSITE: 'noComposite',
+  COLOR_MODE: 'colorMode',
+  NO_PREVIEW: 'noPreview',
 };
+
+/** Files this device can't read and our server can. */
+const SERVER_CAN_HELP = new Set([
+  'NEEDS_SERVER',
+  ...(CLOUD_ENABLED ? ['COLOR_MODE', 'NO_PREVIEW'] : []),
+]);
 
 /** API error codes (spec §9) → what the card says. NETWORK: see `cloudProblem`. */
 const CLOUD_PROBLEM: Record<string, ConversionProblem> = {
@@ -527,6 +543,7 @@ export const useQueue = create<QueueState>()((set, get) => {
                   format: to,
                   ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
+                  ...(result.preview ? { preview: result.preview } : {}),
                   ...(result.animatedFrames ? { animatedFrames: result.animatedFrames } : {}),
                   ...(resize ? { width: result.width, height: result.height } : {}),
                   ...(result.targetMissed ? { targetMissed: true } : {}),
@@ -541,7 +558,7 @@ export const useQueue = create<QueueState>()((set, get) => {
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
       if (running.get(item.id) === controller) running.delete(item.id);
       // e.g. a file the local decoders refuse: our server can still read it.
-      if (code === 'NEEDS_SERVER' && !localOnly) {
+      if (SERVER_CAN_HELP.has(code) && !localOnly) {
         await viaCloud(item, to, options);
         return;
       }

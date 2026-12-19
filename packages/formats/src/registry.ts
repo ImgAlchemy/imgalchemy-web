@@ -367,7 +367,8 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
     mime: ['image/vnd.adobe.photoshop', 'application/x-photoshop'],
     color: '#0ea5e9',
     magic: [ascii(0, '8BPS')],
-    decode: ['server'],
+    // The flattened image inside the file (ag-psd), not the layers.
+    decode: ['wasm', 'server'],
     encode: [],
     features: { ...NO_FEATURES, transparency: true, lossless: true, metadata: true },
     options: [],
@@ -400,7 +401,8 @@ export const FORMATS: Readonly<Record<FormatId, FormatDef>> = {
       ascii(0, 'FUJIFILMCCD-RAW'),
       hex(0, [0x49, 0x49, 0x55, 0x00]),
     ],
-    decode: ['server'],
+    // On the device: the JPEG preview stored by the camera, not a development of the sensor data.
+    decode: ['wasm', 'server'],
     encode: [],
     features: { ...NO_FEATURES, lossless: true, metadata: true },
     options: [],

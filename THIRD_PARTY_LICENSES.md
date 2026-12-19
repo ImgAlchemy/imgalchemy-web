@@ -7,6 +7,7 @@ the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly 
 license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
+JPEG previews in camera RAW files are found by ImgAlchemy’s own code, without a RAW library.
 The crop editor uses native Canvas APIs.
 Watermarks and blurred areas are drawn by ImgAlchemy’s own code with native Canvas APIs, and watermark text uses the fonts of the site (Inter, JetBrains Mono, Noto Sans Arabic).
 The comparison view is ImgAlchemy’s own code, without a third-party library.
@@ -26,6 +27,9 @@ Before adding a codec, add it here and check its license (see the project spec, 
 | [@jsquash/jxl](https://github.com/jamsinclair/jSquash)         | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
 | [utif2](https://github.com/photopea/UTIF.js)                   | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
 | [pako](https://github.com/nodeca/pako)                         | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
+| [ag-psd](https://github.com/Agamnentzar/ag-psd)                | 34.2.6  | MIT          | PSD decode (flattened image)                   | —                                        |
+| [base64-js](https://github.com/beatgammit/base64-js)           | 1.5.1   | MIT          | dependency of ag-psd                           | —                                        |
+| [pako](https://github.com/nodeca/pako)                         | 2.1.0   | MIT AND Zlib | deflate data inside PSD (dependency of ag-psd) | zlib port                                |
 | [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | GIF encode (animated too)                      | —                                        |
 | [libheif-js](https://github.com/catdad-experiments/libheif-js) | 1.23.5  | LGPL-3.0     | HEIC/HEIF decode (browsers other than Safari)  | libheif + libde265 (LGPL-3.0)            |
 

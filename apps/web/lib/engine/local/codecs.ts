@@ -47,6 +47,8 @@ function bitmapToPixels(bitmap: ImageBitmap): Pixels {
 
 export interface Decoded {
   pixels: Pixels;
+  /** RAW: size of the camera's JPEG preview the pixels come from. */
+  preview?: { width: number; height: number };
   /** Number of pages in the file, when the decoder knows (multi-page TIFF). */
   pages?: number;
 }
@@ -64,6 +66,18 @@ export async function decode(input: ArrayBuffer, from: FormatId, mime: string): 
       // e.g. a compression utif2 doesn't know: Safari may still read it.
       return { pixels: await decodeNative(input, from, mime) };
     }
+  }
+  if (from === 'psd') {
+    const { decodePsd } = await import('./psd.ts');
+    return { pixels: await decodePsd(input, MAX_PIXELS) };
+  }
+  if (from === 'raw') {
+    const { findPreview, orient } = await import('./raw.ts');
+    const found = findPreview(new Uint8Array(input));
+    if (!found) throw new EngineError('NO_PREVIEW', 'No JPEG preview in this RAW file.');
+    const jpeg = await decode(found.jpeg.slice().buffer, 'jpg', mimeOf('jpg'));
+    const pixels = orient(jpeg.pixels, found.orientation);
+    return { pixels, preview: { width: pixels.width, height: pixels.height } };
   }
   try {
     return { pixels: await decodeNative(input, from, mime) };

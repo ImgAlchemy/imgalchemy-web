@@ -83,9 +83,9 @@ const api = {
         return transfer({ ok: true, result }, [output]);
       }
       const decoded = bitmap
-        ? { pixels: decodeBitmap(bitmap), pages: undefined }
+        ? { pixels: decodeBitmap(bitmap), pages: undefined, preview: undefined }
         : await decode(input, from, getFormat(from).mime[0] ?? '');
-      const { pages } = decoded;
+      const { pages, preview } = decoded;
       const frames = animation ? animation.delays.length : undefined;
       const resized = resizePixels(decoded.pixels, options.resize, MAX_PIXELS);
       const pixels = edit ? edit(resized) : resized;
@@ -131,6 +131,7 @@ const api = {
         height,
         pages,
         frames,
+        preview,
         ...(sized?.missed ? { targetMissed: true } : {}),
         ...(metadata ? { kept: tagged && selected ? selected.kept : [] } : {}),
       };

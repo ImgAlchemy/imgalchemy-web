@@ -310,7 +310,7 @@ describe('conversion runner', () => {
   });
 
   it('asks before sending formats without a local codec to the cloud', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
     expect(useQueue.getState().items[0]).toMatchObject({
@@ -343,7 +343,8 @@ describe('conversion runner', () => {
   });
 });
 
-const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+/** No signature: known by its extension and length. */
+const TGA = new Uint8Array(18);
 
 describe('v1, cloud off', () => {
   beforeEach(() => {
@@ -354,18 +355,18 @@ describe('v1, cloud off', () => {
   });
 
   it('marks server-only conversions as coming soon, never asks, never uploads', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
-    const [psd] = useQueue.getState().items;
-    expect(psd?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
+    const [tga] = useQueue.getState().items;
+    expect(tga?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
     expect(useQueue.getState().cloudConsent).toBe('ask');
     expect(cloud.upload).not.toHaveBeenCalled();
     expect(calls).toHaveLength(0);
   });
 
   it('Convert does not retry them: nothing can fix them in this version', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
     useQueue.getState().convertAll();
@@ -376,14 +377,14 @@ describe('v1, cloud off', () => {
 });
 
 describe('cloud path', () => {
-  const addPsd = async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+  const addTga = async () => {
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
   };
 
   it('converts on the server once the user continues, with progress, into the same queue', async () => {
-    await addPsd();
+    await addTga();
     const seen: unknown[] = [];
     const stop = useQueue.subscribe((s) => seen.push(s.items[0]?.conversion));
     useQueue.getState().setCloudConsent('granted');
@@ -403,10 +404,10 @@ describe('cloud path', () => {
   });
 
   it('skips the files when the user says no, and remembers it for the next ones', async () => {
-    await addPsd();
+    await addTga();
     useQueue.getState().setCloudConsent('denied');
     expect(statuses()).toEqual(['skipped']);
-    await addPsd();
+    await addTga();
     expect(statuses()).toEqual(['skipped', 'skipped']);
     expect(cloud.upload).not.toHaveBeenCalled();
   });
@@ -416,7 +417,7 @@ describe('cloud path', () => {
     cloud.upload.mockRejectedValueOnce(
       Object.assign(new Error('big'), { code: 'FILE_TOO_LARGE', details: { limit: 52428800 } }),
     );
-    await addPsd();
+    await addTga();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
       problem: 'cloudTooLarge',
@@ -438,7 +439,7 @@ describe('cloud path', () => {
       progress: 0,
       error: { code: 'CORRUPT_FILE', message: 'x' },
     });
-    await addPsd();
+    await addTga();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
       problem: 'corrupt',
@@ -447,7 +448,7 @@ describe('cloud path', () => {
 
   it('deletes a result from the server on request', async () => {
     useQueue.setState({ cloudConsent: 'granted' });
-    await addPsd();
+    await addTga();
     const [item] = useQueue.getState().items;
     if (!item) throw new Error('item missing');
     await useQueue.getState().deleteFromServer(item.id);
@@ -461,7 +462,7 @@ describe('cloud path', () => {
       (_id, signal: AbortSignal) =>
         new Promise((_, reject) => signal.addEventListener('abort', () => reject(new Error('x')))),
     );
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await vi.waitFor(() => expect(cloud.follow).toHaveBeenCalled());
     useQueue.getState().cancel();

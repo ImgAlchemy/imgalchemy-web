@@ -210,6 +210,9 @@
       "expired": "O arquivo convertido já foi excluído do nosso servidor. Converta-o novamente.",
       "timeout": "A conversão demorou demais. Tente com um arquivo menor.",
       "soon": "A conversão de {from} em {to} chega em breve.",
+      "noComposite": "Este PSD foi salvo sem a imagem achatada. No Photoshop, ative “Maximizar compatibilidade” e salve-o novamente.",
+      "colorMode": "Este PSD usa um modo de cor que não pode ser lido aqui. Converta-o para RGB no Photoshop e salve-o novamente.",
+      "noPreview": "Este arquivo RAW não contém uma prévia JPEG e não pode ser convertido aqui.",
       "animationTooLarge": "Esta animação tem quadros demais para o seu tamanho e não pode ser convertida neste dispositivo."
     },
     "targetMissed": "Ainda acima do tamanho desejado, mesmo na qualidade mínima: escolha um tamanho maior ou reduza as dimensões da imagem.",
@@ -221,7 +224,8 @@
       "camera": "dados da câmera",
       "text": "título e autor",
       "location": "localização"
-    }
+    },
+    "rawPreview": "Criado a partir da prévia JPEG que a câmera salvou no arquivo RAW (<size></size>), não dos dados do sensor."
   },
   "settings": {
     "title": "Configurações de {format}",
