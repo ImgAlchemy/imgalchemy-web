@@ -1,5 +1,7 @@
-import { createHash } from 'node:crypto';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+
+import { download, sha256 } from '../lib/download.ts';
+
 const dir = 'public/inference/';
 await mkdir(dir, { recursive: true });
 const assets = [
@@ -34,15 +36,12 @@ const assets = [
     '2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c',
   ],
 ];
-const hash = (data) => createHash('sha256').update(data).digest('hex');
-for (const [name, url, digest] of assets) {
+/** Every deployment serves these files: the next build takes them there, away from rate limits. */
+const copies = 'https://imgalchemy.com/inference/';
+for (const [name, source, digest] of assets) {
   const file = dir + name;
-  if (hash(await readFile(file).catch(() => '')) === digest) continue;
-  const res = await fetch(url, { signal: AbortSignal.timeout(120000) });
-  if (!res.ok) throw Error(name + ' ' + res.status);
-  const bytes = new Uint8Array(await res.arrayBuffer());
-  if (hash(bytes) !== digest) throw Error('Unexpected asset: ' + name);
-  await writeFile(file, bytes);
+  if (sha256(await readFile(file).catch(() => '')) === digest) continue;
+  await writeFile(file, await download(name, { source, copy: copies + name }, digest));
 }
 for (const file of [
   'ort.webgpu.min.mjs',
