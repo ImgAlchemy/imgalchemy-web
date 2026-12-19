@@ -52,7 +52,9 @@
       "formats": "Formate",
       "compress": "Bilder komprimieren",
       "resize": "Bildgröße ändern",
-      "optimizeGif": "GIFs optimieren"
+      "optimizeGif": "GIFs optimieren",
+      "watermark": "Wasserzeichen einfügen",
+      "blur": "Bildbereiche unkenntlich machen"
     }
   },
   "language": {
@@ -449,6 +451,61 @@
       "size": "Maximale Dateigröße",
       "noLimit": "Keine Grenze",
       "hint": "Um eine Dateigröße zu erreichen, entfällt zuerst das Dithering, dann Farben, dann Frames. Die Proportionen bleiben immer erhalten."
+    },
+    "watermark": {
+      "title": "Wasserzeichen",
+      "kind": "Art des Wasserzeichens",
+      "kinds": {
+        "text": "Text",
+        "logo": "Logo"
+      },
+      "text": "Text des Wasserzeichens",
+      "example": "© Dein Name",
+      "font": "Schrift",
+      "fonts": {
+        "sans": "Normal",
+        "bold": "Fett",
+        "mono": "Festbreite"
+      },
+      "color": "Farbe",
+      "chooseLogo": "Logo auswählen",
+      "changeLogo": "Logo ändern",
+      "removeLogo": "Logo entfernen",
+      "logoHint": "Am besten eignet sich ein PNG oder SVG mit transparentem Hintergrund. Das Logo bleibt in diesem Browser und wird nie gesendet.",
+      "logoFailed": "Dieses Logo kann nicht gelesen werden. Nimm ein PNG-, SVG-, WebP- oder JPG-Bild unter 10 MB.",
+      "place": "Position",
+      "places": {
+        "topLeft": "Oben links",
+        "top": "Oben Mitte",
+        "topRight": "Oben rechts",
+        "left": "Mitte links",
+        "center": "Mitte",
+        "right": "Mitte rechts",
+        "bottomLeft": "Unten links",
+        "bottom": "Unten Mitte",
+        "bottomRight": "Unten rechts",
+        "tiled": "Ganzes Bild"
+      },
+      "size": "Breite (% des Bildes)",
+      "margin": "Rand (%)",
+      "spacing": "Abstand (%)",
+      "opacity": "Deckkraft (%)",
+      "rotation": "Drehung (°)",
+      "needText": "Gib einen Text ein: Deine Bilder werden umgewandelt, sobald es ein Wasserzeichen gibt.",
+      "needLogo": "Wähle ein Logo: Deine Bilder werden umgewandelt, sobald es ein Wasserzeichen gibt.",
+      "hint": "Die Größen richten sich nach jedem Bild: Das Wasserzeichen sieht überall gleich aus. Diese Einstellungen merkt sich dein Browser.",
+      "preview": "Vorschau des Wasserzeichens"
+    },
+    "blur": {
+      "title": "Art des Verdeckens",
+      "mode": "Effekt",
+      "modes": {
+        "blur": "Weichzeichnen",
+        "pixelate": "Verpixeln",
+        "cover": "Schwarzer Balken"
+      },
+      "strength": "Stärke",
+      "hint": "Füge deine Bilder hinzu und wähle dann in jedem aus, was verdeckt wird. Nimm für Passwörter, Nummern oder anderen Text den schwarzen Balken."
     }
   },
   "compare": {
@@ -468,5 +525,22 @@
     "failed": "Diese Bilder können hier nicht angezeigt werden, du kannst das Ergebnis aber herunterladen.",
     "updating": "Wird erneut umgewandelt…",
     "updateFailed": "Die neue Qualität konnte nicht angewendet werden. Versuche eine andere."
+  },
+  "areas": {
+    "title": "Auswählen, was verdeckt wird:",
+    "open": "Bereiche wählen: {name}",
+    "openShort": "Bereiche wählen",
+    "editShort": "Bereiche",
+    "none": "Noch nichts verdeckt: Wähle mindestens einen Bereich, um das Ergebnis zu erhalten.",
+    "count": "{count, plural, one {# verdeckter Bereich} other {# verdeckte Bereiche}}",
+    "area": "Bereich {number}: {width, number, percent} × {height, number, percent}, {left, number, percent} von links, {top, number, percent} von oben",
+    "help": "Zeichne ein Rechteck auf das Bild oder füge einen Bereich hinzu. Pfeiltasten verschieben ihn, Umschalt + Pfeiltasten ändern die Größe, Entf löscht ihn.",
+    "preview": "Bild mit den verdeckten Bereichen",
+    "add": "Bereich hinzufügen",
+    "remove": "Bereich löschen",
+    "everywhere": "Gleiche Bereiche in allen Bildern",
+    "apply": "Anwenden",
+    "cancel": "Schließen, ohne anzuwenden",
+    "failed": "Dieses Bild kann hier nicht angezeigt werden, deshalb lassen sich keine Bereiche wählen."
   }
 }

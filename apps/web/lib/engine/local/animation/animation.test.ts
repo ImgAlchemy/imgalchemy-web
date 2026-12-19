@@ -2,6 +2,7 @@ import { deflateSync, inflateSync } from 'node:zlib';
 
 import { describe, expect, it } from 'vitest';
 
+import { editor } from '../edit.ts';
 import { readBlocks, writeBlocks } from '../metadata/containers.ts';
 import type { Pixels } from '../pixels.ts';
 import { ApngWriter, readApng } from './apng.ts';
@@ -223,6 +224,23 @@ describe('encodeAnimation', () => {
     const read = readGif(new Uint8Array(result.output));
     return { result, read };
   };
+
+  it('hides an area on every frame', async () => {
+    const corner = { x: 0, y: 0, width: 0.5, height: 0.5 };
+    const hide = { areas: [corner], spec: { mode: 'cover', strength: 1 } } as const;
+    const { output } = await encodeAnimation(
+      animationOf(moving(4, GREEN)),
+      'gif',
+      {},
+      1_000_000,
+      undefined,
+      editor({ hide }),
+    );
+    const read = readGif(new Uint8Array(output));
+    const shown = await pictures(read);
+    expect(shown.length).toBeGreaterThan(0);
+    for (const data of shown) expect([...data.slice(0, 4)]).toEqual([0, 0, 0, 255]);
+  });
 
   it('changes the speed and the loop count', async () => {
     const { read } = await convert(moving(4, GREEN), { speed: '2', loop: '5' });

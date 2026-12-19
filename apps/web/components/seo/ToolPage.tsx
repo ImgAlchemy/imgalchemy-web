@@ -37,7 +37,7 @@ export async function toolMetadata(locale: Locale, tool: ToolId): Promise<Metada
   };
 }
 
-/** `/compress`, `/resize`, `/optimize-gif`: the converter with the tool's own settings, then the guide. */
+/** The tool pages (`/compress`, `/resize`, `/watermark`…): the converter with the tool's own settings, then the guide. */
 export async function ToolPage({ locale, tool }: { locale: Locale; tool: ToolId }) {
   const t = await getTranslations();
   const content = (await seoContent(locale)).tools[tool];
@@ -51,6 +51,8 @@ export async function ToolPage({ locale, tool }: { locale: Locale; tool: ToolId 
     { href: '/compress', label: t('header.nav.compress') },
     { href: '/resize', label: t('header.nav.resize') },
     { href: '/optimize-gif', label: t('header.nav.optimizeGif') },
+    { href: '/watermark', label: t('header.nav.watermark') },
+    { href: '/blur', label: t('header.nav.blur') },
   ].filter((link) => link.href !== path);
 
   return (

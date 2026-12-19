@@ -69,7 +69,7 @@ export interface ToolContent {
   updated: string;
 }
 
-export const TOOL_IDS = ['compress', 'resize', 'optimize-gif'] as const;
+export const TOOL_IDS = ['compress', 'resize', 'optimize-gif', 'watermark', 'blur'] as const;
 export type ToolId = (typeof TOOL_IDS)[number];
 
 /** Home page text under the converter: answer-first paragraph and FAQ (spec §13.3). */

@@ -4,6 +4,8 @@
 
 # ImgAlchemy
 
+Use /watermark to put a text or a logo on a batch, and /blur to blur, pixelate or cover areas of each photo.
+
 Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
 
 _Turn any image into any format. Private, instant, free._
@@ -66,7 +68,7 @@ PSD files need the flattened image Photoshop saves with “Maximize compatibilit
 Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2) are converted from the largest JPEG
 preview stored by the camera, not developed from the sensor data; the file card shows its size.
 
-Formats that need a server (PDF input, JPEG XL output) are shown as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is
+Formats that need a server (JPEG XL output) are shown as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is
 switched off for now (`NEXT_PUBLIC_CLOUD_ENABLED=false`).
 
 ## Privacy

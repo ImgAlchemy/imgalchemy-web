@@ -1,7 +1,10 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { DEFAULT_HIDE } from './areas.ts';
+import type { Edit } from './engine/types.ts';
 import {
+  NO_TRANSFORM,
   defaultTarget,
   downloadNames,
   cloudProblem,
@@ -9,6 +12,7 @@ import {
   parseStoredSettings,
   useQueue,
 } from './store.ts';
+import { DEFAULT_WATERMARK } from './watermark/settings.ts';
 
 /** The cloud flag (lib/flags.ts), switched per test: on by default to test the cloud path. */
 const flags = vi.hoisted(() => ({ cloud: true }));
@@ -23,6 +27,7 @@ interface Call {
   to: FormatId;
   options: ConvertOptions;
   signal: AbortSignal;
+  edit?: Edit;
   finish: (pages?: number) => void;
 }
 const calls: Call[] = [];
@@ -62,6 +67,7 @@ vi.mock('./engine/convert.ts', () => ({
     _engine: string,
     options: ConvertOptions,
     signal: AbortSignal,
+    edit?: Edit,
   ) =>
     new Promise((resolve, reject) => {
       signal.addEventListener('abort', () => reject(new DOMException('stop', 'AbortError')));
@@ -69,6 +75,7 @@ vi.mock('./engine/convert.ts', () => ({
         to,
         options,
         signal,
+        edit,
         finish: (pages?: number) =>
           resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1, pages }),
       });
@@ -82,6 +89,7 @@ beforeEach(() => {
   useQueue.getState().clear();
   useQueue.setState({
     target: 'webp',
+    transform: NO_TRANSFORM,
     settings: {},
     metadata: { keep: 'none', location: false },
     autoConvert: true,
@@ -691,5 +699,62 @@ describe('stored settings', () => {
     expect(parseStoredSettings(null)).toEqual(defaults);
     expect(parseStoredSettings('{not json')).toEqual(defaults);
     expect(parseStoredSettings('42')).toEqual(defaults);
+  });
+});
+
+describe('watermark and blur tools', () => {
+  const AREA = { x: 0.1, y: 0.1, width: 0.5, height: 0.5 };
+  const add = (...names: string[]) =>
+    useQueue.getState().addFiles(names.map((name) => new File([PNG], name)));
+
+  it('never converts a file before there is something to hide in it', async () => {
+    useQueue.getState().setTransform({ hide: DEFAULT_HIDE });
+    await add('a.png', 'b.png');
+    useQueue.getState().convertNew();
+    useQueue.getState().convertAll();
+    expect(statuses()).toEqual(['idle', 'idle']);
+
+    const [a, b] = useQueue.getState().items;
+    useQueue.getState().setAreas([a?.id ?? ''], [AREA]);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.edit).toEqual({ hide: { areas: [AREA], spec: DEFAULT_HIDE } });
+    calls[0]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done', 'idle']);
+
+    // Without areas again, the hidden version goes away with them.
+    useQueue.getState().setAreas([a?.id ?? '', b?.id ?? ''], []);
+    expect(statuses()).toEqual(['idle', 'idle']);
+  });
+
+  it('waits again when the watermark is emptied while converting', async () => {
+    useQueue.setState({
+      transform: { ...NO_TRANSFORM, hide: DEFAULT_HIDE },
+    });
+    await add('a.png');
+    const id = useQueue.getState().items[0]?.id ?? '';
+    useQueue.getState().setAreas([id], [AREA]);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    useQueue.getState().setTransform({ watermark: DEFAULT_WATERMARK });
+    await idle();
+    expect(calls[0]?.signal.aborted).toBe(true);
+    expect(calls).toHaveLength(1);
+    expect(statuses()).toEqual(['idle']);
+  });
+
+  it('never sends a picture to the server, which would ignore the tool', async () => {
+    useQueue.setState({
+      target: 'jxl',
+      cloudConsent: 'granted',
+      transform: { ...NO_TRANSFORM, hide: DEFAULT_HIDE },
+    });
+    await add('a.png');
+    useQueue.getState().setAreas([useQueue.getState().items[0]?.id ?? ''], [AREA]);
+    await idle();
+    expect(cloud.upload).not.toHaveBeenCalled();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({
+      status: 'error',
+      problem: 'unsupported',
+    });
   });
 });

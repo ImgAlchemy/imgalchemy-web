@@ -36,7 +36,7 @@ const de: LegalContent = {
         heading: 'Cookies und Speicher in deinem Browser',
         body: [
           'ImgAlchemy setzt ein Funktions-Cookie, NEXT_LOCALE, nur wenn du über die Sprachauswahl eine Sprache wählst; es merkt sich diese Wahl ein Jahr lang. Cookies von Google Analytics (_ga und _ga_…) werden nur gesetzt, wenn du sie im Hinweis bei deinem ersten Besuch akzeptierst, und gelten höchstens 13 Monate. Ablehnen ist genauso einfach wie Akzeptieren und ändert nichts am Konverter. Deine Antwort wird sechs Monate lang in deinem Browser gespeichert, und du kannst sie jederzeit über „Cookie-Einstellungen“ unten auf jeder Seite ändern. Es gibt keine Werbe-Cookies.',
-          'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format, dein helles oder dunkles Design und für die laufende Sitzung deine Zustimmung zur Nutzung des sicheren Servers. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
+          'Dein Browser speichert außerdem, nur auf deinem Gerät, deine Umwandlungseinstellungen, das zuletzt gewählte Format, dein helles oder dunkles Design, Text und Logo des Wasserzeichen-Werkzeugs, falls du es nutzt, und für die laufende Sitzung deine Zustimmung zur Nutzung des sicheren Servers. Du kannst diese Daten jederzeit in den Browsereinstellungen löschen.',
         ],
       },
       {

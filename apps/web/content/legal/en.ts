@@ -36,7 +36,7 @@ const en: LegalContent = {
         heading: 'Cookies and storage in your browser',
         body: [
           'ImgAlchemy sets one functional cookie, NEXT_LOCALE, only if you choose a language with the language button; it remembers that choice for one year. Google Analytics cookies (_ga and _ga_…) are set only if you accept them in the banner shown on your first visit, and last 13 months at most. Refusing is as easy as accepting and changes nothing in the converter. Your answer is kept in your browser for six months, and you can change it at any time with “Cookie settings” at the bottom of every page. There are no advertising cookies.',
-          'Your browser also keeps, on your device only, your conversion settings, the last format you chose, your light or dark theme, and, for the current session, your agreement to use the secure server. You can clear them at any time from your browser settings.',
+          'Your browser also keeps, on your device only, your conversion settings, the last format you chose, your light or dark theme, the text and logo of the watermark tool if you use it, and, for the current session, your agreement to use the secure server. You can clear them at any time from your browser settings.',
         ],
       },
       {

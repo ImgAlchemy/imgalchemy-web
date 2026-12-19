@@ -52,7 +52,9 @@
       "formats": "Formats",
       "compress": "Compress images",
       "resize": "Resize images",
-      "optimizeGif": "Optimize GIFs"
+      "optimizeGif": "Optimize GIFs",
+      "watermark": "Add a watermark",
+      "blur": "Blur part of an image"
     }
   },
   "language": {
@@ -449,6 +451,61 @@
       "size": "Maximum size",
       "noLimit": "No limit",
       "hint": "To reach a size, dithering goes first, then colors, then frames. Proportions are always kept."
+    },
+    "watermark": {
+      "title": "Watermark",
+      "kind": "Kind of watermark",
+      "kinds": {
+        "text": "Text",
+        "logo": "Logo"
+      },
+      "text": "Watermark text",
+      "example": "© Your name",
+      "font": "Font",
+      "fonts": {
+        "sans": "Regular",
+        "bold": "Bold",
+        "mono": "Monospace"
+      },
+      "color": "Color",
+      "chooseLogo": "Choose a logo",
+      "changeLogo": "Change the logo",
+      "removeLogo": "Remove the logo",
+      "logoHint": "PNG or SVG with a transparent background works best. The logo stays in this browser and is never sent.",
+      "logoFailed": "This logo can’t be read. Use a PNG, SVG, WebP or JPG image under 10 MB.",
+      "place": "Position",
+      "places": {
+        "topLeft": "Top left",
+        "top": "Top center",
+        "topRight": "Top right",
+        "left": "Middle left",
+        "center": "Center",
+        "right": "Middle right",
+        "bottomLeft": "Bottom left",
+        "bottom": "Bottom center",
+        "bottomRight": "Bottom right",
+        "tiled": "Whole image"
+      },
+      "size": "Width (% of the image)",
+      "margin": "Margin (%)",
+      "spacing": "Spacing (%)",
+      "opacity": "Opacity (%)",
+      "rotation": "Rotation (°)",
+      "needText": "Type a text: your images are converted once there is a watermark.",
+      "needLogo": "Choose a logo: your images are converted once there is a watermark.",
+      "hint": "Sizes follow each image, so the watermark looks the same on the whole batch. These settings are remembered in this browser.",
+      "preview": "Preview of the watermark"
+    },
+    "blur": {
+      "title": "How to hide",
+      "mode": "Effect",
+      "modes": {
+        "blur": "Blur",
+        "pixelate": "Pixelate",
+        "cover": "Black box"
+      },
+      "strength": "Strength",
+      "hint": "Add your images, then choose what to hide in each one. For passwords, numbers or other text, use the black box."
     }
   },
   "compare": {
@@ -468,5 +525,22 @@
     "failed": "These images can't be shown here, but you can still download the result.",
     "updating": "Converting again…",
     "updateFailed": "The new quality couldn't be applied. Try another one."
+  },
+  "areas": {
+    "title": "Choose what to hide:",
+    "open": "Choose areas: {name}",
+    "openShort": "Choose areas",
+    "editShort": "Areas",
+    "none": "Nothing hidden yet: choose at least one area to get the result.",
+    "count": "{count, plural, one {# hidden area} other {# hidden areas}}",
+    "area": "Area {number}: {width, number, percent} × {height, number, percent}, {left, number, percent} from the left, {top, number, percent} from the top",
+    "help": "Draw a rectangle on the image, or add an area. Arrow keys move it, Shift + arrows resize it, Delete removes it.",
+    "preview": "Image with the hidden areas",
+    "add": "Add an area",
+    "remove": "Remove the area",
+    "everywhere": "Same areas on all images",
+    "apply": "Apply",
+    "cancel": "Close without applying",
+    "failed": "This image can’t be shown here, so its areas can’t be chosen."
   }
 }

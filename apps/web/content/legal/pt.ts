@@ -36,7 +36,7 @@ const pt: LegalContent = {
         heading: 'Cookies e armazenamento no seu navegador',
         body: [
           'O ImgAlchemy usa um cookie funcional, NEXT_LOCALE, só se você escolher um idioma com o botão de idioma; ele guarda essa escolha por um ano. Os cookies do Google Analytics (_ga e _ga_…) só são gravados se você os aceitar no aviso exibido na sua primeira visita, e duram no máximo 13 meses. Recusar é tão fácil quanto aceitar e não muda nada no conversor. Sua resposta fica guardada no seu navegador por seis meses, e você pode mudá-la a qualquer momento em “Gerenciar cookies”, no rodapé de cada página. Não há cookies de publicidade.',
-          'Seu navegador também guarda, somente no seu dispositivo, suas configurações de conversão, o último formato escolhido, seu tema claro ou escuro e, durante a sessão, sua autorização para usar o servidor seguro. Você pode apagar esses dados a qualquer momento nas configurações do navegador.',
+          'Seu navegador também guarda, somente no seu dispositivo, suas configurações de conversão, o último formato escolhido, seu tema claro ou escuro, o texto e o logotipo da ferramenta de marca-d’água, se você a usar, e, durante a sessão, sua autorização para usar o servidor seguro. Você pode apagar esses dados a qualquer momento nas configurações do navegador.',
         ],
       },
       {
