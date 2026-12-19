@@ -6,6 +6,13 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-19
+
+### Fixes
+
+- The production build no longer fails when the site that hosts an image model is busy: it tries
+  again for a few minutes, and takes the models from imgalchemy.com once they are there.
+
 ## [1.3.0] - 2026-12-19
 
 ### Tools
