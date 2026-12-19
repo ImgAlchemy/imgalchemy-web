@@ -32,6 +32,15 @@ async function load(model) {
   session ??= await ort.InferenceSession.create(data, { executionProviders: ['wasm'] });
   if (!cached) await cache?.put(url, new Response(data)).catch(() => undefined);
 }
+// The model darkens the edges next to an empty margin: repeat the last pixels of the image instead.
+function extendEdges(tile, left, top, right, bottom) {
+  const { canvas } = tile;
+  const { width: n } = canvas;
+  if (left > 0) tile.drawImage(canvas, left, 0, 1, n, 0, 0, left, n);
+  if (right < n) tile.drawImage(canvas, right - 1, 0, 1, n, right, 0, n - right, n);
+  if (top > 0) tile.drawImage(canvas, 0, top, n, 1, 0, 0, n, top);
+  if (bottom < n) tile.drawImage(canvas, 0, bottom - 1, n, 1, 0, bottom, n, n - bottom);
+}
 function surface(w, h) {
   return new OffscreenCanvas(w, h).getContext('2d', { willReadFrequently: true });
 }
@@ -81,12 +90,14 @@ async function enlarge(image, scale) {
   const full = surface(w * scale, h * scale),
     tile = surface(256, 256),
     output = surface(1024, 1024);
+  tile.imageSmoothingEnabled = false;
   const count = Math.ceil(w / 224) * Math.ceil(h / 224);
   let done = 0;
   for (let y = 0; y < h; y += 224)
     for (let x = 0; x < w; x += 224) {
       tile.clearRect(0, 0, 256, 256);
       tile.drawImage(image, 16 - x, 16 - y);
+      extendEdges(tile, 16 - x, 16 - y, 16 + w - x, 16 + h - y);
       output.putImageData(await run(tile, 256, false), 0, 0);
       full.drawImage(
         output.canvas,

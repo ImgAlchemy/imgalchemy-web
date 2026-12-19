@@ -290,18 +290,27 @@ function Editor({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [solid, bg, split, output]);
   const [cursor, setCursor] = useState({ x: Math.floor(width / 2), y: Math.floor(height / 2) });
-  function dab(x: number, y: number) {
+  const last = useRef<{ x: number; y: number } | null>(null);
+  /** A dot, or a line from the last point: a fast move only reports a few points. */
+  function dab(x: number, y: number, from = { x, y }) {
     const ctx = mask.current?.getContext('2d');
     if (!ctx) return;
     ctx.globalCompositeOperation = restore ? 'source-over' : 'destination-out';
     ctx.beginPath();
-    ctx.arc(x, y, radius, 0, 2 * Math.PI);
-    ctx.fill();
+    ctx.lineWidth = radius * 2;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.moveTo(from.x, from.y);
+    ctx.lineTo(x, y);
+    ctx.stroke();
     paint();
   }
   function brush(e: PointerEvent<HTMLCanvasElement>) {
     if (!cut) return;
-    if (e.type === 'pointerdown') e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.type === 'pointerdown') {
+      e.currentTarget.setPointerCapture(e.pointerId);
+      last.current = null;
+    }
     if (!e.currentTarget.hasPointerCapture(e.pointerId)) return;
     const point = brushPoint(
       e.clientX,
@@ -311,7 +320,8 @@ function Editor({
       e.currentTarget.getBoundingClientRect(),
     );
     setCursor(point);
-    dab(point.x, point.y);
+    dab(point.x, point.y, last.current ?? point);
+    last.current = point;
   }
   function save(type: string, advance = false) {
     const src = canvas.current;

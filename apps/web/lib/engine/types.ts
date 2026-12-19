@@ -7,8 +7,17 @@ import type { KeptKind } from './local/metadata/types.ts';
 /** Engines that run on the device. */
 export type LocalEngine = 'native' | 'wasm';
 
-/** Changes to the picture itself, made on the device only (watermark and blur tools). */
+/** Quarter turns, then flips, then a box to keep, in pixels of the turned picture. */
+export interface Turn {
+  angle: number;
+  flipX: boolean;
+  flipY: boolean;
+  box: { x: number; y: number; w: number; h: number };
+}
+
+/** Changes to the picture itself, made on the device only (crop, watermark and blur tools). */
 export interface Edit {
+  turn?: Turn;
   /** Text or logo, already drawn. Transferred to the worker. */
   mark?: { picture: ImageBitmap; layout: MarkLayout };
   hide?: { areas: readonly Area[]; spec: HideSpec };

@@ -61,3 +61,24 @@ test('reports broken documents on their card', async ({ page }) => {
   await page.getByRole('button', { name: 'Render pages' }).click();
   await expect(page.getByText(/Cannot read this PDF/)).toBeVisible();
 });
+
+test('a long PDF can be canceled, without disturbing another one', async ({ page }) => {
+  await page.goto('/pdf-to-jpg');
+  const image = pdfPage(await readFile('e2e/fixtures/photo-gps.jpg'), 600, 800);
+  const pdf = (name: string, pages: number) => ({
+    name,
+    mimeType: 'application/pdf',
+    buffer: Buffer.from(writePdf(Array.from({ length: pages }, () => image))),
+  });
+  await page.getByTestId('file-input').setInputFiles([pdf('long.pdf', 300), pdf('short.pdf', 12)]);
+  const card = (name: string) => page.locator('fieldset').filter({ hasText: name });
+  await card('long.pdf').getByRole('button', { name: 'Render pages' }).click();
+  await card('short.pdf').getByRole('button', { name: 'Render pages' }).click();
+  await expect(card('long.pdf').getByRole('status')).toContainText('/ 300');
+  await card('long.pdf').getByRole('button', { name: 'Cancel' }).click();
+  await expect(card('long.pdf')).toHaveCount(0);
+  // The other PDF goes on to its last page.
+  await expect(card('short.pdf')).toHaveCount(0, { timeout: 20_000 });
+  await expect(page.getByText('short-p12.png')).toBeAttached();
+  await expect(page.getByText('long-p300.png')).toHaveCount(0);
+});
