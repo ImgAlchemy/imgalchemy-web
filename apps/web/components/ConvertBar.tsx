@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { LOCAL_ENCODABLE, LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { type SummaryPart, summaryParts } from '@/lib/settings.ts';
-import { COMING_SOON, targetFor, useQueue } from '@/lib/store.ts';
+import { COMING_SOON, isWaiting, targetFor, useQueue } from '@/lib/store.ts';
 
 /** The panel is only downloaded when opened: it isn't part of the landing page budget. */
 const SettingsPanel = dynamic(() => import('./SettingsPanel.tsx').then((m) => m.SettingsPanel), {
@@ -35,6 +35,7 @@ export function ConvertBar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const items = useQueue((s) => s.items);
+  const transform = useQueue((s) => s.transform);
   const target = useQueue(targetFor);
   const values = useQueue((s) => s.settings[targetFor(s)]);
   const metadata = useQueue((s) => s.metadata);
@@ -45,11 +46,13 @@ export function ConvertBar() {
   const convertNew = useQueue((s) => s.convertNew);
   const cancel = useQueue((s) => s.cancel);
 
-  const count = (status: string) => items.filter((i) => i.conversion.status === status).length;
+  // A file the tool has nothing to do to yet isn't ready to be converted.
+  const ready = items.filter((i) => !isWaiting(i, transform));
+  const count = (status: string) => ready.filter((i) => i.conversion.status === status).length;
   const idle = count('idle');
   // Files whose conversion isn't available yet don't count: no button can fix them.
   const stopped =
-    items.filter(
+    ready.filter(
       (i) => i.conversion.status === 'error' && !COMING_SOON.includes(i.conversion.problem),
     ).length + count('cancelled');
   const done = count('done');

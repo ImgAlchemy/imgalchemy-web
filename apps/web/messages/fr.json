@@ -52,7 +52,9 @@
       "formats": "Formats",
       "compress": "Compresser des images",
       "resize": "Redimensionner des images",
-      "optimizeGif": "Optimiser des GIF"
+      "optimizeGif": "Optimiser des GIF",
+      "watermark": "Ajouter un filigrane",
+      "blur": "Flouter une partie d’image"
     }
   },
   "language": {
@@ -445,6 +447,61 @@
       "size": "Poids maximum",
       "noLimit": "Sans limite",
       "hint": "Pour atteindre un poids, le tramage est retiré d’abord, puis des couleurs, puis des images. Les proportions sont toujours gardées."
+    },
+    "watermark": {
+      "title": "Filigrane",
+      "kind": "Type de filigrane",
+      "kinds": {
+        "text": "Texte",
+        "logo": "Logo"
+      },
+      "text": "Texte du filigrane",
+      "example": "© Votre nom",
+      "font": "Police",
+      "fonts": {
+        "sans": "Normale",
+        "bold": "Grasse",
+        "mono": "Chasse fixe"
+      },
+      "color": "Couleur",
+      "chooseLogo": "Choisir un logo",
+      "changeLogo": "Changer de logo",
+      "removeLogo": "Retirer le logo",
+      "logoHint": "Un PNG ou un SVG à fond transparent donne le meilleur résultat. Le logo reste dans ce navigateur et n’est jamais envoyé.",
+      "logoFailed": "Ce logo est illisible. Utilisez une image PNG, SVG, WebP ou JPG de moins de 10 Mo.",
+      "place": "Position",
+      "places": {
+        "topLeft": "En haut à gauche",
+        "top": "En haut au centre",
+        "topRight": "En haut à droite",
+        "left": "Au milieu à gauche",
+        "center": "Au centre",
+        "right": "Au milieu à droite",
+        "bottomLeft": "En bas à gauche",
+        "bottom": "En bas au centre",
+        "bottomRight": "En bas à droite",
+        "tiled": "Toute l’image"
+      },
+      "size": "Largeur (% de l’image)",
+      "margin": "Marge (%)",
+      "spacing": "Espacement (%)",
+      "opacity": "Opacité (%)",
+      "rotation": "Rotation (°)",
+      "needText": "Saisissez un texte : vos images seront converties dès qu’il y aura un filigrane.",
+      "needLogo": "Choisissez un logo : vos images seront converties dès qu’il y aura un filigrane.",
+      "hint": "Les tailles suivent chaque image : le filigrane a le même aspect sur tout le lot. Ces réglages sont mémorisés dans ce navigateur.",
+      "preview": "Aperçu du filigrane"
+    },
+    "blur": {
+      "title": "Façon de masquer",
+      "mode": "Effet",
+      "modes": {
+        "blur": "Flou",
+        "pixelate": "Pixels",
+        "cover": "Cache noir"
+      },
+      "strength": "Intensité",
+      "hint": "Ajoutez vos images, puis choisissez quoi masquer dans chacune. Pour un mot de passe, un numéro ou un autre texte, préférez le cache noir."
     }
   },
   "compare": {
@@ -464,5 +521,22 @@
     "failed": "Ces images ne peuvent pas être affichées ici, mais vous pouvez télécharger le résultat.",
     "updating": "Nouvelle conversion…",
     "updateFailed": "La nouvelle qualité n'a pas pu être appliquée. Essayez-en une autre."
+  },
+  "areas": {
+    "title": "Choisir quoi masquer :",
+    "open": "Choisir les zones : {name}",
+    "openShort": "Choisir les zones",
+    "editShort": "Zones",
+    "none": "Rien n’est encore masqué : choisissez au moins une zone pour obtenir le résultat.",
+    "count": "{count, plural, one {# zone masquée} other {# zones masquées}}",
+    "area": "Zone {number} : {width, number, percent} × {height, number, percent}, à {left, number, percent} de la gauche et {top, number, percent} du haut",
+    "help": "Tracez un rectangle sur l’image ou ajoutez une zone. Les flèches la déplacent, Maj + flèches la redimensionnent, Suppr l’efface.",
+    "preview": "Image avec les zones masquées",
+    "add": "Ajouter une zone",
+    "remove": "Supprimer la zone",
+    "everywhere": "Mêmes zones sur toutes les images",
+    "apply": "Appliquer",
+    "cancel": "Fermer sans appliquer",
+    "failed": "Cette image ne peut pas être affichée ici : impossible d’y choisir des zones."
   }
 }

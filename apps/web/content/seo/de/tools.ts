@@ -102,4 +102,76 @@ export const tools: SeoContent['tools'] = {
     ],
     updated: '2026-12-18',
   },
+  watermark: {
+    title: 'Wasserzeichen in Fotos einfügen',
+    description:
+      'Setze Text oder Logo auf einen ganzen Stapel Fotos, direkt im Browser. Position, Größe und Deckkraft wählen, als ZIP laden. Kostenlos.',
+    h1: 'Wasserzeichen in Bilder einfügen',
+    answer:
+      'Um ein Wasserzeichen einzufügen, gib deinen Text ein oder wähle dein Logo, lege die Position fest, zieh deine Fotos hinein und lade sie herunter. Das ist kostenlos, klappt mit ganzen Stapeln und läuft ohne Upload in deinem Browser.',
+    explainer: [
+      'Ein Wasserzeichen zeigt, woher ein Bild stammt. Fotografen signieren ihre Vorschaubilder, Shops kennzeichnen Produktfotos, und Künstler behalten ihren Namen auf Bildern, die oft ohne Nennung geteilt werden. Kopieren verhindert es nicht, aber ein dezenter Name in der Ecke wandert mit dem Bild überallhin mit.',
+      'Schreib einen Text, gern mit ©-Zeichen, oder nimm ein Logo: Ein PNG oder SVG mit transparentem Hintergrund fügt sich am besten ein. Wähle dann eine von neun Positionen, oder wiederhole das Zeichen über das ganze Bild, wenn du Muster verschickst, die niemand so verwenden soll. Breite und Rand sind Prozentwerte des jeweiligen Bildes. So sehen ein Handyfoto und eine große Kameradatei am Ende gleich aus. Senke die Deckkraft, damit das Bild gut erkennbar bleibt, und drehe das Zeichen, wenn es schräg stehen soll.',
+      'Die Vorschau zeigt beim Einstellen das erste Bild. Danach wird jedes Foto in das gewählte Format umgewandelt und lässt sich einzeln oder als ZIP herunterladen. Einstellungen und Logo merkt sich dieser Browser für das nächste Mal, und weder die Fotos noch das Logo werden irgendwohin gesendet. Behalte deine Originale: Das Wasserzeichen wird Teil des Bildes.',
+    ],
+    faq: [
+      {
+        q: 'Wie setze ich mein Logo auf mehrere Fotos gleichzeitig?',
+        a: 'Wähle Logo, such deine Datei aus und zieh dann alle Fotos zusammen hinein. Jedes bekommt das Logo in gleicher relativer Größe an derselben Stelle, und ein Klick lädt alle als ZIP herunter.',
+      },
+      {
+        q: 'Welche Deckkraft passt für ein Wasserzeichen?',
+        a: '40 bis 60 % passen für die meisten Fotos: gut lesbar, ohne das Motiv zu verdecken. Für ein wiederholtes Zeichen über das ganze Bild nimm weniger.',
+      },
+      {
+        q: 'Welche Logo-Datei eignet sich am besten?',
+        a: 'Ein SVG bleibt in jeder Größe scharf. Sonst nimm ein PNG mit transparentem Hintergrund, mindestens 1000 Pixel breit.',
+      },
+      {
+        q: 'Lässt sich das Wasserzeichen später entfernen?',
+        a: 'Aus der heruntergeladenen Datei nicht, denn es ist in die Pixel gezeichnet. Bildbearbeitung kann ein kleines Zeichen manchmal verschwinden lassen; nutze für wichtige Muster das ganze Bild.',
+      },
+      {
+        q: 'Funktioniert es mit animierten GIFs?',
+        a: 'Ja. Ist das Ziel GIF, WebP oder PNG, erscheint das Wasserzeichen auf jedem Einzelbild.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
+  blur: {
+    title: 'Bildbereiche unkenntlich machen',
+    description:
+      'Gesichter, Kennzeichen und persönliche Daten in Fotos weichzeichnen oder verpixeln. Bereiche zeichnen, Stärke wählen. Ohne Upload.',
+    h1: 'Bildbereiche unkenntlich machen',
+    answer:
+      'Um einen Teil eines Bildes unkenntlich zu machen, füge es hinzu, zeichne ein Rechteck über Gesicht, Kennzeichen oder Detail und lade das Ergebnis herunter. Das ist kostenlos und läuft in deinem Browser, das Original verlässt dein Gerät also nie.',
+    explainer: [
+      'Ein Foto zeigt oft mehr, als du teilen wolltest: ein Kind im Hintergrund, ein Kennzeichen, eine Adresse auf einem Paket, einen Namen im Screenshot. Solche Details zu verdecken dauert nur Sekunden, und das Werkzeug dafür sollte das Bild nicht selbst erhalten. Hier geschieht alles auf deinem Gerät.',
+      'Öffne ein Bild und zeichne so viele Rechtecke, wie du brauchst, mit der Maus oder dem Finger. Verschiebe sie, zieh an den Ecken oder nimm die Tastatur: Pfeiltasten bewegen einen Bereich, zusammen mit der Umschalttaste ändern sie seine Größe. Weichzeichnen wirkt sanft, Verpixeln bildet große Quadrate, und der schwarze Balken deckt alles vollständig ab. Die Stärke richtet sich nach dem Bereich, ein kleines Gesicht wird also ebenso gut verdeckt wie ein großes. Haben mehrere Bilder denselben Aufbau, etwa Screenshots, übernimm die Bereiche für alle.',
+      'Verdeckte Pixel werden in der heruntergeladenen Datei ersetzt, deine Originale bleiben unverändert. Weichzeichnen passt für Gesichter und Hintergründe. Nimm für Passwörter, Kartennummern oder kurze Texte den schwarzen Balken, denn unscharfe oder verpixelte Zeichen lassen sich manchmal erraten. Ein Bild ohne Bereich wird nicht umgewandelt, damit du es nicht versehentlich für fertig hältst. Fotodaten wie der Aufnahmeort werden ebenfalls entfernt, sofern du sie nicht behalten willst.',
+    ],
+    faq: [
+      {
+        q: 'Kann jemand die Unschärfe rückgängig machen?',
+        a: 'Kein Werkzeug stellt die Pixel wieder her, denn sie werden vor dem Ersetzen gemittelt. Kurzer Text lässt sich unter Umständen erraten, deshalb ist der schwarze Balken für Nummern und Passwörter sicherer.',
+      },
+      {
+        q: 'Wie mache ich ein Gesicht auf einem Foto unkenntlich?',
+        a: 'Füge das Foto hinzu, klicke auf Bereiche wählen, zeichne ein Rechteck um das Gesicht und klicke auf Anwenden. Erhöhe die Stärke, wenn die Person noch erkennbar ist.',
+      },
+      {
+        q: 'Ist Weichzeichnen oder Verpixeln besser?',
+        a: 'Das ist Geschmackssache, beides verdeckt hier gleich gut. Weichzeichnen ist dezenter, Quadrate zeigen klar, dass etwas absichtlich verdeckt wurde.',
+      },
+      {
+        q: 'Werden Gesichter automatisch erkannt?',
+        a: 'Nein. Du wählst die Bereiche selbst, also prüfe vor dem Teilen, ob im Hintergrund noch andere Personen zu sehen sind.',
+      },
+      {
+        q: 'Kann ich ein animiertes GIF unkenntlich machen?',
+        a: 'Ja, dasselbe Rechteck wird auf jedem Einzelbild verdeckt. Bewegt sich das Motiv, zeichne einen Bereich, der den ganzen Weg abdeckt.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
 };

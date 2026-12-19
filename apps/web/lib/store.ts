@@ -2,11 +2,13 @@ import { type ConvertOptions, type FormatId, getFormat, isFormatId } from '@imga
 import { create } from 'zustand';
 
 import { LOCAL_ENCODABLE, METADATA_OUTPUTS } from './engine/capabilities.ts';
+import type { Area, HideSpec } from './areas.ts';
 import type * as Cloud from './cloud/client.ts';
 import type * as Engine from './engine/convert.ts';
 import type { KeptKind } from './engine/local/metadata/types.ts';
 import type * as Pool from './engine/pool.ts';
 import { planConversion } from './engine/router.ts';
+import type { Edit } from './engine/types.ts';
 import { CLOUD_ENABLED } from './flags.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
@@ -21,6 +23,8 @@ import {
   valueOf,
   visibleOptions,
 } from './settings.ts';
+
+import { type WatermarkSpec, isEmptyMark } from './watermark/settings.ts';
 
 /** Why a file couldn't be converted, as shown on its card. */
 export type ConversionProblem =
@@ -108,6 +112,8 @@ export interface QueueItem {
   large: boolean;
   /** Several frames (GIF, WebP, PNG). */
   animated?: boolean;
+  /** Blur tool: what to hide in this file. */
+  areas?: readonly Area[];
   /** Object URL for the thumbnail, when the browser can show the format. */
   previewUrl: string | null;
   width: number | null;
@@ -132,14 +138,33 @@ export interface RejectedFile {
 
 export type ResizeSpec = NonNullable<ConvertOptions['resize']>;
 
-/** What the resize and compress tools add to every conversion (spec Phase 2). */
+/** What the tool pages add to every conversion (spec Phase 2). */
 export interface Transform {
   resize: ResizeSpec | null;
   /** Target file size in bytes (JPEG, WebP, AVIF). */
   maxBytes: number | null;
+  /** Watermark tool. */
+  watermark: WatermarkSpec | null;
+  /** Blur tool: how the areas chosen on each file are hidden. */
+  hide: HideSpec | null;
 }
 
-export const NO_TRANSFORM: Transform = { resize: null, maxBytes: null };
+export const NO_TRANSFORM: Transform = {
+  resize: null,
+  maxBytes: null,
+  watermark: null,
+  hide: null,
+};
+
+/**
+ * The tool of the page has nothing to do to this file yet: no watermark written, or no area to
+ * hide chosen. It waits, so that nobody downloads it believing it was done.
+ */
+export const isWaiting = (
+  item: Pick<QueueItem, 'areas'>,
+  { watermark, hide }: Pick<Transform, 'watermark' | 'hide'>,
+): boolean =>
+  (watermark !== null && isEmptyMark(watermark)) || (hide !== null && !item.areas?.length);
 
 export interface QueueState {
   items: QueueItem[];
@@ -173,6 +198,8 @@ export interface QueueState {
   resetOptions: (format: FormatId) => void;
   /** Changes one option of the current output format for one file, and converts it again. */
   setItemOption: (id: string, key: string, value: OptionValue) => void;
+  /** Blur tool: the areas to hide in these files, which are then converted again. */
+  setAreas: (ids: readonly string[], areas: readonly Area[]) => void;
   setMetadata: (patch: Partial<MetadataSetting>) => void;
   setAutoConvert: (on: boolean) => void;
   setRename: (pattern: string) => void;
@@ -363,6 +390,26 @@ const running = new Map<string, AbortController>();
 /** Server jobs of the files being converted in the cloud, deleted if the user cancels. */
 const cloudJobs = new Map<string, string>();
 
+/** The tool's changes to one file. Drawing a watermark is only loaded by those who use it. */
+async function editFor(
+  item: QueueItem,
+  watermark: WatermarkSpec | null,
+  hide: HideSpec | null,
+): Promise<Edit> {
+  const edit: Edit = {};
+  if (watermark) {
+    const { markFor } = await import('./watermark/mark.ts');
+    const { place, size, margin, opacity, rotation } = watermark;
+    edit.mark = {
+      // A copy: the worker keeps the one it gets.
+      picture: await createImageBitmap(await markFor(watermark)),
+      layout: { place, size, margin, opacity, rotation },
+    };
+  }
+  if (hide) edit.hide = { areas: item.areas ?? [], spec: hide };
+  return edit;
+}
+
 /** Aborts the running conversions (all, or the given ids) without touching their status. */
 function abortRunning(ids?: readonly string[]) {
   for (const [id, controller] of running) {
@@ -416,7 +463,11 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   const convertOne = async (item: QueueItem, engineModule: typeof Engine) => {
     const to = targetFor(get());
-    const { resize, maxBytes } = get().transform;
+    const { resize, maxBytes, watermark, hide } = get().transform;
+    if (isWaiting(item, get().transform)) {
+      update(item.id, { status: 'idle' });
+      return;
+    }
     const { metadata } = get();
     const options = {
       ...optionsFor(to, settingsOf(item, to, get().settings)),
@@ -425,6 +476,12 @@ export const useQueue = create<QueueState>()((set, get) => {
       ...(metadata.keep !== 'none' && METADATA_OUTPUTS.has(to) ? { metadata } : {}),
     };
     const plan = planConversion(item.format, to, options);
+    // The server would return the picture without the watermark, or with what was to be hidden.
+    const localOnly = watermark !== null || hide !== null;
+    if (plan.kind === 'cloud' && localOnly) {
+      update(item.id, { status: 'error', problem: 'unsupported' });
+      return;
+    }
     if (plan.kind === 'cloud') {
       await viaCloud(item, to, options);
       return;
@@ -442,6 +499,8 @@ export const useQueue = create<QueueState>()((set, get) => {
       ),
     }));
     try {
+      const edit = localOnly ? await editFor(item, watermark, hide) : undefined;
+      if (controller.signal.aborted) return;
       const result = await engineModule.convertLocally(
         item.file,
         item.format,
@@ -449,6 +508,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         plan.engine,
         options,
         controller.signal,
+        edit,
       );
       // Cancelled, removed, or restarted with new settings meanwhile: drop this result.
       if (controller.signal.aborted) return;
@@ -481,7 +541,7 @@ export const useQueue = create<QueueState>()((set, get) => {
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
       if (running.get(item.id) === controller) running.delete(item.id);
       // e.g. a file the local decoders refuse: our server can still read it.
-      if (code === 'NEEDS_SERVER') {
+      if (code === 'NEEDS_SERVER' && !localOnly) {
         await viaCloud(item, to, options);
         return;
       }
@@ -637,8 +697,9 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   /** Queues the files matching `pick` and makes sure the runner is going. */
   const enqueue = (pick: (item: QueueItem) => boolean) => {
+    const { transform } = get();
     const ids = get()
-      .items.filter(pick)
+      .items.filter((i) => pick(i) && !isWaiting(i, transform))
       .map((i) => i.id);
     if (ids.length === 0) return;
     set((s) => ({
@@ -763,6 +824,19 @@ export const useQueue = create<QueueState>()((set, get) => {
         conversion: { status: 'queued' },
       });
       void run();
+    },
+
+    setAreas: (ids, areas) => {
+      abortRunning(ids);
+      set((s) => ({
+        items: s.items.map((i) => {
+          if (!ids.includes(i.id)) return i;
+          revoke(outputUrl(i));
+          const conversion: Conversion = { status: areas.length > 0 ? 'queued' : 'idle' };
+          return { ...i, areas, conversion, where: null };
+        }),
+      }));
+      if (areas.length > 0) void run();
     },
 
     setMetadata: (patch) => {

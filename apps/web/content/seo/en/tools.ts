@@ -102,4 +102,76 @@ export const tools: SeoContent['tools'] = {
     ],
     updated: '2026-12-18',
   },
+  watermark: {
+    title: 'Add a Watermark to Photos — Free',
+    description:
+      'Put your text or logo on a whole batch of photos, in your browser. Choose the place, size and opacity, then download a ZIP. No upload.',
+    h1: 'Add a watermark to images',
+    answer:
+      'To watermark images, type your text or choose your logo, pick its place, then drop your photos and download them. It is free, works on whole batches and runs in your browser, with no upload.',
+    explainer: [
+      'A watermark tells people where a picture comes from. Photographers sign the proofs they send, shops mark their product photos, and artists keep their name on images that get shared without credit. It does not make copying impossible, but a discreet name in a corner travels with the picture wherever it goes.',
+      'Write a text, with a copyright sign if you like, or use a logo: a PNG or SVG with a transparent background blends in best. Then choose one of nine places, or repeat the mark over the whole image when you send samples that should not be used as they are. Width and margins are percentages of each image, so a phone photo and a large camera file end up with the same look. Lower the opacity to keep the picture readable, and turn the mark if you want it diagonal.',
+      'The preview shows the first image while you adjust. Every photo is then converted to the format you choose and can be downloaded alone or in one ZIP. Your settings and your logo are remembered in this browser for next time, and neither the photos nor the logo are ever sent anywhere. Keep your originals: a watermark becomes part of the picture.',
+    ],
+    faq: [
+      {
+        q: 'How do I put my logo on several photos at once?',
+        a: 'Choose Logo, pick your file, then drop all your photos together. Each one gets the logo at the same relative size and place, and one button downloads them all as a ZIP.',
+      },
+      {
+        q: 'What opacity should a watermark have?',
+        a: 'Between 40 and 60% suits most photos: readable, without hiding the subject. Go lower for a mark repeated over the whole image.',
+      },
+      {
+        q: 'Which logo file works best?',
+        a: 'An SVG stays sharp at any size. Otherwise, take a PNG with a transparent background, at least 1000 pixels wide.',
+      },
+      {
+        q: 'Can a watermark be removed later?',
+        a: 'Not from the downloaded file: it is drawn into the pixels. Editing software can sometimes hide a small one, so use the whole image option for samples that matter.',
+      },
+      {
+        q: 'Does it work on animated GIFs?',
+        a: 'Yes. When the output is GIF, WebP or PNG, the watermark is drawn on every frame.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
+  blur: {
+    title: 'Blur Part of an Image — Free',
+    description:
+      'Blur or pixelate faces, plates and personal details in your photos. Draw the areas, choose the strength, download. Free, with no upload.',
+    h1: 'Blur part of an image',
+    answer:
+      'To blur part of an image, add it, draw a rectangle over the face, plate or detail to hide, then download the result. It is free and runs in your browser, so the original picture never leaves your device.',
+    explainer: [
+      'A photo often shows more than you meant to share: a child in the background, a license plate, an address on a parcel, a name in a screenshot. Hiding these details takes a few seconds, and it matters that the tool doing it does not receive the picture itself. Here, everything happens on your device.',
+      'Open an image and draw as many rectangles as you need with the mouse or your finger. Move them, pull their corners, or use the keyboard: arrow keys move an area, and Shift with the arrows changes its size. Blur gives a soft look, Pixelate draws large squares, and Black box covers the area completely. The strength adapts to each area, so a small face is hidden as well as a large one. If several images have the same layout, such as screenshots, apply the same areas to all of them.',
+      "Hidden pixels are replaced in the downloaded file, and the originals stay untouched. Blurring suits faces and backgrounds. For a password, a card number or any short text, use the black box: blurred or pixelated characters can sometimes be guessed. An image without any area is not converted, so you can't download it by mistake thinking it was done. Photo details such as the location are removed as well, unless you choose to keep them.",
+    ],
+    faq: [
+      {
+        q: 'Can someone undo the blur?',
+        a: 'No tool can restore the pixels, since they are averaged before being replaced. A guess remains possible for short text, which is why the black box is safer for numbers and passwords.',
+      },
+      {
+        q: 'How do I blur a face in a photo?',
+        a: 'Add the photo, press Choose areas, draw a rectangle around the face, then press Apply. Increase the strength if the person can still be recognized.',
+      },
+      {
+        q: 'Is it better to blur or to pixelate?',
+        a: 'It is a matter of style, as both hide equally well here. Blur is more discreet, while squares show clearly that something was hidden on purpose.',
+      },
+      {
+        q: 'Are faces found automatically?',
+        a: 'No. You choose the areas yourself, so check the background for other people before you share the picture.',
+      },
+      {
+        q: 'Can I blur a moving GIF?',
+        a: 'Yes, the same rectangle is hidden on every frame. If the subject moves, draw an area large enough to cover its whole path.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
 };

@@ -190,7 +190,7 @@ function Quality({ item, format }: { item: QueueItem; format: FormatId }) {
   );
 }
 
-interface ImageUrl {
+export interface ImageUrl {
   url: string | null;
   failed: boolean;
   /** The browser can't show this file after all. */
@@ -201,7 +201,7 @@ interface ImageUrl {
  * An object URL the browser can show, revoked when it is replaced or the view closes. Formats it
  * can't show (HEIC, TIFF…) are decoded by the engine first.
  */
-function useImageUrl(blob: Blob, format: FormatId, displayable: boolean): ImageUrl {
+export function useImageUrl(blob: Blob, format: FormatId, displayable: boolean): ImageUrl {
   const [shown, setShown] = useState<{ url: string | null; failed: boolean }>({
     url: null,
     failed: false,

@@ -19,6 +19,10 @@ const CompareView = dynamic(() => import('./CompareView.tsx').then((m) => m.Comp
   ssr: false,
 });
 
+const AreaEditor = dynamic(() => import('./AreaEditor.tsx').then((m) => m.AreaEditor), {
+  ssr: false,
+});
+
 /** Above this many files the list is virtualized (section 6.2). */
 const VIRTUALIZE_ABOVE = 50;
 /** Soft warning above this many files in one batch (section 10). */
@@ -37,6 +41,12 @@ export function QueueBody() {
   const unsaved = hasUnsavedWork(items);
   const [comparing, setComparing] = useState<string | null>(null);
   const compared = items.find((i) => i.id === comparing);
+  const [editing, setEditing] = useState<string | null>(null);
+  const edited = items.find((i) => i.id === editing);
+  const closeEditor = () => {
+    setEditing(null);
+    document.getElementById(`areas-${editing}`)?.focus();
+  };
   const closeComparison = () => {
     setComparing(null);
     // Back to where it was opened; the button is gone while the file converts again.
@@ -77,17 +87,21 @@ export function QueueBody() {
         </p>
       )}
       {items.length > VIRTUALIZE_ABOVE ? (
-        <VirtualList items={items} names={names} onCompare={setComparing} />
+        <VirtualList items={items} names={names} onCompare={setComparing} onEdit={setEditing} />
       ) : (
-        <PlainList items={items} names={names} onCompare={setComparing} />
+        <PlainList items={items} names={names} onCompare={setComparing} onEdit={setEditing} />
       )}
+      {edited && <AreaEditor item={edited} onClose={closeEditor} />}
       {compared && <CompareView item={compared} onClose={closeComparison} />}
     </section>
   );
 }
 
 type ListProps = { items: QueueItem[]; names: ReadonlyMap<string, string> };
-type CardListProps = ListProps & { onCompare: (id: string) => void };
+type CardListProps = ListProps & {
+  onCompare: (id: string) => void;
+  onEdit: (id: string) => void;
+};
 
 /** Compare only the files available for download, before ZIP or PDF packaging. */
 function BatchDownloads({ items, names }: ListProps) {
@@ -274,19 +288,24 @@ function DownloadOnePdf({ items, names }: ListProps) {
   );
 }
 
-function PlainList({ items, names, onCompare }: CardListProps) {
+function PlainList({ items, names, onCompare, onEdit }: CardListProps) {
   return (
     <ul className="flex flex-col gap-2">
       {items.map((item) => (
         <li key={item.id}>
-          <FileCard item={item} downloadName={names.get(item.id) ?? null} onCompare={onCompare} />
+          <FileCard
+            item={item}
+            downloadName={names.get(item.id) ?? null}
+            onCompare={onCompare}
+            onEdit={onEdit}
+          />
         </li>
       ))}
     </ul>
   );
 }
 
-function VirtualList({ items, names, onCompare }: CardListProps) {
+function VirtualList({ items, names, onCompare, onEdit }: CardListProps) {
   const listRef = useRef<HTMLUListElement>(null);
   const [offset, setOffset] = useState(0);
 
@@ -322,7 +341,12 @@ function VirtualList({ items, names, onCompare }: CardListProps) {
             className="absolute inset-x-0 top-0"
             style={{ transform: `translateY(${row.start - virtualizer.options.scrollMargin}px)` }}
           >
-            <FileCard item={item} downloadName={names.get(item.id) ?? null} onCompare={onCompare} />
+            <FileCard
+              item={item}
+              downloadName={names.get(item.id) ?? null}
+              onCompare={onCompare}
+              onEdit={onEdit}
+            />
           </li>
         );
       })}

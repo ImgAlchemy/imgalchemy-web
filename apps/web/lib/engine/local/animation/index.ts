@@ -47,6 +47,7 @@ async function* prepare(
   { speed, step }: Timing,
   resize: ConvertOptions['resize'],
   maxPixels: number,
+  edit?: (img: Pixels) => Pixels,
 ): AsyncGenerator<Frame> {
   const { delays } = animation;
   let waiting: Frame | null = null;
@@ -57,7 +58,8 @@ async function* prepare(
     // A dropped frame leaves its time to the one before.
     const time = delays.slice(at, at + step).reduce((sum, d) => sum + d, 0);
     const delay = Math.max(20, time / speed);
-    const img = resizePixels(picture, resize, maxPixels);
+    const resized = resizePixels(picture, resize, maxPixels);
+    const img = edit ? edit(resized) : resized;
     if (waiting && !changedRect(waiting, img)) {
       waiting.delay += delay;
       continue;
@@ -120,6 +122,8 @@ export async function encodeAnimation(
   maxPixels: number,
   /** Size of the GIF being written again, when it is one. */
   sourceBytes = Infinity,
+  /** Watermark and blur tools: applied to every frame. */
+  edit?: (img: Pixels) => Pixels,
 ): Promise<AnimatedOutput> {
   const count = animation.delays.length;
   const total = animation.width * animation.height * count;
@@ -137,7 +141,7 @@ export async function encodeAnimation(
     async function* () {
       written = 0;
       const timing = { speed, step: step * extraStep };
-      for await (const frame of prepare(animation, timing, options.resize, maxPixels)) {
+      for await (const frame of prepare(animation, timing, options.resize, maxPixels, edit)) {
         written++;
         size = { width: frame.width, height: frame.height };
         yield frame;

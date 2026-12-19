@@ -5,16 +5,23 @@ import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useState } from 'react';
 
+import { DEFAULT_HIDE } from '@/lib/areas.ts';
 import { planResize } from '@/lib/engine/local/resize.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
+import { DEFAULT_WATERMARK } from '@/lib/watermark/settings.ts';
 
 /** Loaded on its own page only. */
 const OptimizeGifControls = dynamic(() =>
   import('./OptimizeGifControls.tsx').then((m) => m.OptimizeGifControls),
 );
 
-export type Tool = 'resize' | 'compress' | 'optimize-gif';
+const WatermarkControls = dynamic(() =>
+  import('./WatermarkControls.tsx').then((m) => m.WatermarkControls),
+);
+const BlurControls = dynamic(() => import('./BlurControls.tsx').then((m) => m.BlurControls));
+
+export type Tool = 'resize' | 'compress' | 'optimize-gif' | 'watermark' | 'blur';
 
 /** Resize presets (spec Phase 2): social formats, screens and the usual shop photo. */
 export const RESIZE_PRESETS = [
@@ -91,8 +98,16 @@ const chipOff =
 export function ToolControls({ tool }: { tool: Tool }) {
   const setTransform = useQueue((s) => s.setTransform);
   // Leaving the page: the converter elsewhere converts without resizing or size target.
-  useEffect(() => () => setTransform(NO_TRANSFORM), [setTransform]);
+  useEffect(() => {
+    // From the start, before the settings are loaded: no file is converted untouched meanwhile.
+    const { watermark, hide } = useQueue.getState().transform;
+    if (tool === 'watermark' && !watermark) setTransform({ watermark: DEFAULT_WATERMARK });
+    if (tool === 'blur' && !hide) setTransform({ hide: DEFAULT_HIDE });
+    return () => setTransform(NO_TRANSFORM);
+  }, [setTransform, tool]);
   if (tool === 'optimize-gif') return <OptimizeGifControls />;
+  if (tool === 'watermark') return <WatermarkControls />;
+  if (tool === 'blur') return <BlurControls />;
   return tool === 'resize' ? <ResizeControls /> : <CompressControls />;
 }
 

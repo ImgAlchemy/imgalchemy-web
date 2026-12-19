@@ -57,6 +57,12 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
         <Link className={pillClass} href="/upscale">
           {t('studio.up')}
         </Link>
+        <Link className={pillClass} href="/watermark">
+          {t('header.nav.watermark')}
+        </Link>
+        <Link className={pillClass} href="/blur">
+          {t('header.nav.blur')}
+        </Link>
       </div>
       {popular.length > 0 && (
         // Below the tool (spec §3 rule 12): links to the pair pages, crawlable without JavaScript.
