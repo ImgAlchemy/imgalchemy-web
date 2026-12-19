@@ -1,7 +1,10 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { DEFAULT_HIDE } from './areas.ts';
+import type { Edit } from './engine/types.ts';
 import {
+  NO_TRANSFORM,
   defaultTarget,
   downloadNames,
   cloudProblem,
@@ -9,6 +12,7 @@ import {
   parseStoredSettings,
   useQueue,
 } from './store.ts';
+import { DEFAULT_WATERMARK } from './watermark/settings.ts';
 
 /** The cloud flag (lib/flags.ts), switched per test: on by default to test the cloud path. */
 const flags = vi.hoisted(() => ({ cloud: true }));
@@ -23,6 +27,7 @@ interface Call {
   to: FormatId;
   options: ConvertOptions;
   signal: AbortSignal;
+  edit?: Edit;
   finish: (pages?: number) => void;
 }
 const calls: Call[] = [];
@@ -62,6 +67,7 @@ vi.mock('./engine/convert.ts', () => ({
     _engine: string,
     options: ConvertOptions,
     signal: AbortSignal,
+    edit?: Edit,
   ) =>
     new Promise((resolve, reject) => {
       signal.addEventListener('abort', () => reject(new DOMException('stop', 'AbortError')));
@@ -69,6 +75,7 @@ vi.mock('./engine/convert.ts', () => ({
         to,
         options,
         signal,
+        edit,
         finish: (pages?: number) =>
           resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1, pages }),
       });
@@ -80,7 +87,14 @@ const TIFF = Uint8Array.from([0x49, 0x49, 0x2a, 0, 8, 0, 0, 0]);
 
 beforeEach(() => {
   useQueue.getState().clear();
-  useQueue.setState({ target: 'webp', settings: {}, autoConvert: true, cloudConsent: 'ask' });
+  useQueue.setState({
+    target: 'webp',
+    transform: NO_TRANSFORM,
+    settings: {},
+    metadata: { keep: 'none', location: false },
+    autoConvert: true,
+    cloudConsent: 'ask',
+  });
   calls.length = 0;
   for (const fn of Object.values(cloud)) fn.mockReset();
   cloud.upload.mockImplementation(async (_f, _to, _o, onProgress: (n: number) => void) => {
@@ -296,7 +310,7 @@ describe('conversion runner', () => {
   });
 
   it('asks before sending formats without a local codec to the cloud', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
     expect(useQueue.getState().items[0]).toMatchObject({
@@ -329,7 +343,8 @@ describe('conversion runner', () => {
   });
 });
 
-const PSD = Uint8Array.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0]);
+/** No signature: known by its extension and length. */
+const TGA = new Uint8Array(18);
 
 describe('v1, cloud off', () => {
   beforeEach(() => {
@@ -340,18 +355,18 @@ describe('v1, cloud off', () => {
   });
 
   it('marks server-only conversions as coming soon, never asks, never uploads', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
-    const [psd] = useQueue.getState().items;
-    expect(psd?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
+    const [tga] = useQueue.getState().items;
+    expect(tga?.conversion).toEqual({ status: 'error', problem: 'soon', to: 'webp' });
     expect(useQueue.getState().cloudConsent).toBe('ask');
     expect(cloud.upload).not.toHaveBeenCalled();
     expect(calls).toHaveLength(0);
   });
 
   it('Convert does not retry them: nothing can fix them in this version', async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
     useQueue.getState().convertAll();
@@ -362,14 +377,14 @@ describe('v1, cloud off', () => {
 });
 
 describe('cloud path', () => {
-  const addPsd = async () => {
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+  const addTga = async () => {
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await idle();
   };
 
   it('converts on the server once the user continues, with progress, into the same queue', async () => {
-    await addPsd();
+    await addTga();
     const seen: unknown[] = [];
     const stop = useQueue.subscribe((s) => seen.push(s.items[0]?.conversion));
     useQueue.getState().setCloudConsent('granted');
@@ -389,10 +404,10 @@ describe('cloud path', () => {
   });
 
   it('skips the files when the user says no, and remembers it for the next ones', async () => {
-    await addPsd();
+    await addTga();
     useQueue.getState().setCloudConsent('denied');
     expect(statuses()).toEqual(['skipped']);
-    await addPsd();
+    await addTga();
     expect(statuses()).toEqual(['skipped', 'skipped']);
     expect(cloud.upload).not.toHaveBeenCalled();
   });
@@ -402,7 +417,7 @@ describe('cloud path', () => {
     cloud.upload.mockRejectedValueOnce(
       Object.assign(new Error('big'), { code: 'FILE_TOO_LARGE', details: { limit: 52428800 } }),
     );
-    await addPsd();
+    await addTga();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
       problem: 'cloudTooLarge',
@@ -424,7 +439,7 @@ describe('cloud path', () => {
       progress: 0,
       error: { code: 'CORRUPT_FILE', message: 'x' },
     });
-    await addPsd();
+    await addTga();
     expect(useQueue.getState().items[0]?.conversion).toEqual({
       status: 'error',
       problem: 'corrupt',
@@ -433,7 +448,7 @@ describe('cloud path', () => {
 
   it('deletes a result from the server on request', async () => {
     useQueue.setState({ cloudConsent: 'granted' });
-    await addPsd();
+    await addTga();
     const [item] = useQueue.getState().items;
     if (!item) throw new Error('item missing');
     await useQueue.getState().deleteFromServer(item.id);
@@ -447,7 +462,7 @@ describe('cloud path', () => {
       (_id, signal: AbortSignal) =>
         new Promise((_, reject) => signal.addEventListener('abort', () => reject(new Error('x')))),
     );
-    await useQueue.getState().addFiles([new File([PSD], 'layers.psd')]);
+    await useQueue.getState().addFiles([new File([TGA], 'layers.tga')]);
     useQueue.getState().convertNew();
     await vi.waitFor(() => expect(cloud.follow).toHaveBeenCalled());
     useQueue.getState().cancel();
@@ -518,6 +533,12 @@ describe('downloads', () => {
       'photo-1.webp',
       'Photo-2.webp',
     ]);
+    // A preview stops after successful outputs, even if an earlier input is still pending.
+    expect([...downloadNames(items, '{name}.{ext}', 2).values()]).toEqual([
+      'photo.webp',
+      'photo-1.webp',
+    ]);
+    expect([...downloadNames(items, 'img-{n}', 2).values()]).toEqual(['img-1.webp', 'img-3.webp']);
     // {n} is the position in the whole list (the TIFF is 2nd).
     expect([...downloadNames(items, 'img-{n}').values()]).toEqual([
       'img-1.webp',
@@ -565,20 +586,175 @@ describe('downloads', () => {
   });
 });
 
+describe('settings of one file', () => {
+  it('converts that file again, alone, with its own quality', async () => {
+    await addPngs(2);
+    useQueue.getState().convertNew();
+    await settle();
+    for (const call of calls) call.finish();
+    await idle();
+    const [first] = useQueue.getState().items;
+    if (!first) throw new Error('item missing');
+
+    useQueue.getState().setItemOption(first.id, 'quality', 30);
+    expect(statuses()).toEqual(['queued', 'done']);
+    await settle();
+    expect(calls).toHaveLength(3);
+    expect(calls[2]?.options.quality).toBe(30);
+    // Another change while it runs replaces it.
+    useQueue.getState().setItemOption(first.id, 'quality', 40);
+    expect(calls[2]?.signal.aborted).toBe(true);
+    await vi.waitFor(() => expect(calls).toHaveLength(4));
+    expect(calls[3]?.options.quality).toBe(40);
+    calls[3]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done', 'done']);
+    expect(useQueue.getState().settings).toEqual({});
+  });
+
+  it('gives way to a later choice for every file', async () => {
+    await addPngs(1);
+    const id = useQueue.getState().items[0]?.id ?? '';
+    useQueue.getState().setItemOption(id, 'quality', 30);
+    useQueue.getState().setItemOption(id, 'nope', 1);
+    expect(useQueue.getState().items[0]?.overrides).toEqual({ webp: { quality: 30 } });
+    useQueue.getState().setOption('webp', 'quality', 70);
+    expect(useQueue.getState().items[0]?.overrides).toEqual({ webp: {} });
+  });
+});
+
+describe('metadata to keep', () => {
+  const png = () => new File([PNG], 'photo.png', { type: 'image/png' });
+
+  it('asks for nothing by default, then for what was chosen', async () => {
+    await useQueue.getState().addFiles([png()]);
+    useQueue.getState().convertNew();
+    await settle();
+    expect(calls[0]?.options).not.toHaveProperty('metadata');
+    calls[0]?.finish();
+    await idle();
+
+    useQueue.getState().setMetadata({ keep: 'all' });
+    expect(useQueue.getState().items[0]?.conversion.status).not.toBe('done');
+    useQueue.getState().convertNew();
+    await settle();
+    expect(calls[1]?.options.metadata).toEqual({ keep: 'all', location: false });
+  });
+
+  it('forgets the location choice as soon as "everything" is left', () => {
+    const { setMetadata } = useQueue.getState();
+    setMetadata({ location: true });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'none', location: false });
+    setMetadata({ keep: 'all', location: true });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'all', location: true });
+    setMetadata({ keep: 'date' });
+    setMetadata({ keep: 'all' });
+    expect(useQueue.getState().metadata).toEqual({ keep: 'all', location: false });
+  });
+
+  it('does not ask for it, or redo the results, when the format cannot hold any', async () => {
+    useQueue.setState({ target: 'bmp' });
+    await useQueue.getState().addFiles([png()]);
+    useQueue.getState().convertNew();
+    await settle();
+    calls[0]?.finish();
+    await idle();
+    useQueue.getState().setMetadata({ keep: 'all' });
+    expect(useQueue.getState().items[0]?.conversion.status).toBe('done');
+    expect(calls[0]?.options).not.toHaveProperty('metadata');
+  });
+
+  it('reads the stored choice, never a location without "everything"', () => {
+    const stored = (metadata: unknown) =>
+      parseStoredSettings(JSON.stringify({ metadata })).metadata;
+    expect(stored({ keep: 'all', location: true })).toEqual({ keep: 'all', location: true });
+    expect(stored({ keep: 'date', location: true })).toEqual({ keep: 'date', location: false });
+    expect(stored({ keep: 'gps', location: true })).toEqual({ keep: 'none', location: false });
+    expect(stored('all')).toEqual({ keep: 'none', location: false });
+  });
+});
+
 describe('stored settings', () => {
   it('reads valid settings and the auto-convert choice', () => {
     expect(
       parseStoredSettings(
         JSON.stringify({ formats: { jpg: { quality: 60, x: 1 } }, autoConvert: false }),
       ),
-    ).toEqual({ settings: { jpg: { quality: 60 } }, autoConvert: false, rename: '{name}.{ext}' });
+    ).toEqual({
+      settings: { jpg: { quality: 60 } },
+      autoConvert: false,
+      rename: '{name}.{ext}',
+      metadata: { keep: 'none', location: false },
+    });
     expect(parseStoredSettings(JSON.stringify({ rename: 'img-{n}' })).rename).toBe('img-{n}');
   });
 
   it('falls back to the defaults on missing or broken data', () => {
-    const defaults = { settings: {}, autoConvert: true, rename: '{name}.{ext}' };
+    const defaults = {
+      settings: {},
+      autoConvert: true,
+      rename: '{name}.{ext}',
+      metadata: { keep: 'none', location: false },
+    };
     expect(parseStoredSettings(null)).toEqual(defaults);
     expect(parseStoredSettings('{not json')).toEqual(defaults);
     expect(parseStoredSettings('42')).toEqual(defaults);
+  });
+});
+
+describe('watermark and blur tools', () => {
+  const AREA = { x: 0.1, y: 0.1, width: 0.5, height: 0.5 };
+  const add = (...names: string[]) =>
+    useQueue.getState().addFiles(names.map((name) => new File([PNG], name)));
+
+  it('never converts a file before there is something to hide in it', async () => {
+    useQueue.getState().setTransform({ hide: DEFAULT_HIDE });
+    await add('a.png', 'b.png');
+    useQueue.getState().convertNew();
+    useQueue.getState().convertAll();
+    expect(statuses()).toEqual(['idle', 'idle']);
+
+    const [a, b] = useQueue.getState().items;
+    useQueue.getState().setAreas([a?.id ?? ''], [AREA]);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    expect(calls[0]?.edit).toEqual({ hide: { areas: [AREA], spec: DEFAULT_HIDE } });
+    calls[0]?.finish();
+    await idle();
+    expect(statuses()).toEqual(['done', 'idle']);
+
+    // Without areas again, the hidden version goes away with them.
+    useQueue.getState().setAreas([a?.id ?? '', b?.id ?? ''], []);
+    expect(statuses()).toEqual(['idle', 'idle']);
+  });
+
+  it('waits again when the watermark is emptied while converting', async () => {
+    useQueue.setState({
+      transform: { ...NO_TRANSFORM, hide: DEFAULT_HIDE },
+    });
+    await add('a.png');
+    const id = useQueue.getState().items[0]?.id ?? '';
+    useQueue.getState().setAreas([id], [AREA]);
+    await vi.waitFor(() => expect(calls).toHaveLength(1));
+    useQueue.getState().setTransform({ watermark: DEFAULT_WATERMARK });
+    await idle();
+    expect(calls[0]?.signal.aborted).toBe(true);
+    expect(calls).toHaveLength(1);
+    expect(statuses()).toEqual(['idle']);
+  });
+
+  it('never sends a picture to the server, which would ignore the tool', async () => {
+    useQueue.setState({
+      target: 'jxl',
+      cloudConsent: 'granted',
+      transform: { ...NO_TRANSFORM, hide: DEFAULT_HIDE },
+    });
+    await add('a.png');
+    useQueue.getState().setAreas([useQueue.getState().items[0]?.id ?? ''], [AREA]);
+    await idle();
+    expect(cloud.upload).not.toHaveBeenCalled();
+    expect(useQueue.getState().items[0]?.conversion).toEqual({
+      status: 'error',
+      problem: 'unsupported',
+    });
   });
 });

@@ -1,12 +1,27 @@
 'use client';
 
+import { ArrowLeftRight } from 'lucide-react';
+import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
-import { useEffect, useId } from 'react';
+import { useEffect, useId, useState } from 'react';
 
-import { formatBytes } from '@/lib/format.ts';
+import { DEFAULT_HIDE } from '@/lib/areas.ts';
+import { planResize } from '@/lib/engine/local/resize.ts';
+import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
+import { DEFAULT_WATERMARK } from '@/lib/watermark/settings.ts';
 
-export type Tool = 'resize' | 'compress';
+/** Loaded on its own page only. */
+const OptimizeGifControls = dynamic(() =>
+  import('./OptimizeGifControls.tsx').then((m) => m.OptimizeGifControls),
+);
+
+const WatermarkControls = dynamic(() =>
+  import('./WatermarkControls.tsx').then((m) => m.WatermarkControls),
+);
+const BlurControls = dynamic(() => import('./BlurControls.tsx').then((m) => m.BlurControls));
+
+export type Tool = 'resize' | 'compress' | 'optimize-gif' | 'watermark' | 'blur';
 
 /** Resize presets (spec Phase 2): social formats, screens and the usual shop photo. */
 export const RESIZE_PRESETS = [
@@ -27,11 +42,13 @@ const DEFAULT_RESIZE: ResizeSpec = {
   withoutEnlargement: true,
 };
 const DEFAULT_KB = 200;
+const MAX_KB = 100_000;
 const RESIZE_KEY = 'imgalchemy:resize';
 const COMPRESS_KEY = 'imgalchemy:compressKb';
 
 const FITS = ['inside', 'cover', 'fill'] as const;
-const LOSSY = new Set(['jpg', 'webp', 'avif']);
+/** Formats a target size works with: quality goes down, or the number of colors (GIF). */
+const SIZED = new Set(['jpg', 'webp', 'avif', 'gif']);
 
 function readJson<T>(key: string): T | null {
   try {
@@ -81,7 +98,16 @@ const chipOff =
 export function ToolControls({ tool }: { tool: Tool }) {
   const setTransform = useQueue((s) => s.setTransform);
   // Leaving the page: the converter elsewhere converts without resizing or size target.
-  useEffect(() => () => setTransform(NO_TRANSFORM), [setTransform]);
+  useEffect(() => {
+    // From the start, before the settings are loaded: no file is converted untouched meanwhile.
+    const { watermark, hide } = useQueue.getState().transform;
+    if (tool === 'watermark' && !watermark) setTransform({ watermark: DEFAULT_WATERMARK });
+    if (tool === 'blur' && !hide) setTransform({ hide: DEFAULT_HIDE });
+    return () => setTransform(NO_TRANSFORM);
+  }, [setTransform, tool]);
+  if (tool === 'optimize-gif') return <OptimizeGifControls />;
+  if (tool === 'watermark') return <WatermarkControls />;
+  if (tool === 'blur') return <BlurControls />;
   return tool === 'resize' ? <ResizeControls /> : <CompressControls />;
 }
 
@@ -102,6 +128,15 @@ function ResizeControls() {
     if (clean) writeJson(RESIZE_KEY, clean);
   };
 
+  const locale = useLocale();
+  const first = useQueue((s) => s.items[0]);
+  const dimensions =
+    first?.width && first.height
+      ? (planResize(first.width, first.height, spec) ?? {
+          width: first.width,
+          height: first.height,
+        })
+      : null;
   const preset = RESIZE_PRESETS.find(
     (p) => p.width === spec.width && p.height === spec.height && p.fit === spec.fit,
   );
@@ -130,9 +165,12 @@ function ResizeControls() {
           </button>
         ))}
       </div>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-end gap-2 sm:grid-cols-[1fr_auto_1fr_1.5fr]">
         {(['width', 'height'] as const).map((key) => (
-          <div key={key} className="flex flex-col gap-1">
+          <div
+            key={key}
+            className={`flex min-w-0 flex-col gap-1 ${key === 'height' ? 'col-start-3 row-start-1' : ''}`}
+          >
             <label htmlFor={`${id}-${key}`} className="text-sm font-medium">
               {key === 'width' ? t('tools.resize.width') : t('tools.resize.height')}
             </label>
@@ -145,11 +183,27 @@ function ResizeControls() {
               value={spec[key] ?? ''}
               placeholder={t('tools.resize.auto')}
               onChange={(e) => side(key, e.target.value)}
-              className={`${fieldClass} w-32 tabular-nums`}
+              className={`${fieldClass} w-full min-w-0 px-2 tabular-nums`}
             />
           </div>
         ))}
-        <div className="flex flex-col gap-1">
+        <button
+          type="button"
+          className="col-start-2 row-start-1 grid size-11 place-items-center rounded-lg border border-zinc-300 hover:bg-violet-100 dark:border-zinc-600 dark:hover:bg-violet-950"
+          aria-label={t('tools.resize.swap')}
+          title={t('tools.resize.swap')}
+          onClick={() => {
+            const { width, height, ...rest } = spec;
+            apply({
+              ...rest,
+              ...(height ? { width: height } : {}),
+              ...(width ? { height: width } : {}),
+            });
+          }}
+        >
+          <ArrowLeftRight aria-hidden="true" className="size-4" />
+        </button>
+        <div className="col-span-full flex min-w-0 flex-col gap-1 sm:col-span-1 sm:col-start-4 sm:row-start-1">
           <label htmlFor={`${id}-fit`} className="text-sm font-medium">
             {t('tools.resize.fit')}
           </label>
@@ -167,6 +221,12 @@ function ResizeControls() {
           </select>
         </div>
       </div>
+      {dimensions && (
+        <p className="text-sm font-medium" aria-live="polite">
+          {t('tools.resize.preview')}{' '}
+          <bdi dir="ltr">{formatDimensions(dimensions.width, dimensions.height, locale)} px</bdi>
+        </p>
+      )}
       <label className="flex min-h-11 items-center gap-2 text-sm">
         <input
           type="checkbox"
@@ -188,19 +248,23 @@ function CompressControls() {
   const setTransform = useQueue((s) => s.setTransform);
   const target = useQueue(targetFor);
   const maxBytes = useQueue((s) => s.transform.maxBytes);
+  // Keep incomplete edits out of the conversion queue and local storage.
+  const [draft, setDraft] = useState<string | null>(null);
   const kb = maxBytes ? Math.round(maxBytes / 1000) : DEFAULT_KB;
 
   useEffect(() => {
     const stored = readJson<number>(COMPRESS_KEY);
-    const value = typeof stored === 'number' && stored >= 1 ? Math.round(stored) : DEFAULT_KB;
+    const value =
+      typeof stored === 'number' && Number.isInteger(stored) && stored >= 1 && stored <= MAX_KB
+        ? stored
+        : DEFAULT_KB;
     setTransform({ maxBytes: value * 1000 });
   }, [setTransform]);
 
   const apply = (value: number) => {
-    if (!Number.isFinite(value) || value < 1) return;
-    const clean = Math.min(100_000, Math.round(value));
-    setTransform({ maxBytes: clean * 1000 });
-    writeJson(COMPRESS_KEY, clean);
+    setDraft(null);
+    setTransform({ maxBytes: value * 1000 });
+    writeJson(COMPRESS_KEY, value);
   };
 
   return (
@@ -227,15 +291,30 @@ function CompressControls() {
             type="number"
             inputMode="numeric"
             min={1}
-            max={100000}
-            value={kb}
-            onChange={(e) => apply(Number(e.target.value))}
+            max={MAX_KB}
+            required
+            value={draft ?? kb}
+            aria-invalid={draft !== null}
+            aria-describedby={draft !== null ? `${id}-error` : undefined}
+            onChange={({ currentTarget }) => {
+              if (currentTarget.validity.valid) apply(currentTarget.valueAsNumber);
+              else setDraft(currentTarget.value);
+            }}
+            onBlur={() => setDraft(null)}
+            onKeyDown={(event) => {
+              if (event.key === 'Escape' || event.key === 'Enter') setDraft(null);
+            }}
             className={`${fieldClass} w-28 tabular-nums`}
           />
         </div>
       </div>
+      {draft !== null && (
+        <p id={`${id}-error`} role="status" className="text-sm text-amber-900 dark:text-amber-200">
+          {t('tools.compress.invalid', { max: MAX_KB, current: formatBytes(kb * 1000, locale) })}
+        </p>
+      )}
       <p className="text-xs text-zinc-600 dark:text-zinc-400">
-        {LOSSY.has(target) ? t('tools.compress.hint') : t('tools.compress.notLossy')}
+        {SIZED.has(target) ? t('tools.compress.hint') : t('tools.compress.notLossy')}
       </p>
     </fieldset>
   );

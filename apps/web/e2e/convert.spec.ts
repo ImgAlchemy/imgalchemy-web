@@ -1,6 +1,11 @@
+import { readFile } from 'node:fs/promises';
+
 import { type Page, expect, test } from '@playwright/test';
 
+import { formatBytes } from '../lib/format.ts';
+
 import { CLOUD } from './flags.ts';
+import { readZip } from './zip.ts';
 
 /**
  * PNGs with noisy content (so encoders have real work), encoded by the browser itself and kept
@@ -136,7 +141,7 @@ for (const [target, label, count] of [
     await expect(page.getByRole('heading', { name: `${count} files` })).toBeVisible();
     await expect(page.getByLabel('Convert to')).toHaveValue(target);
     // Section 3, rule 4: no Convert click needed.
-    await expect(page.getByRole('button', { name: 'All converted' })).toBeVisible({
+    await expect(page.getByRole('status').filter({ hasText: 'All converted' })).toBeVisible({
       timeout: 120_000,
     });
     const maxGap = await stopJankProbe(page);
@@ -236,15 +241,15 @@ test('the settings panel works with the keyboard', async ({ page }) => {
   await expect(button).toHaveAttribute('aria-expanded', 'false');
 });
 
-const PSD_FILE = {
-  name: 'layers.psd',
-  mimeType: 'image/vnd.adobe.photoshop',
-  buffer: Buffer.from([0x38, 0x42, 0x50, 0x53, 0, 1, 0, 0, 0, 0, 0, 0]),
+const TGA_FILE = {
+  name: 'layers.tga',
+  mimeType: 'image/x-tga',
+  buffer: Buffer.alloc(18),
 };
 
 test('asks before sending formats without a local codec to the secure server', async ({ page }) => {
   test.skip(!CLOUD, 'cloud path off');
-  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
+  await page.getByTestId('file-input').setInputFiles(TGA_FILE);
   await expect(page.getByText('Needs our secure server: waiting for your OK')).toBeVisible();
 });
 
@@ -254,8 +259,9 @@ test('v1: formats that need the server are coming soon, and nothing is sent', as
   page.on('request', (r) => {
     if (r.url().includes(':4000')) toApi.push(r.url());
   });
-  await page.getByTestId('file-input').setInputFiles(PSD_FILE);
-  await expect(page.getByText('Converting PSD to WebP is coming soon.')).toBeVisible();
+  await page.getByTestId('file-input').setInputFiles(TGA_FILE);
+  await expect(page.getByText('Converting TGA to WebP is coming soon.')).toBeVisible();
+  await expect(page.getByText('All converted')).toHaveCount(0);
   await expect(page.getByRole('region', { name: /secure server/ })).toHaveCount(0);
   await expect(page.getByRole('button', { name: /^Convert/ })).toHaveCount(0);
   await expect(page.getByRole('option', { name: 'JPEG XL (coming soon)' })).toBeDisabled();
@@ -271,4 +277,31 @@ test('reports a damaged file', async ({ page }) => {
     buffer: png.buffer.subarray(0, 60),
   });
   await expect(page.getByText("This file seems damaged and couldn't be read.")).toBeVisible();
+});
+
+test('batch downloads count only successful files and update after removal', async ({ page }) => {
+  const files = await makePngs(page, 2, 64, 64);
+  const first = files[0];
+  if (!first) throw new Error('no fixture');
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([
+      ...files,
+      { ...first, name: 'broken.png', buffer: first.buffer.subarray(0, 60) },
+    ]);
+  const group = page.getByRole('group', { name: 'Batch results' });
+  await expect(group).toContainText('2 of 3 converted');
+  await expect(group.getByRole('button', { name: 'Download 2 files (ZIP)' })).toBeVisible();
+  const bytes = files.reduce((total, file) => total + file.buffer.length, 0);
+  await expect(group).toContainText('Original ' + formatBytes(bytes, 'en'));
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    group.getByRole('button', { name: 'Download 2 files (ZIP)' }).click(),
+  ]);
+  const entries = readZip(await readFile(await download.path()));
+  expect(entries.map((entry) => entry.name)).toEqual(['photo-1.webp', 'photo-2.webp']);
+  await page.getByRole('button', { name: 'Remove broken.png' }).click();
+  await expect(group.getByRole('button', { name: 'Download all (ZIP)' })).toBeVisible();
+  await page.getByRole('button', { name: 'Remove ' + first.name }).click();
+  await expect(group).toHaveCount(0);
 });

@@ -41,3 +41,5 @@ next-env.d.ts
 # Local working notes
 PROJECT_PROMPT.md
 AGENTS.md
+/apps/web/public/inference/
+/apps/web/public/pdfjs/

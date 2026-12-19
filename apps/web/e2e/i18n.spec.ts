@@ -121,3 +121,57 @@ test.describe('on a small phone', () => {
     });
   }
 });
+
+test.describe('compact navigation', () => {
+  test.use({ viewport: { width: 320, height: 640 } });
+
+  for (const { code } of LOCALES) {
+    test(`open menus fit a 320px viewport in ${code}`, async ({ page }) => {
+      await page.goto(code === 'en' ? '/' : '/' + code);
+      const header = page.getByRole('banner');
+      const tools = header.locator('nav summary');
+      await tools.click();
+      await expect(header.locator('nav ul')).toBeInViewport({ ratio: 1 });
+      await header.locator('summary').last().click();
+      await expect(header.locator('nav ul')).toBeHidden();
+      await expect(header.locator('ul:visible')).toBeInViewport({ ratio: 1 });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+    });
+  }
+
+  test('Tools closes on Escape, tabbing away, outside clicks and navigation', async ({ page }) => {
+    await page.goto('/');
+    const header = page.getByRole('banner');
+    const tools = header.locator('nav summary');
+    const links = header.locator('nav ul');
+    await tools.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(links.getByRole('link').first()).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(links).toBeHidden();
+    await expect(tools).toBeFocused();
+    await tools.press('Enter');
+    await links.getByRole('link').last().press('Tab');
+    await expect(header.getByRole('link', { name: 'Formats' })).toBeFocused();
+    await expect(links).toBeHidden();
+    await tools.click();
+    await page.getByRole('main').click({ position: { x: 8, y: 12 } });
+    await expect(links).toBeHidden();
+    await tools.click();
+    await links.getByRole('link', { name: 'Resize images' }).click();
+    await expect(page).toHaveURL(/\/resize$/);
+    await expect(links).toBeHidden();
+  });
+});
+
+test.describe('native navigation without JavaScript', () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 320, height: 640 } });
+
+  test('Tools links still navigate to the selected tool', async ({ page }) => {
+    await page.goto('/');
+    const nav = page.locator('header nav');
+    await nav.locator('summary').click();
+    await nav.getByRole('link', { name: 'Resize images' }).click();
+    await expect(page).toHaveURL(/\/resize$/);
+  });
+});

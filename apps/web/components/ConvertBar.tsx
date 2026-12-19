@@ -9,7 +9,7 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { LOCAL_ENCODABLE, LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { type SummaryPart, summaryParts } from '@/lib/settings.ts';
-import { COMING_SOON, targetFor, useQueue } from '@/lib/store.ts';
+import { COMING_SOON, isWaiting, targetFor, useQueue } from '@/lib/store.ts';
 
 /** The panel is only downloaded when opened: it isn't part of the landing page budget. */
 const SettingsPanel = dynamic(() => import('./SettingsPanel.tsx').then((m) => m.SettingsPanel), {
@@ -35,8 +35,10 @@ export function ConvertBar() {
   const [settingsOpen, setSettingsOpen] = useState(false);
 
   const items = useQueue((s) => s.items);
+  const transform = useQueue((s) => s.transform);
   const target = useQueue(targetFor);
   const values = useQueue((s) => s.settings[targetFor(s)]);
+  const metadata = useQueue((s) => s.metadata);
   const autoConvert = useQueue((s) => s.autoConvert);
   const converting = useQueue((s) => s.converting);
   const setTarget = useQueue((s) => s.setTarget);
@@ -44,11 +46,13 @@ export function ConvertBar() {
   const convertNew = useQueue((s) => s.convertNew);
   const cancel = useQueue((s) => s.cancel);
 
-  const count = (status: string) => items.filter((i) => i.conversion.status === status).length;
+  // A file the tool has nothing to do to yet isn't ready to be converted.
+  const ready = items.filter((i) => !isWaiting(i, transform));
+  const count = (status: string) => ready.filter((i) => i.conversion.status === status).length;
   const idle = count('idle');
   // Files whose conversion isn't available yet don't count: no button can fix them.
   const stopped =
-    items.filter(
+    ready.filter(
       (i) => i.conversion.status === 'error' && !COMING_SOON.includes(i.conversion.problem),
     ).length + count('cancelled');
   const done = count('done');
@@ -107,7 +111,7 @@ export function ConvertBar() {
               onClick={cancel}
               className="flex min-h-11 items-center gap-2 rounded-lg border border-zinc-300 px-4 text-sm font-semibold hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:hover:bg-zinc-800"
             >
-              <LoaderCircle className="size-4 animate-spin" aria-hidden="true" />
+              <LoaderCircle className="size-4 motion-safe:animate-spin" aria-hidden="true" />
               {t('convert.cancel')}
             </button>
           ) : todo > 0 && (!autoConvert || stopped > 0) ? (
@@ -119,14 +123,13 @@ export function ConvertBar() {
               {t('convert.button', { count: todo })}
               <ArrowRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />
             </button>
-          ) : todo === 0 ? (
-            <button
-              type="button"
-              disabled
-              className="flex min-h-11 cursor-not-allowed items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-white opacity-60"
+          ) : items.length === 1 && done === 1 ? (
+            <p
+              role="status"
+              className="text-sm font-semibold text-emerald-800 dark:text-emerald-300"
             >
               {t('convert.allDone')}
-            </button>
+            </p>
           ) : null}
         </div>
       </div>
@@ -151,7 +154,7 @@ export function ConvertBar() {
         <SlidersHorizontal className="size-4 shrink-0" aria-hidden="true" />
         <span className="font-medium">{t('convert.settings')}</span>
         <span className="min-w-0 flex-1 truncate text-zinc-600 dark:text-zinc-400">
-          <Summary format={target} parts={summaryParts(target, values)} />
+          <Summary format={target} parts={summaryParts(target, values, metadata)} />
         </span>
         <ChevronDown
           className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${settingsOpen ? 'rotate-180' : ''}`}
@@ -181,6 +184,12 @@ function Summary({ format, parts }: { format: FormatId; parts: SummaryPart[] }) 
         return t('settings.summary.background', { color: part.color });
       case 'noMetadata':
         return t('settings.summary.noMetadata');
+      case 'keepDate':
+        return t('settings.summary.keepDate');
+      case 'keepAll':
+        return t('settings.summary.keepAll');
+      case 'keepLocation':
+        return t('settings.summary.keepLocation');
     }
   });
   return (

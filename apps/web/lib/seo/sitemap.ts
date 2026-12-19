@@ -3,7 +3,7 @@ import { DEFAULT_LOCALE, LOCALE_CODES, type Locale } from '@/i18n/config.ts';
 import { localizedPath } from '../alternates.ts';
 import { publicEnv } from '../env.ts';
 import { LEGAL } from '../legal.ts';
-import { seoContent } from './content.ts';
+import { TOOL_IDS, seoContent } from './content.ts';
 import { GUIDE_FORMATS, LIVE_HUBS, LIVE_PAIRS } from './pairs.ts';
 
 export interface SitemapPage {
@@ -33,6 +33,11 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
   };
   const pages: SitemapPage[] = [
     { path: '/', locales: [...LOCALE_CODES], lastModified: HOME_UPDATED },
+    ...['/remove-background', '/upscale', '/crop', '/rotate'].map((path) => ({
+      path,
+      locales: [...LOCALE_CODES],
+      lastModified: '2026-12-18',
+    })),
     { path: '/formats', locales: [...LOCALE_CODES], lastModified: SITE_UPDATED },
     // v1: pages of conversions that need the server are noindex and stay out (lib/flags.ts).
     ...LIVE_PAIRS.map((p) => ({ path: `/${p.slug}`, ...where((c) => c.pairs[p.slug]) })),
@@ -44,7 +49,7 @@ export async function sitemapPages(): Promise<SitemapPage[]> {
       lastModified: LEGAL.updated,
     })),
     { path: '/contact', locales: [...LOCALE_CODES], lastModified: CONTACT_UPDATED },
-    ...(['compress', 'resize'] as const).map((tool) => ({
+    ...TOOL_IDS.map((tool) => ({
       path: `/${tool}`,
       ...where((c) => c.tools[tool]),
     })),

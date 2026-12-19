@@ -1,29 +1,44 @@
 import { type ConvertOptions, type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
 import { create } from 'zustand';
 
-import { LOCAL_ENCODABLE } from './engine/capabilities.ts';
+import { LOCAL_ENCODABLE, METADATA_OUTPUTS } from './engine/capabilities.ts';
+import type { Area, HideSpec } from './areas.ts';
 import type * as Cloud from './cloud/client.ts';
 import type * as Engine from './engine/convert.ts';
+import type { KeptKind } from './engine/local/metadata/types.ts';
 import type * as Pool from './engine/pool.ts';
 import { planConversion } from './engine/router.ts';
+import type { Edit } from './engine/types.ts';
 import { CLOUD_ENABLED } from './flags.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
 import {
+  type MetadataSetting,
   type OptionValue,
   type Settings,
   optionsFor,
+  sanitizeMetadata,
   sanitizeSettings,
   sanitizeValue,
+  valueOf,
   visibleOptions,
 } from './settings.ts';
+
+import { type WatermarkSpec, isEmptyMark } from './watermark/settings.ts';
 
 /** Why a file couldn't be converted, as shown on its card. */
 export type ConversionProblem =
   | 'corrupt'
   | 'tooLarge'
+  /** Too many frames for their size. */
+  | 'animationTooLarge'
   | 'unsupported'
   | 'internal'
+  /** PSD without its flattened image, or in a color mode we don't read. */
+  | 'noComposite'
+  | 'colorMode'
+  /** RAW file without a built-in JPEG preview. */
+  | 'noPreview'
   /** Our secure server can't be reached (but the device is online). */
   | 'cloud'
   /** The local codec for this format isn't shipped yet. */
@@ -68,13 +83,19 @@ export type Conversion =
       format: FormatId;
       /** Pages in a multi-page input (TIFF): only the first one was converted. */
       pages?: number;
-      /** Frames in an animated input (GIF): only the first one was kept. */
+      /** Frames in an animated input: only the first one was kept… */
       frames?: number;
+      /** RAW: size of the camera's built-in JPEG preview that was converted. */
+      preview?: { width: number; height: number };
+      /** …or the result is animated: frames it has. */
+      animatedFrames?: number;
       /** Output size in pixels, when a tool resized the image. */
       width?: number;
       height?: number;
       /** Compress tool: even the lowest quality is above the target size. */
       targetMissed?: boolean;
+      /** Metadata was to be kept: what this file kept (empty: the original had none). */
+      kept?: KeptKind[];
       /** Converted by our server: its job, for "Delete from our server now". */
       cloudJobId?: string;
       cloudDeleted?: boolean;
@@ -96,6 +117,10 @@ export interface QueueItem {
   /** Format the extension claims, when it differs. */
   claimed: FormatId | null;
   large: boolean;
+  /** Several frames (GIF, WebP, PNG). */
+  animated?: boolean;
+  /** Blur tool: what to hide in this file. */
+  areas?: readonly Area[];
   /** Object URL for the thumbnail, when the browser can show the format. */
   previewUrl: string | null;
   width: number | null;
@@ -103,6 +128,8 @@ export interface QueueItem {
   conversion: Conversion;
   /** The current result was downloaded (alone or in a ZIP): no leave-page warning for it. */
   downloaded: boolean;
+  /** Settings changed for this file alone (comparison view), over those of its output format. */
+  overrides?: Settings;
   /** Where it is converted, once known (badge "On your device" / "Secure cloud"). */
   where: 'device' | 'cloud' | null;
 }
@@ -118,22 +145,44 @@ export interface RejectedFile {
 
 export type ResizeSpec = NonNullable<ConvertOptions['resize']>;
 
-/** What the resize and compress tools add to every conversion (spec Phase 2). */
+/** What the tool pages add to every conversion (spec Phase 2). */
 export interface Transform {
   resize: ResizeSpec | null;
   /** Target file size in bytes (JPEG, WebP, AVIF). */
   maxBytes: number | null;
+  /** Watermark tool. */
+  watermark: WatermarkSpec | null;
+  /** Blur tool: how the areas chosen on each file are hidden. */
+  hide: HideSpec | null;
 }
 
-export const NO_TRANSFORM: Transform = { resize: null, maxBytes: null };
+export const NO_TRANSFORM: Transform = {
+  resize: null,
+  maxBytes: null,
+  watermark: null,
+  hide: null,
+};
+
+/**
+ * The tool of the page has nothing to do to this file yet: no watermark written, or no area to
+ * hide chosen. It waits, so that nobody downloads it believing it was done.
+ */
+export const isWaiting = (
+  item: Pick<QueueItem, 'areas'>,
+  { watermark, hide }: Pick<Transform, 'watermark' | 'hide'>,
+): boolean =>
+  (watermark !== null && isEmptyMark(watermark)) || (hide !== null && !item.areas?.length);
 
 export interface QueueState {
   items: QueueItem[];
+  documents: File[];
   rejected: RejectedFile[];
   /** The format the user picked; null = smart default (see `targetFor`). */
   target: FormatId | null;
   /** Output settings per format (spec §8.3), remembered on the device. */
   settings: Settings;
+  /** What to keep of the originals' metadata, for every format; remembered on the device. */
+  metadata: MetadataSetting;
   /** Resize / compress tools: applied to every conversion on their page, never remembered. */
   transform: Transform;
   /** Section 3, rule 4: convert as soon as files and a target exist (default on). */
@@ -154,6 +203,11 @@ export interface QueueState {
   setTransform: (transform: Partial<Transform>) => void;
   setOption: (format: FormatId, key: string, value: OptionValue) => void;
   resetOptions: (format: FormatId) => void;
+  /** Changes one option of the current output format for one file, and converts it again. */
+  setItemOption: (id: string, key: string, value: OptionValue) => void;
+  /** Blur tool: the areas to hide in these files, which are then converted again. */
+  setAreas: (ids: readonly string[], areas: readonly Area[]) => void;
+  setMetadata: (patch: Partial<MetadataSetting>) => void;
   setAutoConvert: (on: boolean) => void;
   setRename: (pattern: string) => void;
   markDownloaded: (ids: readonly string[]) => void;
@@ -182,6 +236,19 @@ const revoke = (url: string | null) => {
 
 const outputUrl = (item: QueueItem) =>
   item.conversion.status === 'done' ? item.conversion.url : null;
+
+/** The settings of a format as they apply to this file. */
+export const settingsOf = (item: QueueItem, format: FormatId, settings: Settings) => ({
+  ...settings[format],
+  ...item.overrides?.[format],
+});
+
+/** The file without its own value for this option (or for the whole format). */
+function withoutOverride(item: QueueItem, format: FormatId, key?: string): QueueItem {
+  if (!item.overrides?.[format]) return item;
+  const own = Object.entries(item.overrides[format]).filter(([k]) => key && k !== key);
+  return { ...item, overrides: { ...item.overrides, [format]: Object.fromEntries(own) } };
+}
 
 const LAST_TARGET_KEY = 'imgalchemy:target';
 const SETTINGS_KEY = 'imgalchemy:settings';
@@ -231,6 +298,7 @@ interface StoredSettings {
   settings: Settings;
   autoConvert: boolean;
   rename: string;
+  metadata: MetadataSetting;
 }
 
 export function parseStoredSettings(json: string | null): StoredSettings {
@@ -241,14 +309,20 @@ export function parseStoredSettings(json: string | null): StoredSettings {
       settings: sanitizeSettings(record.formats),
       autoConvert: record.autoConvert !== false,
       rename: cleanPattern(record.rename),
+      metadata: sanitizeMetadata(record.metadata),
     };
   } catch {
-    return { settings: {}, autoConvert: true, rename: cleanPattern(null) };
+    return {
+      settings: {},
+      autoConvert: true,
+      rename: cleanPattern(null),
+      metadata: sanitizeMetadata(null),
+    };
   }
 }
 
-function saveSettings({ settings, autoConvert, rename }: StoredSettings) {
-  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert, rename }));
+function saveSettings({ settings, autoConvert, rename, metadata }: StoredSettings) {
+  writeStorage(SETTINGS_KEY, JSON.stringify({ formats: settings, autoConvert, rename, metadata }));
 }
 
 /**
@@ -270,17 +344,20 @@ export const extensionOf = (format: FormatId) => getFormat(format).extensions[0]
 export function downloadNames(
   items: readonly QueueItem[],
   pattern: string,
+  // Preview only the first results without rendering the entire batch on every keystroke.
+  limit = Infinity,
 ): ReadonlyMap<string, string> {
   const done: Array<{ id: string; name: string }> = [];
-  items.forEach((item, index) => {
-    if (item.conversion.status !== 'done') return;
+  for (const [index, item] of items.entries()) {
+    if (done.length >= limit) break;
+    if (item.conversion.status !== 'done') continue;
     const name = renderName(pattern, {
       name: item.file.name,
       ext: extensionOf(item.conversion.format),
       n: index + 1,
     });
     done.push({ id: item.id, name });
-  });
+  }
   const unique = uniqueNames(done.map((d) => d.name));
   return new Map(done.map((d, i) => [d.id, unique[i] ?? d.name]));
 }
@@ -288,8 +365,18 @@ export function downloadNames(
 const PROBLEM_BY_CODE: Record<string, ConversionProblem> = {
   CORRUPT_FILE: 'corrupt',
   TOO_MANY_PIXELS: 'tooLarge',
+  ANIMATION_TOO_LARGE: 'animationTooLarge',
   UNSUPPORTED_PAIR: 'unsupported',
+  NO_COMPOSITE: 'noComposite',
+  COLOR_MODE: 'colorMode',
+  NO_PREVIEW: 'noPreview',
 };
+
+/** Files this device can't read and our server can. */
+const SERVER_CAN_HELP = new Set([
+  'NEEDS_SERVER',
+  ...(CLOUD_ENABLED ? ['COLOR_MODE', 'NO_PREVIEW'] : []),
+]);
 
 /** API error codes (spec §9) → what the card says. NETWORK: see `cloudProblem`. */
 const CLOUD_PROBLEM: Record<string, ConversionProblem> = {
@@ -318,6 +405,26 @@ const isOnline = () => typeof navigator === 'undefined' || navigator.onLine !== 
 const running = new Map<string, AbortController>();
 /** Server jobs of the files being converted in the cloud, deleted if the user cancels. */
 const cloudJobs = new Map<string, string>();
+
+/** The tool's changes to one file. Drawing a watermark is only loaded by those who use it. */
+async function editFor(
+  item: QueueItem,
+  watermark: WatermarkSpec | null,
+  hide: HideSpec | null,
+): Promise<Edit> {
+  const edit: Edit = {};
+  if (watermark) {
+    const { markFor } = await import('./watermark/mark.ts');
+    const { place, size, margin, opacity, rotation } = watermark;
+    edit.mark = {
+      // A copy: the worker keeps the one it gets.
+      picture: await createImageBitmap(await markFor(watermark)),
+      layout: { place, size, margin, opacity, rotation },
+    };
+  }
+  if (hide) edit.hide = { areas: item.areas ?? [], spec: hide };
+  return edit;
+}
 
 /** Aborts the running conversions (all, or the given ids) without touching their status. */
 function abortRunning(ids?: readonly string[]) {
@@ -372,13 +479,25 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   const convertOne = async (item: QueueItem, engineModule: typeof Engine) => {
     const to = targetFor(get());
-    const { resize, maxBytes } = get().transform;
+    const { resize, maxBytes, watermark, hide } = get().transform;
+    if (isWaiting(item, get().transform)) {
+      update(item.id, { status: 'idle' });
+      return;
+    }
+    const { metadata } = get();
     const options = {
-      ...optionsFor(to, get().settings[to]),
+      ...optionsFor(to, settingsOf(item, to, get().settings)),
       ...(resize ? { resize } : {}),
       ...(maxBytes ? { maxBytes } : {}),
+      ...(metadata.keep !== 'none' && METADATA_OUTPUTS.has(to) ? { metadata } : {}),
     };
     const plan = planConversion(item.format, to, options);
+    // The server would return the picture without the watermark, or with what was to be hidden.
+    const localOnly = watermark !== null || hide !== null;
+    if (plan.kind === 'cloud' && localOnly) {
+      update(item.id, { status: 'error', problem: 'unsupported' });
+      return;
+    }
     if (plan.kind === 'cloud') {
       await viaCloud(item, to, options);
       return;
@@ -396,6 +515,8 @@ export const useQueue = create<QueueState>()((set, get) => {
       ),
     }));
     try {
+      const edit = localOnly ? await editFor(item, watermark, hide) : undefined;
+      if (controller.signal.aborted) return;
       const result = await engineModule.convertLocally(
         item.file,
         item.format,
@@ -403,6 +524,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         plan.engine,
         options,
         controller.signal,
+        edit,
       );
       // Cancelled, removed, or restarted with new settings meanwhile: drop this result.
       if (controller.signal.aborted) return;
@@ -421,8 +543,11 @@ export const useQueue = create<QueueState>()((set, get) => {
                   format: to,
                   ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
                   ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
+                  ...(result.preview ? { preview: result.preview } : {}),
+                  ...(result.animatedFrames ? { animatedFrames: result.animatedFrames } : {}),
                   ...(resize ? { width: result.width, height: result.height } : {}),
                   ...(result.targetMissed ? { targetMissed: true } : {}),
+                  ...(result.kept ? { kept: result.kept } : {}),
                 },
               }
             : i,
@@ -433,7 +558,7 @@ export const useQueue = create<QueueState>()((set, get) => {
       const code = error instanceof Error && 'code' in error ? String(error.code) : '';
       if (running.get(item.id) === controller) running.delete(item.id);
       // e.g. a file the local decoders refuse: our server can still read it.
-      if (code === 'NEEDS_SERVER') {
+      if (SERVER_CAN_HELP.has(code) && !localOnly) {
         await viaCloud(item, to, options);
         return;
       }
@@ -589,8 +714,9 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   /** Queues the files matching `pick` and makes sure the runner is going. */
   const enqueue = (pick: (item: QueueItem) => boolean) => {
+    const { transform } = get();
     const ids = get()
-      .items.filter(pick)
+      .items.filter((i) => pick(i) && !isWaiting(i, transform))
       .map((i) => i.id);
     if (ids.length === 0) return;
     set((s) => ({
@@ -612,9 +738,11 @@ export const useQueue = create<QueueState>()((set, get) => {
 
   return {
     items: [],
+    documents: [],
     rejected: [],
     target: null,
     settings: stored.settings,
+    metadata: stored.metadata,
     transform: NO_TRANSFORM,
     autoConvert: stored.autoConvert,
     rename: stored.rename,
@@ -679,6 +807,8 @@ export const useQueue = create<QueueState>()((set, get) => {
       const clean = def ? sanitizeValue(def, value) : undefined;
       if (clean === undefined || get().settings[format]?.[key] === clean) return;
       set((s) => ({
+        // A choice for every file replaces the ones made file by file.
+        items: s.items.map((i) => withoutOverride(i, format, key)),
         settings: { ...s.settings, [format]: { ...s.settings[format], [key]: clean } },
       }));
       saveSettings(get());
@@ -688,12 +818,51 @@ export const useQueue = create<QueueState>()((set, get) => {
     resetOptions: (format) => {
       if (!get().settings[format]) return;
       set((s) => ({
+        items: s.items.map((i) => withoutOverride(i, format)),
         settings: Object.fromEntries(
           Object.entries(s.settings).filter(([id]) => id !== format),
         ) as Settings,
       }));
       saveSettings(get());
       if (format === targetFor(get())) invalidate();
+    },
+
+    setItemOption: (id, key, value) => {
+      const to = targetFor(get());
+      const item = get().items.find((i) => i.id === id);
+      const def = visibleOptions(to).find((d) => d.key === key);
+      const clean = def ? sanitizeValue(def, value) : undefined;
+      if (!item || !def || clean === undefined) return;
+      if (valueOf(def, settingsOf(item, to, get().settings)) === clean) return;
+      abortRunning([id]);
+      revoke(outputUrl(item));
+      setItem(id, {
+        overrides: { ...item.overrides, [to]: { ...item.overrides?.[to], [key]: clean } },
+        conversion: { status: 'queued' },
+      });
+      void run();
+    },
+
+    setAreas: (ids, areas) => {
+      abortRunning(ids);
+      set((s) => ({
+        items: s.items.map((i) => {
+          if (!ids.includes(i.id)) return i;
+          revoke(outputUrl(i));
+          const conversion: Conversion = { status: areas.length > 0 ? 'queued' : 'idle' };
+          return { ...i, areas, conversion, where: null };
+        }),
+      }));
+      if (areas.length > 0) void run();
+    },
+
+    setMetadata: (patch) => {
+      const before = get().metadata;
+      const metadata = sanitizeMetadata({ ...before, ...patch });
+      if (metadata.keep === before.keep && metadata.location === before.location) return;
+      set({ metadata });
+      saveSettings(get());
+      if (METADATA_OUTPUTS.has(targetFor(get()))) invalidate();
     },
 
     setAutoConvert: (on) => {
@@ -751,8 +920,17 @@ export const useQueue = create<QueueState>()((set, get) => {
       );
       const items: QueueItem[] = [];
       const rejected: RejectedFile[] = [];
+      const documents: File[] = [];
       for (const { file, info } of results) {
         const id = crypto.randomUUID();
+        if (
+          info.ok
+            ? info.format === 'pdf'
+            : file.type === 'application/pdf' || /\.pdf$/i.test(file.name)
+        ) {
+          documents.push(file);
+          continue;
+        }
         if (!info.ok) {
           rejected.push({ id, name: file.name, reason: info.reason });
           continue;
@@ -763,6 +941,7 @@ export const useQueue = create<QueueState>()((set, get) => {
           format: info.format,
           claimed: info.claimed,
           large: info.large,
+          ...(info.animated ? { animated: true } : {}),
           previewUrl: info.displayable ? URL.createObjectURL(file) : null,
           width: null,
           height: null,
@@ -771,7 +950,11 @@ export const useQueue = create<QueueState>()((set, get) => {
           where: null,
         });
       }
-      set((s) => ({ items: [...s.items, ...items], rejected: [...s.rejected, ...rejected] }));
+      set((s) => ({
+        items: [...s.items, ...items],
+        documents: [...s.documents, ...documents],
+        rejected: [...s.rejected, ...rejected],
+      }));
     },
 
     setDimensions: (id, width, height) =>
@@ -802,7 +985,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         revoke(item.previewUrl);
         revoke(outputUrl(item));
       }
-      set({ items: [], rejected: [] });
+      set({ items: [], documents: [], rejected: [] });
     },
 
     dismissRejected: () => set({ rejected: [] }),

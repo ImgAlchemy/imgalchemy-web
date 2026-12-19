@@ -1,4 +1,12 @@
-import { DETECT_BYTES, type FormatId, detect, formatFromExtension } from '@imgalchemy/formats';
+import {
+  ANIMATED_FORMATS,
+  DETECT_BYTES,
+  type FormatId,
+  detect,
+  formatFromExtension,
+} from '@imgalchemy/formats';
+
+import { mayBeAnimated } from './engine/local/animation/detect.ts';
 
 /**
  * Formats a browser may show in an <img> (SVG in <img> never runs scripts). HEIC and TIFF only
@@ -28,8 +36,23 @@ export type Inspection =
       claimed: FormatId | null;
       displayable: boolean;
       large: boolean;
+      /** GIF, WebP or PNG with several frames. */
+      animated: boolean;
     }
   | { ok: false; reason: 'unsupported' | 'empty' | 'unreadable' };
+
+/**
+ * WebP and PNG say so in their first bytes; in a GIF the second frame can be anywhere, so its
+ * blocks are walked (no pixel is decoded).
+ */
+async function isAnimated(file: Blob, head: Uint8Array, format: FormatId): Promise<boolean> {
+  if (format !== 'gif' || file.size <= head.length) return mayBeAnimated(head, format);
+  if (file.size > LARGE_FILE_BYTES) return false;
+  return file.arrayBuffer().then(
+    (all) => mayBeAnimated(new Uint8Array(all), format),
+    () => false,
+  );
+}
 
 /** Reads the first bytes of a file and finds its real format (never trusts the extension). */
 export async function inspectFile(file: Blob & { name: string }): Promise<Inspection> {
@@ -49,5 +72,6 @@ export async function inspectFile(file: Blob & { name: string }): Promise<Inspec
     claimed: fromName && fromName !== format ? fromName : null,
     displayable: DISPLAYABLE.has(format),
     large: file.size > LARGE_FILE_BYTES,
+    animated: ANIMATED_FORMATS.has(format) && (await isAnimated(file, head, format)),
   };
 }

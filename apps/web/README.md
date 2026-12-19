@@ -34,11 +34,13 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 - `lib/engine/local/codecs.ts` (in the worker): browser decoder first, then our decoders, all loaded on first use: jSquash JPEG/PNG/WebP/AVIF, JPEG XL (`@jsquash/jxl`, decoder only), TIFF (`utif2`, first page; the card says when a file has more pages). Encoders: native canvas, jSquash, `gifenc` (static GIF), and small BMP/ICO writers.
 - HEIC is decoded by the browser itself (Safari on macOS and iOS), detected once with a 622-byte sample (`lib/engine/probe.ts`). Other browsers, JPEG XL output and animated GIF go to the cloud path.
+- PSD (`lib/engine/local/psd.ts`): the flattened image, read by ag-psd. A file saved without it, or in Lab, duotone or multichannel, gets its own message. Embedded color profiles are not applied.
+- Camera RAW (`lib/engine/local/raw.ts`): the largest JPEG preview in the file, found through its TIFF directories, CR3 boxes or RAF header, then by scanning for JPEG data when only a thumbnail is documented. Nothing is developed from the sensor data.
 - Animated GIF input: only the first frame is converted, and the card says so.
 
 ## Cloud path (secure server)
 
-- When the router says `cloud` (HEIC outside Safari, PSD, RAW, PDF…), or a HEIC that Safari
+- When the router says `cloud` (PDF, TGA…), or a HEIC that Safari
   refuses, the file waits for the `CloudNotice` (spec §5.1): Continue / Skip these files,
   remembered for the browser session (`sessionStorage`). Nothing is uploaded before that.
 - `lib/cloud/client.ts` (loaded on demand): upload by XHR (real progress), job status over SSE
@@ -67,7 +69,7 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 
 ## Cloud flag (v1 = device only)
 
-- `NEXT_PUBLIC_CLOUD_ENABLED` (`lib/flags.ts`, default `false`). Off, the conversions that need the API (RAW, PSD, PDF, JPEG XL output, HEIC outside Safari) end as "coming soon" on their card, server-only targets are listed disabled, no consent notice is shown, the API is never called and the CSP doesn't allow it.
+- `NEXT_PUBLIC_CLOUD_ENABLED` (`lib/flags.ts`, default `false`). Off, the conversions that need the API (PDF and TGA input, JPEG XL output) end as "coming soon" on their card, server-only targets are listed disabled, no consent notice is shown, the API is never called and the CSP doesn't allow it.
 - SEO with the flag off: pairs and hubs only the server handles (`isLive`, `isLiveHub` in `lib/seo/pairs.ts`) render a noindex "coming soon" page, without hreflang, and stay out of the sitemap, `llms.txt` and internal links. HEIC pages stay live with the `local` wording of `content/seo/<locale>/local.ts`.
 - The legal pages use `local` section rewrites (`content/legal/<locale>.ts`) when the flag is off.
 - Tests: unit tests cover both modes; the e2e suite reads the same variable (`e2e/flags.ts`), and CI runs it with the flag off (`ci`) and on (`e2e-cloud`).

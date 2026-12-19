@@ -122,14 +122,14 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert animated WebP to PNG?',
-        a: 'You get a PNG of the first frame. PNG itself has no widely supported animation, so for moving images convert WebP to GIF instead.',
+        a: 'Yes: you get an animated PNG (APNG), which every current browser plays. Some apps only show its first frame, so choose GIF when you are not sure.',
       },
       {
         q: 'Is the conversion done on my computer?',
         a: 'Yes. Your browser decodes the WebP and writes the PNG locally; the file is never uploaded.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'png-to-jpg': {
     title: 'PNG to JPG Converter — Free & Private',
@@ -450,7 +450,7 @@ export const pairs: SeoContent['pairs'] = {
       'To convert GIF to WebP, drop the GIF files on ImgAlchemy and download the WebP images. It is free and runs on your device.',
     explainer: [
       'GIF dates back to 1987. It is limited to 256 colors per frame and compresses poorly, which is why GIF files are often surprisingly heavy. WebP supports millions of colors and full transparency, and is usually much lighter.',
-      'ImgAlchemy currently converts the first frame of a GIF to WebP. For still GIFs, such as old logos, buttons and simple graphics, that is all you need: the WebP looks the same or better and is lighter. For an animated GIF the result is a still image of its first frame, and the file card says so; keeping animations is planned for our secure server.',
+      'Animations stay animations: every frame is converted, with its own timing and the number of loops of the original. ImgAlchemy stores only the part of the picture that changes from one frame to the next, so a WebP is often half the weight of the GIF or less. In Settings you can change the speed, the number of plays, or drop every other frame to go lighter still. Still GIFs, such as old logos and buttons, convert just as well.',
       'WebP is displayed by every current browser, so the converted images can go straight onto a website. For graphics with flat colors and text, turn on Lossless in Settings to keep the edges crisp.',
       'Static GIF buttons, badges and old banners are good candidates: the WebP keeps their look, supports semi-transparent edges, and loads faster on mobile connections.',
     ],
@@ -461,7 +461,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Does GIF to WebP keep the animation?',
-        a: 'Not yet: the first frame is converted and the file card tells you when a GIF was animated.',
+        a: 'Yes. All the frames, their timing and the loop count are kept, and the file card tells you how many frames the WebP has.',
       },
       {
         q: 'Does WebP keep GIF transparency?',
@@ -472,7 +472,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Yes, every current browser displays WebP, and lighter images make pages faster.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'webp-to-gif': {
     title: 'WebP to GIF Converter — Free & Private',
@@ -483,7 +483,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF is old and limited, yet some places still accept nothing else: messaging apps and forums that take GIF but not WebP, legacy content management systems, email newsletters, and software from before WebP existed. Converting WebP to GIF is a compatibility move.',
       'The main limit is color. A GIF can hold at most 256 colors, so ImgAlchemy builds the best palette it can for your image; photos may show some banding, while logos, icons and flat illustrations convert cleanly. You can reduce the number of colors in Settings to make the file smaller.',
-      'Transparency is kept, but GIF only knows fully transparent or fully opaque pixels, so soft edges become hard. An animated WebP is converted to a still GIF of its first frame for now. For photos you need to share widely, WebP to JPG gives a better-looking and smaller result.',
+      'Transparency is kept, but GIF only knows fully transparent or fully opaque pixels, so soft edges become hard. An animated WebP becomes an animated GIF with the same frames and timing, usually a heavier one: reduce the colors or drop every other frame to lighten it. For photos you need to share widely, WebP to JPG gives a better-looking and smaller result.',
       'For stickers and simple graphics with a handful of colors, the GIF often ends up small and looks identical to the WebP.',
     ],
     faq: [
@@ -493,7 +493,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Does WebP to GIF keep the animation?',
-        a: 'Not yet. You get a still GIF of the first frame.',
+        a: 'Yes. An animated WebP gives an animated GIF with the same frames, timing and number of loops.',
       },
       {
         q: 'Can I make the GIF smaller?',
@@ -504,7 +504,39 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Yes, but GIF has only on/off transparency, so semi-transparent edges become either solid or transparent.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'apng-to-gif': {
+    title: 'APNG to GIF Converter — Free & Private',
+    description:
+      'Convert animated PNG files to GIF that plays everywhere, with every frame and its timing. Free, in your browser, no upload, batch ZIP.',
+    answer:
+      'To convert APNG to GIF, drop the animated PNG files on ImgAlchemy and download the GIFs. Every frame is kept, it is free, and the files stay on your device.',
+    explainer: [
+      'APNG is the animated version of PNG. It shows millions of colors and smooth transparency, and every current browser plays it, but many other places do not: email clients, office suites, older phones and several chat apps show a frozen first frame. GIF is the animation format they all understand.',
+      'ImgAlchemy reads each frame of the APNG, with its position, timing and blending, and writes a looping GIF with the same rhythm. One palette of up to 256 colors is chosen for the whole animation, so colors do not flicker from one frame to the next, and dithering mixes them to suggest the missing shades.',
+      'Two things change. Semi-transparent pixels become fully transparent or fully opaque, because GIF has nothing in between, and an animation with photos or gradients can end up heavier. To lighten it, lower the number of colors, drop every other frame, or set a maximum size on the Optimize GIF page.',
+      'Animated stickers, screen recordings saved as APNG, loading indicators and emoji exported from design tools are the usual candidates. An ordinary PNG without animation also works and gives a still GIF.',
+    ],
+    faq: [
+      {
+        q: 'What is the difference between APNG and GIF?',
+        a: 'APNG has millions of colors and smooth transparency, while GIF has 256 colors and on/off transparency. GIF is understood by far more apps.',
+      },
+      {
+        q: 'How do I know if my PNG is animated?',
+        a: 'Open it in a browser: an APNG moves. After the conversion, the file card also says how many frames were kept.',
+      },
+      {
+        q: 'Will the GIF be larger than the APNG?',
+        a: 'Sometimes, mostly with photos and gradients. Flat drawings with few colors often get smaller.',
+      },
+      {
+        q: 'Is the speed of the animation kept?',
+        a: 'Yes, frame by frame. You can also make it slower or faster, from ×0.5 to ×2, in Settings.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jfif-to-jpg': {
     title: 'JFIF to JPG Converter — Free & Private',
@@ -605,44 +637,44 @@ export const pairs: SeoContent['pairs'] = {
   'raw-to-jpg': {
     title: 'RAW to JPG Converter — Free Camera RAW',
     description:
-      'Convert camera RAW files (NEF, CR2, ARW, DNG and more) to JPG, free. Processed on our secure server, deleted within an hour.',
+      'Convert camera RAW files (NEF, CR2, CR3, ARW, DNG and more) to JPG for free, in your browser. No upload, no sign-up, whole batches at once.',
     answer:
-      'To convert RAW to JPG, drop your camera files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free, and the files are deleted within an hour.',
+      'To convert RAW to JPG, drop your camera files on ImgAlchemy and download the JPGs. Each one comes from the JPEG preview your camera saved inside the RAW file, and nothing leaves your device.',
     explainer: [
       'A RAW file is what the camera sensor recorded, before any processing: Nikon NEF, Canon CR2 and CR3, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF and Adobe DNG are all RAW formats. They keep far more information than a JPG, which is great for editing exposure and white balance, but they are large and need special software to open.',
-      'Browsers cannot read RAW files, so this conversion runs on our server with LibRaw, the open-source library behind many RAW tools. It applies the white balance chosen by your camera and outputs a standard sRGB image, which we then save as a JPG. The result is close to the photo you saw on the camera screen, ready to share.',
-      'This is a quick development, not a replacement for a full RAW editor: there is no manual exposure or color grading. Before uploading we always ask for your agreement; files are deleted within an hour, the free daily limit is 20 cloud conversions, and each file can be up to 50 MB.',
+      'Next to the sensor data, nearly every camera also stores a finished JPEG: the picture you see on its screen when you review a shot. ImgAlchemy finds the largest one, turns it the right way up and converts it. The colors are the ones your camera chose, and a folder of heavy files is done in seconds.',
+      'This is not a RAW development: exposure and white balance cannot be changed here. Most recent cameras store the preview at full size, while some older models only keep a smaller one, so each file card shows the resolution you get. For serious editing, keep the RAW and use a RAW editor.',
     ],
     faq: [
       {
         q: 'Which RAW formats can I convert?',
-        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF, RW2 and other formats supported by LibRaw.',
+        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF and RW2.',
       },
       {
-        q: 'Why do RAW files need a server?',
-        a: 'Browsers cannot decode camera RAW, so we use LibRaw on our secure server. Files are deleted within an hour.',
+        q: 'Are my RAW files uploaded?',
+        a: 'No. Your browser reads them on your device, so even very large files start converting at once.',
       },
       {
         q: 'Will the JPG look like my camera’s JPG?',
-        a: 'Close, since the camera white balance is used, but cameras apply their own picture styles that LibRaw does not copy exactly.',
+        a: 'Yes. It is the preview made by the camera itself, with its own colors and picture style.',
       },
       {
-        q: 'Is there a limit?',
-        a: 'Up to 50 MB per file and 20 cloud conversions per day for free. Formats your browser converts have no limit.',
+        q: 'Why is my JPG smaller than the photo?',
+        a: 'Some cameras only store a reduced preview in the RAW file. The card shows its size; a RAW editor can develop the full photo.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'nef-to-jpg': {
     title: 'NEF to JPG Converter — Free Nikon RAW',
     description:
-      'Convert Nikon NEF RAW photos to JPG for free. Processed on our secure server with LibRaw, deleted within an hour.',
+      'Convert Nikon NEF RAW photos to JPG for free, right in your browser. Nothing is uploaded, and you can drop a whole shoot at once.',
     answer:
-      'To convert NEF to JPG, drop your Nikon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and the files are deleted within an hour.',
+      'To convert NEF to JPG, drop your Nikon RAW files on ImgAlchemy and download the JPGs. They are made from the JPEG your Nikon stored in each NEF, on your own device.',
     explainer: [
       'NEF, short for Nikon Electronic Format, is the RAW format of Nikon cameras, from entry-level DSLRs to the Z mirrorless series. A NEF keeps all the data the sensor captured, usually in 12 or 14 bits per channel, along with the camera settings. That flexibility is invaluable when editing, but NEF files are large and most phones, websites and office apps cannot open them.',
-      'Converting NEF to JPG gives you a light, universal copy to share, upload or send to someone who does not own a RAW editor. Our server develops the file with LibRaw, using the white balance recorded by the camera, and saves a standard sRGB JPG.',
-      'Because browsers cannot read NEF, we ask for your agreement before uploading; the files are deleted within an hour. Keep the NEF originals: they remain the best source for any serious editing in software such as Nikon NX Studio, Lightroom or darktable.',
+      'Nikon cameras also write a JPEG version of the photo in every NEF, usually at full resolution. ImgAlchemy extracts it, applies the rotation and saves it with the quality you choose. You get the Picture Control and white balance set on the camera, without installing anything.',
+      'It is the quickest way to sort, send or publish pictures from a shoot. Keep the NEF originals: they remain the best source for any serious editing in software such as Nikon NX Studio, Lightroom or darktable, where you can still recover highlights and shadows.',
     ],
     faq: [
       {
@@ -655,25 +687,25 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Are NEF files from Z cameras supported?',
-        a: 'Yes, as long as LibRaw supports the camera model, which covers current Nikon cameras.',
+        a: 'Yes. They hold a JPEG preview like those of Nikon DSLRs, even when the sensor data uses a newer compression.',
       },
       {
-        q: 'Are my NEF files kept on your server?',
-        a: 'No. They are converted right away and deleted within an hour; you can also delete them at once.',
+        q: 'Do my NEF files leave my computer?',
+        a: 'No. They are read by your browser and never sent anywhere.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'cr2-to-jpg': {
     title: 'CR2 to JPG Converter — Free Canon RAW',
     description:
-      'Convert Canon CR2 RAW photos to JPG for free, on our secure server with LibRaw. Files deleted within an hour, no sign-up.',
+      'Convert Canon CR2 and CR3 RAW photos to JPG for free, on your own device. No upload, no sign-up, and no limit on the number of files.',
     answer:
-      'To convert CR2 to JPG, drop your Canon RAW files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and nothing is kept more than an hour.',
+      'To convert CR2 to JPG, drop your Canon RAW files on ImgAlchemy and download the JPGs. The full-size JPEG your Canon saved in each file is extracted in your browser.',
     explainer: [
       'CR2 is the RAW format Canon used for more than a decade, roughly from 2004 to 2018, in EOS cameras such as the 5D, 6D, 7D and the Rebel series. Newer Canon cameras save CR3 instead. Like every RAW file, a CR2 stores the unprocessed sensor data, which leaves a lot of room for editing but cannot be opened by most everyday apps.',
-      'Converting CR2 to JPG produces a ready-to-share photo using the white balance your camera recorded. The development is done with LibRaw on our secure server, because no browser can decode CR2. The output is a standard sRGB JPG at the quality you choose.',
-      'If you shot many CR2 files, drop them all at once: they are processed one after another and you can download everything as a ZIP. Free use includes 20 cloud conversions a day and files of up to 50 MB. CR3 files are supported the same way.',
+      'What few people know is that a CR2 also holds a ready-made JPEG of the photo, normally as large as the photo itself. ImgAlchemy reads that picture, turns portrait shots upright and converts them at the quality you choose, so the result matches what you saw on the back of the camera.',
+      'If you shot many CR2 files, drop them all at once and download everything as a ZIP. CR3 files work the same way. To change exposure or white balance after the shot, open the original in Canon Digital Photo Professional or another RAW editor instead.',
     ],
     faq: [
       {
@@ -682,30 +714,29 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert CR2 to JPG on a phone?',
-        a: 'Yes. The phone sends the file to our server, which develops it and sends back the JPG.',
+        a: 'Yes. Open this page in the phone’s browser and choose the files: the conversion happens on the phone.',
       },
       {
-        q: 'Why does the JPG look flatter than on my camera?',
-        a: 'Cameras apply picture styles to their own JPGs. Our development uses neutral processing with the camera white balance.',
+        q: 'Does the JPG keep the colors of my Canon?',
+        a: 'Yes. The camera made it with the Picture Style and white balance chosen for the shot.',
       },
       {
-        q: 'How long are CR2 files kept?',
-        a: 'They are deleted within an hour, and you can delete them yourself right after downloading.',
+        q: 'Is there a size limit for CR2 files?',
+        a: 'No fixed limit. A typical CR2 of 20 to 40 MB converts in a moment on a recent device.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'dng-to-jpg': {
     title: 'DNG to JPG Converter — Free & Private',
     description:
-      'Convert DNG raw photos from phones and cameras to JPG for free. Processed on our secure server, deleted within an hour.',
+      'Convert DNG raw photos from phones and cameras to JPG for free. The files stay on your device and the JPGs are ready in seconds.',
     answer:
-      'To convert DNG to JPG, drop the DNG files on ImgAlchemy, agree to use our secure server, and download the JPGs. It is free and files are deleted within an hour.',
+      'To convert DNG to JPG, drop the DNG files on ImgAlchemy and download the JPGs. Your browser extracts the JPEG preview stored in each DNG, without sending the file anywhere.',
     explainer: [
       'DNG, the Digital Negative, is an open RAW format published by Adobe in 2004. Some cameras such as Leica and Pentax models save DNG directly, smartphones use it for their pro or RAW modes, including Apple ProRAW on iPhone, and photographers convert other RAW formats to DNG for archiving.',
-      'A DNG is technically a TIFF-based file, but the image inside is raw sensor data that must be developed. That is why browsers and most apps cannot show it, and why we develop it on our secure server with LibRaw, using the camera white balance, before saving a standard JPG.',
-      'Phone DNGs can be large, often 20 to 40 MB; our free cloud limit is 50 MB per file and 20 conversions per day. We always ask before uploading, and the files are deleted within an hour. Keep the DNG if you plan to edit the photo later.',
-      'The result is a standard sRGB JPG, ready for any phone, website or print service.',
+      'A DNG is technically a TIFF-based file whose main image is raw sensor data that must be developed, which is why browsers and most apps cannot show it. Most DNG files also carry a JPEG preview, so other software can display the photo quickly. That preview is what ImgAlchemy converts.',
+      'Its size depends on the app that wrote the file: Adobe software and many cameras can embed a full-size preview, while some phone apps store a small one or none at all. The file card tells you the resolution, or says clearly when there is no preview. Keep the DNG if you plan to edit the photo later.',
     ],
     faq: [
       {
@@ -714,7 +745,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert iPhone ProRAW DNG to JPG?',
-        a: 'Yes. Drop the DNG here; it is developed on our secure server and returned as a JPG.',
+        a: 'Yes, when the file contains a JPEG preview. If it has none, the card says so; the Photos app can then export a JPG.',
       },
       {
         q: 'Why is my DNG file so big?',
@@ -722,21 +753,21 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Is converting DNG to JPG safe?',
-        a: 'Files are uploaded only after you agree, converted right away and deleted within an hour. Location data is removed by default.',
+        a: 'Yes. The file is never uploaded, and the location is removed from the JPG unless you choose to keep it.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'psd-to-png': {
     title: 'PSD to PNG Converter — Free & Private',
     description:
-      'Turn Photoshop PSD files into PNG images without Photoshop. Free, on our secure server, files deleted within an hour.',
+      'Turn Photoshop PSD files into PNG images without Photoshop, transparency included. Free, in your browser, with no upload.',
     answer:
-      'To convert PSD to PNG, drop the PSD files on ImgAlchemy, agree to use our secure server, and download the PNGs. It is free and the files are deleted within an hour.',
+      'To convert PSD to PNG, drop the PSD files on ImgAlchemy and download the PNGs. Your browser reads the flattened image Photoshop saved in the file, and your design stays on your device.',
     explainer: [
       'PSD is Adobe Photoshop’s working format. It stores layers, masks, adjustment layers and text separately, which is what makes it editable, and it is why you cannot open a PSD in a browser or in most image viewers.',
-      'Fortunately, Photoshop saves a flattened composite image inside each PSD when “Maximize compatibility” is on, which is the default. ImgAlchemy reads that composite with ImageMagick on our secure server and saves it as a PNG, keeping transparency. You get exactly what the document looked like when it was last saved.',
-      'Layers are not exported separately, and if a PSD was saved without the compatibility option the composite may be missing; re-saving it with the option fixes that. Because PSD needs a server, we ask before uploading; files are deleted within an hour, with 20 free cloud conversions per day and up to 50 MB per file.',
+      'Fortunately, Photoshop saves a flattened composite image inside each PSD when “Maximize compatibility” is on, which is the default. ImgAlchemy reads that composite and saves it as a PNG, keeping transparency. You get what the document looked like when it was last saved, including effects and fonts you do not have.',
+      'RGB, CMYK, grayscale and indexed documents are supported, in 8, 16 or 32 bits per channel. Layers are not exported separately. If a PSD was saved without the compatibility option, there is nothing to read: you get a message instead of a blank picture, and saving it again with the option fixes that.',
       'That makes it easy to share a design with a client or a teammate who does not use Photoshop.',
     ],
     faq: [
@@ -753,43 +784,73 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Not here: we export the flattened image. Use an editor to export layers one by one.',
       },
       {
-        q: 'Why does my converted PSD look different?',
-        a: 'The composite is stored when the file is saved. If the PSD was saved without “Maximize compatibility”, re-save it with that option.',
+        q: 'Why are the colors of my PSD slightly different?',
+        a: 'A CMYK document, or one with a wide-gamut profile, is converted to screen colors in a simple way. Convert it to sRGB in Photoshop first for exact colors.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'pdf-to-jpg': {
-    title: 'PDF to JPG Converter — Free, First Page',
+    title: 'PDF to JPG',
     description:
-      'Turn the first page of a PDF into a JPG image for free. Rendered on our secure server, files deleted within an hour.',
+      'Convert selected PDF pages into JPG images in your browser. Choose the resolution and background before rendering.',
     answer:
-      'To convert PDF to JPG, drop the PDF on ImgAlchemy, agree to use our secure server, and download the JPG of its first page. It is free and the file is deleted within an hour.',
+      'Convert selected PDF pages into JPG images in your browser. Choose the resolution and background before rendering.',
     explainer: [
-      'PDF is made for documents, not images. When you need a picture of a page, to put a flyer on social media, insert a page into a slide, preview a document or upload it where only images are accepted, a JPG is the format to use.',
-      'Our server renders the page with PDFium, the PDF engine of the Chrome browser, at 150 dots per inch, which gives a sharp image for screens and documents, then saves it as a JPG. Text, vector graphics and photos on the page are all rendered as they appear in a PDF reader.',
-      'For now only the first page is converted; full multi-page export is planned. Files are uploaded only after you agree, are deleted within an hour, and the free limits are 20 cloud conversions per day and 50 MB per file.',
-      'For pages that are mostly text or line drawings, pick PNG as the target instead: letters stay sharper and the file is often smaller than a JPG.',
+      'JPG suits photo albums and keeps files small. Leave the field empty to export the entire PDF as JPG files, or enter 1-3,5 to include the first three pages and page five. The numbers in each JPG filename refer to the original document, so you can match an image to its source even when you skip a section.',
+      'Start with 150 DPI for a readable JPG preview on a screen. Choose 72 DPI for small thumbnails or 300 DPI for printing and fine details. Doubling the resolution creates four times as many pixels per page, so try a short range before converting a long document to JPG.',
+      'Download each JPG image separately or use the ZIP button once the queue finishes. Open one page at its actual size to check small text and the background color before sending the whole set of JPG images to someone else. Your browser renders the pages locally. Unlock protected documents before creating JPG images.',
     ],
     faq: [
       {
-        q: 'Can I convert every page of a PDF to JPG?',
-        a: 'Not yet: the first page is converted. Exporting all pages is planned.',
+        q: 'Which PDF pages become JPG images?',
+        a: 'Leave the field empty to export the entire PDF as JPG files, or enter 1-3,5 to include the first three pages and page five.',
       },
       {
-        q: 'What resolution is the JPG?',
-        a: 'The page is rendered at 150 DPI. An A4 page gives an image of about 1240×1754 pixels.',
+        q: 'Which resolution works for JPG?',
+        a: 'Start with 150 DPI for a readable JPG preview on a screen.',
       },
       {
-        q: 'Is it safe to upload a PDF?',
-        a: 'Files are sent only after you agree, converted right away and deleted within an hour. Avoid uploading confidential documents to any online service if you can.',
+        q: 'How do I save multiple JPG files?',
+        a: 'Download each JPG image separately or use the ZIP button once the queue finishes.',
       },
       {
-        q: 'Should I use PDF to PNG instead?',
-        a: 'For pages full of text and diagrams, PNG gives sharper letters; choose PNG as the target in the converter.',
+        q: 'Does PDF to JPG require an upload?',
+        a: 'Your browser renders the pages locally. Unlock protected documents before creating JPG images.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF to PNG',
+    description:
+      'Convert selected PDF pages into PNG images in your browser. Choose the resolution and background before rendering.',
+    answer:
+      'Convert selected PDF pages into PNG images in your browser. Choose the resolution and background before rendering.',
+    explainer: [
+      'PNG preserves sharp text and lines without compression artifacts. Leave the field empty to export the entire PDF as PNG files, or enter 1-3,5 to include the first three pages and page five. The numbers in each PNG filename refer to the original document, so you can match an image to its source even when you skip a section.',
+      'Start with 150 DPI for a readable PNG preview on a screen. Choose 72 DPI for small thumbnails or 300 DPI for printing and fine details. Doubling the resolution creates four times as many pixels per page, so try a short range before converting a long document to PNG.',
+      'Download each PNG image separately or use the ZIP button once the queue finishes. Open one page at its actual size to check small text and the background color before sending the whole set of PNG images to someone else. Your browser renders the pages locally. Unlock protected documents before creating PNG images.',
+    ],
+    faq: [
+      {
+        q: 'Which PDF pages become PNG images?',
+        a: 'Leave the field empty to export the entire PDF as PNG files, or enter 1-3,5 to include the first three pages and page five.',
+      },
+      {
+        q: 'Which resolution works for PNG?',
+        a: 'Start with 150 DPI for a readable PNG preview on a screen.',
+      },
+      {
+        q: 'How do I save multiple PNG files?',
+        a: 'Download each PNG image separately or use the ZIP button once the queue finishes.',
+      },
+      {
+        q: 'Does PDF to PNG require an upload?',
+        a: 'Your browser renders the pages locally. Unlock protected documents before creating PNG images.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'JPEG XL to JPG Converter — Free & Private',
@@ -896,7 +957,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF and PNG are both lossless, but PNG was designed in the 1990s precisely to replace GIF. It is not limited to 256 colors, it supports smooth, semi-transparent edges, and editing software, office suites and design tools handle it far better than GIF.',
       'Converting a GIF to PNG keeps every pixel exactly as it is: no quality is lost and fully transparent areas stay transparent. It is the right move when you want to edit an old GIF graphic, put it in a document, or reuse it as a sticker or an overlay. The PNG is often a little smaller too, because its compression is more efficient.',
-      'ImgAlchemy converts the first frame of a GIF. For an animated GIF the result is a still image of that frame, and the file card tells you when a file was animated; it is a handy way to grab a thumbnail or a cover picture from an animation.',
+      'An animated GIF becomes an animated PNG, also called APNG: same frames, same timing, and every browser plays it. Apps that do not know APNG show the first frame as a normal picture. To get a still image from an animation on purpose, convert the GIF to JPG: only its first frame is used.',
       'Old website buttons, clip art and diagrams saved as GIF are the typical candidates: as PNG they open everywhere and can be retouched without losing anything.',
     ],
     faq: [
@@ -906,7 +967,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'What happens to an animated GIF converted to PNG?',
-        a: 'You get the first frame as a still PNG, and the file card mentions that the GIF was animated.',
+        a: 'It stays animated: the result is an APNG with every frame. Apps without APNG support simply show the first one.',
       },
       {
         q: 'Does PNG keep the transparent background of my GIF?',
@@ -917,7 +978,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'PNG has no 256-color limit and every editor supports it, so you can retouch, recolor and save the image again without losing quality.',
       },
     ],
-    updated: '2026-12-05',
+    updated: '2026-12-18',
   },
   'ico-to-png': {
     title: 'ICO to PNG Converter — Free & Private',

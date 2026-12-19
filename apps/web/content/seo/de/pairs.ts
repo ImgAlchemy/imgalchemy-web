@@ -123,14 +123,14 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich animierte WebP-Dateien in PNG umwandeln?',
-        a: 'Du bekommst ein PNG des ersten Frames. PNG hat keine breit unterstützte Animation; für bewegte Bilder wandle WebP in GIF um.',
+        a: 'Ja: Du bekommst ein animiertes PNG (APNG), das jeder aktuelle Browser abspielt. Manche Apps zeigen nur den ersten Frame, im Zweifel ist GIF die sichere Wahl.',
       },
       {
         q: 'Läuft die Umwandlung auf meinem Computer?',
         a: 'Ja. Dein Browser dekodiert das WebP und schreibt das PNG lokal, die Datei wird nie hochgeladen.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'png-to-jpg': {
     title: 'PNG in JPG umwandeln – kostenlos & privat',
@@ -458,7 +458,7 @@ export const pairs: SeoContent['pairs'] = {
       'Um GIF in WebP umzuwandeln, zieh die GIF-Dateien auf ImgAlchemy und lade die WebP-Bilder herunter. Das ist kostenlos und läuft auf deinem Gerät.',
     explainer: [
       'GIF stammt aus dem Jahr 1987. Es ist auf 256 Farben pro Frame begrenzt und komprimiert schlecht, deshalb sind GIF-Dateien oft erstaunlich groß. WebP unterstützt Millionen Farben und volle Transparenz und ist meist viel kleiner.',
-      'ImgAlchemy wandelt derzeit den ersten Frame eines GIFs in WebP um. Für statische GIFs wie alte Logos, Buttons und einfache Grafiken reicht das völlig: Das WebP sieht gleich oder besser aus und ist kleiner. Bei einem animierten GIF entsteht ein Standbild des ersten Frames, und die Dateikarte weist darauf hin; das Erhalten von Animationen ist für unseren sicheren Server geplant.',
+      'Animationen bleiben Animationen: Alle Frames werden umgewandelt, mit ihrer Anzeigedauer und der Zahl der Wiederholungen des Originals. ImgAlchemy speichert nur den Teil, der sich von Frame zu Frame ändert, deshalb ist das WebP oft nur halb so groß wie das GIF oder noch kleiner. In den Einstellungen änderst du Geschwindigkeit und Wiedergaben oder lässt jeden zweiten Frame weg. Statische GIFs wie alte Logos und Buttons lassen sich genauso gut umwandeln.',
       'Jeder aktuelle Browser zeigt WebP an, die umgewandelten Bilder können also direkt auf eine Website. Bei Grafiken mit Farbflächen und Text schalte in den Einstellungen „Verlustfrei“ ein, damit die Kanten scharf bleiben.',
       'Statische GIF-Buttons, Badges und alte Banner eignen sich besonders: Das WebP behält ihr Aussehen, erlaubt halbtransparente Kanten und lädt über Mobilfunk schneller.',
       'Wandle nach Möglichkeit das Original-GIF um, nicht eine bereits mehrfach bearbeitete Kopie.',
@@ -470,7 +470,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Bleibt bei GIF zu WebP die Animation erhalten?',
-        a: 'Noch nicht: Umgewandelt wird der erste Frame, und die Dateikarte zeigt an, wenn ein GIF animiert war.',
+        a: 'Ja. Alle Frames, ihre Dauer und die Zahl der Wiederholungen bleiben erhalten, und die Dateikarte zeigt, wie viele Frames das WebP hat.',
       },
       {
         q: 'Behält WebP die Transparenz des GIFs?',
@@ -481,7 +481,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Ja, jeder aktuelle Browser zeigt WebP an, und kleinere Bilder machen Seiten schneller.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'webp-to-gif': {
     title: 'WebP in GIF umwandeln – kostenlos & privat',
@@ -492,7 +492,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF ist alt und eingeschränkt, doch manche Stellen akzeptieren nichts anderes: Messenger und Foren, die GIF nehmen, aber kein WebP, betagte Content-Management-Systeme, E-Mail-Newsletter und Software aus der Zeit vor WebP. WebP in GIF umzuwandeln ist eine Frage der Kompatibilität.',
       'Die wichtigste Grenze ist die Farbe. Ein GIF enthält höchstens 256 Farben, ImgAlchemy erstellt dafür die bestmögliche Palette für dein Bild. Fotos können etwas Streifenbildung zeigen, Logos, Icons und flächige Illustrationen werden dagegen sauber umgewandelt. In den Einstellungen kannst du die Farbanzahl senken, um die Datei zu verkleinern.',
-      'Transparenz bleibt erhalten, aber GIF kennt nur vollständig transparente oder vollständig deckende Pixel, weiche Kanten werden also hart. Ein animiertes WebP wird vorerst zu einem statischen GIF des ersten Frames. Für Fotos, die du breit teilen willst, liefert WebP in JPG ein schöneres und kleineres Ergebnis.',
+      'Transparenz bleibt erhalten, aber GIF kennt nur vollständig transparente oder vollständig deckende Pixel, weiche Kanten werden also hart. Ein animiertes WebP wird zu einem animierten GIF mit denselben Frames und demselben Tempo, meist aber zu einer größeren Datei: Weniger Farben oder nur jeder zweite Frame machen sie kleiner. Für Fotos, die du breit teilen willst, liefert WebP in JPG ein schöneres und kleineres Ergebnis.',
       'Bei Stickern und einfachen Grafiken mit wenigen Farben ist das GIF oft klein und vom WebP nicht zu unterscheiden.',
     ],
     faq: [
@@ -502,7 +502,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Bleibt bei WebP zu GIF die Animation erhalten?',
-        a: 'Noch nicht. Du bekommst ein statisches GIF des ersten Frames.',
+        a: 'Ja. Aus einem animierten WebP wird ein animiertes GIF mit denselben Frames, demselben Tempo und gleich vielen Wiederholungen.',
       },
       {
         q: 'Wie wird das GIF kleiner?',
@@ -513,7 +513,39 @@ export const pairs: SeoContent['pairs'] = {
         a: 'Ja, aber GIF kennt nur Transparenz an oder aus, halbtransparente Kanten werden also entweder deckend oder transparent.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'apng-to-gif': {
+    title: 'APNG in GIF umwandeln – kostenlos & privat',
+    description:
+      'Animierte PNG-Dateien in GIFs umwandeln, die überall laufen, mit allen Frames und ihrem Tempo. Kostenlos, im Browser, ohne Upload.',
+    answer:
+      'Um APNG in GIF umzuwandeln, zieh die animierten PNG-Dateien auf ImgAlchemy und lade die GIFs herunter. Alle Frames bleiben erhalten, es ist kostenlos, und die Dateien bleiben auf deinem Gerät.',
+    explainer: [
+      'APNG ist die animierte Variante von PNG. Es zeigt Millionen Farben und weiche Transparenz, und jeder aktuelle Browser spielt es ab. Anderswo sieht das anders aus: E-Mail-Programme, Office-Pakete, ältere Handys und etliche Messenger zeigen nur ein eingefrorenes erstes Bild. GIF ist das Animationsformat, das alle verstehen.',
+      'ImgAlchemy liest jeden Frame des APNG mit Position, Dauer und Überblendung und schreibt ein GIF im selben Rhythmus. Für die ganze Animation wird eine gemeinsame Palette mit höchstens 256 Farben gewählt, damit die Farben nicht von Frame zu Frame flackern, und Dithering deutet die fehlenden Töne an.',
+      'Zwei Dinge ändern sich. Halbtransparente Pixel werden ganz transparent oder ganz deckend, weil GIF nichts dazwischen kennt, und Animationen mit Fotos oder Verläufen können größer werden. Kleiner wird die Datei mit weniger Farben, ohne jeden zweiten Frame oder mit einer maximalen Dateigröße auf der Seite „GIF optimieren“.',
+      'Typische Fälle sind animierte Sticker, als APNG gespeicherte Bildschirmaufnahmen, Ladeanzeigen und Emojis aus Designprogrammen. Ein normales PNG ohne Animation funktioniert ebenfalls und ergibt ein statisches GIF.',
+    ],
+    faq: [
+      {
+        q: 'Was ist der Unterschied zwischen APNG und GIF?',
+        a: 'APNG bietet Millionen Farben und weiche Transparenz, GIF nur 256 Farben und Transparenz an oder aus. Dafür verstehen weit mehr Apps GIF.',
+      },
+      {
+        q: 'Woran erkenne ich, ob mein PNG animiert ist?',
+        a: 'Öffne es im Browser: Ein APNG bewegt sich. Nach der Umwandlung zeigt auch die Dateikarte, wie viele Frames übernommen wurden.',
+      },
+      {
+        q: 'Wird das GIF größer als das APNG?',
+        a: 'Manchmal, vor allem bei Fotos und Verläufen. Flächige Zeichnungen mit wenigen Farben werden oft kleiner.',
+      },
+      {
+        q: 'Bleibt die Geschwindigkeit der Animation gleich?',
+        a: 'Ja, Frame für Frame. In den Einstellungen kannst du sie auch verlangsamen oder beschleunigen, von ×0,5 bis ×2.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jfif-to-jpg': {
     title: 'JFIF in JPG umwandeln – kostenlos & privat',
@@ -615,45 +647,46 @@ export const pairs: SeoContent['pairs'] = {
   'raw-to-jpg': {
     title: 'RAW in JPG umwandeln – kostenlos',
     description:
-      'Kamera-RAW-Dateien (NEF, CR2, ARW, DNG und mehr) kostenlos in JPG umwandeln. Verarbeitet auf unserem sicheren Server, nach spätestens 1 Stunde gelöscht.',
+      'Kamera-RAW (NEF, CR2, CR3, ARW, DNG und mehr) kostenlos im Browser in JPG umwandeln. Ohne Upload, ohne Anmeldung, auch ganze Ordner.',
     answer:
-      'Um RAW in JPG umzuwandeln, zieh deine Kameradateien auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade die JPGs herunter. Das ist kostenlos, und die Dateien werden innerhalb einer Stunde gelöscht.',
+      'Um RAW in JPG umzuwandeln, zieh deine Kameradateien auf ImgAlchemy und lade die JPGs herunter. Jedes stammt aus der JPEG-Vorschau, die deine Kamera in der RAW-Datei gespeichert hat, und nichts verlässt dein Gerät.',
     explainer: [
-      'Eine RAW-Datei enthält, was der Kamerasensor aufgezeichnet hat, noch vor jeder Verarbeitung: Nikon NEF, Canon CR2 und CR3, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF und Adobe DNG sind allesamt RAW-Formate. Sie speichern weit mehr Informationen als ein JPG, was beim Anpassen von Belichtung und Weißabgleich enorm hilft, sind aber groß und brauchen spezielle Software.',
-      'Browser können RAW-Dateien nicht lesen, deshalb läuft diese Umwandlung auf unserem Server mit LibRaw, der Open-Source-Bibliothek hinter vielen RAW-Werkzeugen. Sie übernimmt den Weißabgleich deiner Kamera und erzeugt ein normales sRGB-Bild, das wir als JPG speichern. Das Ergebnis kommt dem Foto nahe, das du auf dem Kameradisplay gesehen hast, und ist bereit zum Teilen.',
-      'Das ist eine schnelle Entwicklung, kein Ersatz für einen vollwertigen RAW-Konverter: Es gibt keine manuelle Belichtungskorrektur und kein Color Grading. Vor dem Hochladen fragen wir immer nach deiner Zustimmung. Die Dateien werden innerhalb einer Stunde gelöscht, kostenlos sind 20 Cloud-Umwandlungen pro Tag möglich, und jede Datei darf bis zu 50 MB groß sein.',
+      'Eine RAW-Datei enthält, was der Kamerasensor vor jeder Verarbeitung aufgezeichnet hat: Nikon NEF, Canon CR2 und CR3, Sony ARW, Fujifilm RAF, Panasonic RW2, Olympus ORF und Adobe DNG sind RAW-Formate. Sie bewahren viel mehr Informationen als ein JPG, ideal für die Bearbeitung, sind aber groß und brauchen spezielle Software.',
+      'Neben den Sensordaten speichert fast jede Kamera auch ein fertiges JPEG: das Bild, das du beim Durchsehen auf dem Display siehst. ImgAlchemy findet das größte davon, dreht es richtig herum und wandelt es um. Die Farben sind die deiner Kamera, und ein ganzer Ordner ist in Sekunden fertig.',
+      'Das ist keine RAW-Entwicklung: Belichtung und Weißabgleich lassen sich hier nicht ändern. Die meisten neueren Kameras speichern die Vorschau in voller Größe, manche älteren Modelle nur verkleinert; deshalb zeigt jede Dateikarte die Auflösung, die du bekommst. Für ernsthafte Bearbeitung behältst du die RAW-Datei und nutzt einen RAW-Konverter.',
+      'Fertige JPGs lädst du einzeln oder gesammelt als ZIP herunter, und auf Wunsch bleibt das Aufnahmedatum für deine Galerie erhalten.',
     ],
     faq: [
       {
         q: 'Welche RAW-Formate kann ich umwandeln?',
-        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF, RW2 und weitere Formate, die LibRaw unterstützt.',
+        a: 'NEF, NRW, CR2, CR3, ARW, DNG, ORF, RAF und RW2.',
       },
       {
-        q: 'Warum brauchen RAW-Dateien einen Server?',
-        a: 'Browser können Kamera-RAW nicht dekodieren, daher nutzen wir LibRaw auf unserem sicheren Server. Die Dateien werden innerhalb einer Stunde gelöscht.',
+        q: 'Werden meine RAW-Dateien hochgeladen?',
+        a: 'Nein. Dein Browser liest sie auf deinem Gerät, deshalb geht es auch bei sehr großen Dateien sofort los.',
       },
       {
         q: 'Sieht das JPG aus wie das JPG meiner Kamera?',
-        a: 'Ähnlich, weil der Weißabgleich der Kamera verwendet wird. Kameras wenden aber eigene Bildstile an, die LibRaw nicht exakt nachbildet.',
+        a: 'Ja. Es ist die Vorschau, die die Kamera selbst erstellt hat, mit ihren Farben und ihrem Bildstil.',
       },
       {
-        q: 'Gibt es ein Limit?',
-        a: 'Bis zu 50 MB pro Datei und 20 Cloud-Umwandlungen pro Tag, kostenlos. Formate, die dein Browser selbst umwandelt, sind unbegrenzt.',
+        q: 'Warum ist mein JPG kleiner als das Foto?',
+        a: 'Manche Kameras speichern nur eine verkleinerte Vorschau. Die Karte zeigt ihre Größe; ein RAW-Konverter kann das ganze Foto entwickeln.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'nef-to-jpg': {
     title: 'NEF in JPG umwandeln – Nikon-RAW gratis',
     description:
-      'Nikon-NEF-RAW-Fotos kostenlos in JPG umwandeln. Verarbeitet mit LibRaw auf unserem sicheren Server, innerhalb einer Stunde gelöscht.',
+      'Nikon-RAW-Fotos (NEF) kostenlos direkt im Browser in JPG umwandeln. Nichts wird hochgeladen, und ein ganzes Shooting geht auf einmal.',
     answer:
-      'Um NEF in JPG umzuwandeln, zieh deine Nikon-RAW-Dateien auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade die JPGs herunter. Das ist kostenlos, und die Dateien werden innerhalb einer Stunde gelöscht.',
+      'Um NEF in JPG umzuwandeln, zieh deine Nikon-RAW-Dateien auf ImgAlchemy und lade die JPGs herunter. Sie entstehen auf deinem eigenen Gerät aus dem JPEG, das deine Nikon in jeder NEF abgelegt hat.',
     explainer: [
-      'NEF steht für Nikon Electronic Format und ist das RAW-Format der Nikon-Kameras, von Einsteiger-DSLRs bis zu den spiegellosen Modellen der Z-Serie. Eine NEF-Datei enthält alle Daten, die der Sensor erfasst hat, meist mit 12 oder 14 Bit pro Kanal, dazu die Aufnahmeeinstellungen. Diese Flexibilität ist bei der Bearbeitung Gold wert, doch NEF-Dateien sind groß, und die meisten Handys, Websites und Office-Programme können sie nicht öffnen.',
-      'Als JPG erhältst du eine kleine, universelle Kopie zum Teilen, Hochladen oder Verschicken an jemanden ohne RAW-Software. Unser Server entwickelt die Datei mit LibRaw, übernimmt den von der Kamera gespeicherten Weißabgleich und speichert ein normales sRGB-JPG.',
-      'Weil Browser NEF nicht lesen können, fragen wir vor dem Hochladen nach deiner Zustimmung; die Dateien werden innerhalb einer Stunde gelöscht. Behalte die NEF-Originale: Für jede ernsthafte Bearbeitung in Nikon NX Studio, Lightroom oder darktable sind sie die beste Grundlage.',
-      'Praktisch ist das etwa nach einer Reise oder einer Feier: Du schickst Familie und Freunden schnell JPGs und bearbeitest die besten Aufnahmen später in Ruhe als NEF.',
+      'NEF steht für Nikon Electronic Format und ist das RAW-Format der Nikon-Kameras, von Einsteiger-DSLRs bis zur spiegellosen Z-Serie. Eine NEF bewahrt alle Sensordaten, meist mit 12 oder 14 Bit pro Kanal, samt den Kameraeinstellungen. Für die Bearbeitung ist das unbezahlbar, aber die Dateien sind groß, und die meisten Handys, Websites und Büroprogramme öffnen sie nicht.',
+      'Nikon-Kameras schreiben in jede NEF auch eine JPEG-Fassung des Fotos, meist in voller Auflösung. ImgAlchemy holt sie heraus, dreht sie richtig und speichert sie in der gewünschten Qualität. Du bekommst Picture Control und Weißabgleich so, wie sie an der Kamera eingestellt waren, ohne etwas zu installieren.',
+      'So sortierst, verschickst oder veröffentlichst du die Bilder eines Shootings am schnellsten. Behalte die NEF-Originale: Sie bleiben die beste Grundlage für gründliche Bearbeitung in NX Studio, Lightroom oder darktable, wo du Lichter und Schatten noch retten kannst.',
+      'Auch auf einem Handy oder Tablet klappt das, etwa unterwegs mit einer Speicherkarte und einem Kartenleser.',
     ],
     faq: [
       {
@@ -662,62 +695,62 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Verliert man bei NEF zu JPG Qualität?',
-        a: 'Das JPG enthält weniger Daten als die NEF, behalte also das Original für die Bearbeitung. Zum Ansehen und Teilen ist das JPG bestens geeignet.',
+        a: 'Das JPG enthält weniger Daten als die NEF, also behalte das Original zum Bearbeiten. Zum Ansehen und Teilen reicht das JPG völlig.',
       },
       {
         q: 'Werden NEF-Dateien von Z-Kameras unterstützt?',
-        a: 'Ja, sofern LibRaw das Kameramodell kennt, und das gilt für aktuelle Nikon-Kameras.',
+        a: 'Ja. Sie enthalten eine JPEG-Vorschau wie die der DSLRs, auch wenn die Sensordaten neuer komprimiert sind.',
       },
       {
-        q: 'Bleiben meine NEF-Dateien auf eurem Server?',
-        a: 'Nein. Sie werden sofort umgewandelt und innerhalb einer Stunde gelöscht; du kannst sie auch direkt selbst löschen.',
+        q: 'Verlassen meine NEF-Dateien den Computer?',
+        a: 'Nein. Dein Browser liest sie an Ort und Stelle und schickt sie nirgendwohin.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'cr2-to-jpg': {
     title: 'CR2 in JPG umwandeln – Canon-RAW gratis',
     description:
-      'Canon-CR2-RAW-Fotos kostenlos in JPG umwandeln, auf unserem sicheren Server mit LibRaw. Nach spätestens 1 Stunde gelöscht, ohne Anmeldung.',
+      'Canon-RAW-Fotos (CR2 und CR3) kostenlos auf deinem Gerät in JPG umwandeln. Ohne Upload, ohne Anmeldung, ohne Begrenzung der Anzahl.',
     answer:
-      'Um CR2 in JPG umzuwandeln, zieh deine Canon-RAW-Dateien auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade die JPGs herunter. Das ist kostenlos, und nichts wird länger als eine Stunde aufbewahrt.',
+      'Um CR2 in JPG umzuwandeln, zieh deine Canon-RAW-Dateien auf ImgAlchemy und lade die JPGs herunter. Das JPEG in voller Größe, das deine Canon in jeder Datei gespeichert hat, wird im Browser herausgeholt.',
     explainer: [
-      'CR2 ist das RAW-Format, das Canon über ein Jahrzehnt lang genutzt hat, etwa von 2004 bis 2018, in EOS-Kameras wie der 5D, 6D, 7D und den Einsteigermodellen. Neuere Canon-Kameras speichern CR3. Wie jede RAW-Datei enthält eine CR2 die unbearbeiteten Sensordaten: viel Spielraum für die Bearbeitung, aber eine Datei, die die meisten Alltags-Apps nicht öffnen.',
-      'Die Umwandlung von CR2 in JPG liefert ein teilbares Foto mit dem Weißabgleich, den deine Kamera gespeichert hat. Entwickelt wird mit LibRaw auf unserem sicheren Server, denn kein Browser kann CR2 dekodieren. Heraus kommt ein normales sRGB-JPG in der Qualität deiner Wahl.',
-      'Hast du viele CR2-Dateien, zieh sie alle auf einmal hinein: Sie werden nacheinander verarbeitet, und du kannst alles als ZIP herunterladen. Kostenlos sind 20 Cloud-Umwandlungen pro Tag und Dateien bis 50 MB. CR3-Dateien funktionieren genauso.',
-      'Das ist praktisch, wenn du alte Fotoarchive auf der Festplatte durchsiehst: Die JPGs lassen sich auf jedem Gerät anzeigen und mit anderen teilen, während die CR2-Dateien als Originale für eine spätere Bearbeitung erhalten bleiben.',
+      'CR2 ist das RAW-Format, das Canon mehr als ein Jahrzehnt lang verwendet hat, etwa von 2004 bis 2018, in EOS-Kameras wie der 5D, 6D, 7D und den dreistelligen Modellen. Neuere Canon-Kameras speichern CR3. Wie jede RAW-Datei enthält eine CR2 die unverarbeiteten Sensordaten: viel Spielraum beim Bearbeiten, aber die meisten Alltagsprogramme öffnen sie nicht.',
+      'Kaum jemand weiß, dass in einer CR2 auch ein fertiges JPEG des Fotos steckt, normalerweise so groß wie das Foto selbst. ImgAlchemy liest dieses Bild, richtet Hochformate auf und wandelt es in der gewünschten Qualität um. Das Ergebnis entspricht dem, was du auf dem Kameradisplay gesehen hast.',
+      'Wenn du viele CR2-Dateien hast, zieh sie alle auf einmal hinein und lade alles als ZIP herunter. CR3-Dateien funktionieren genauso. Um Belichtung oder Weißabgleich nachträglich zu ändern, öffne besser das Original in Canon Digital Photo Professional oder einem anderen RAW-Konverter.',
+      'Auf Wunsch übernimmt das JPG auch das Aufnahmedatum, damit deine Galerie die Bilder richtig sortiert.',
     ],
     faq: [
       {
         q: 'Was ist der Unterschied zwischen CR2 und CR3?',
-        a: 'CR3 ist das neuere RAW-Format von Canon, seit 2018 im Einsatz und mit kleineren Dateien. Beide lassen sich hier in JPG umwandeln.',
+        a: 'CR3 ist das neuere Canon-RAW-Format, seit 2018 im Einsatz, mit kleineren Dateien. Beide lassen sich hier in JPG umwandeln.',
       },
       {
         q: 'Kann ich CR2 auf dem Handy in JPG umwandeln?',
-        a: 'Ja. Das Handy schickt die Datei an unseren Server, der sie entwickelt und das JPG zurückschickt.',
+        a: 'Ja. Öffne diese Seite im Browser des Handys und wähle die Dateien aus: Die Umwandlung läuft auf dem Handy.',
       },
       {
-        q: 'Warum wirkt das JPG flauer als auf meiner Kamera?',
-        a: 'Kameras wenden auf ihre eigenen JPGs Bildstile an. Unsere Entwicklung ist neutral und nutzt den Weißabgleich der Kamera.',
+        q: 'Behält das JPG die Farben meiner Canon?',
+        a: 'Ja. Die Kamera hat es selbst erstellt, mit dem Bildstil und dem Weißabgleich der Aufnahme.',
       },
       {
-        q: 'Wie lange werden CR2-Dateien aufbewahrt?',
-        a: 'Sie werden innerhalb einer Stunde gelöscht, und du kannst sie direkt nach dem Herunterladen selbst löschen.',
+        q: 'Gibt es eine Größenbegrenzung für CR2-Dateien?',
+        a: 'Keine feste. Eine übliche CR2 mit 20 bis 40 MB ist auf einem neueren Gerät im Nu umgewandelt.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'dng-to-jpg': {
     title: 'DNG in JPG umwandeln – kostenlos & privat',
     description:
-      'DNG-RAW-Fotos von Smartphones und Kameras kostenlos in JPG umwandeln. Verarbeitet auf unserem sicheren Server, innerhalb einer Stunde gelöscht.',
+      'DNG-Fotos von Handys und Kameras kostenlos in JPG umwandeln. Die Dateien bleiben auf deinem Gerät, die JPGs sind in Sekunden fertig.',
     answer:
-      'Um DNG in JPG umzuwandeln, zieh die DNG-Dateien auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade die JPGs herunter. Das ist kostenlos, und die Dateien werden innerhalb einer Stunde gelöscht.',
+      'Um DNG in JPG umzuwandeln, zieh die Dateien auf ImgAlchemy und lade die JPGs herunter. Dein Browser holt die JPEG-Vorschau aus jeder DNG, ohne die Datei irgendwohin zu schicken.',
     explainer: [
-      'DNG, das Digital Negative, ist ein offenes RAW-Format, das Adobe 2004 veröffentlicht hat. Manche Kameras wie Modelle von Leica und Pentax speichern direkt DNG, Smartphones nutzen es für ihre Pro- oder RAW-Modi, darunter Apple ProRAW auf dem iPhone, und Fotografen wandeln andere RAW-Formate zur Archivierung in DNG um.',
-      'Technisch basiert DNG auf TIFF, das Bild darin sind aber rohe Sensordaten, die erst entwickelt werden müssen. Deshalb zeigen Browser und die meisten Apps es nicht an, und deshalb entwickeln wir es auf unserem sicheren Server mit LibRaw – mit dem Weißabgleich der Kamera –, bevor wir ein normales JPG speichern.',
-      'DNG-Dateien vom Handy können groß sein, oft 20 bis 40 MB; unser kostenloses Cloud-Limit liegt bei 50 MB pro Datei und 20 Umwandlungen pro Tag. Wir fragen immer, bevor etwas hochgeladen wird, und die Dateien werden innerhalb einer Stunde gelöscht. Behalte die DNG, wenn du das Foto später bearbeiten willst.',
-      'Das Ergebnis ist ein normales sRGB-JPG, bereit für jedes Handy, jede Website und jeden Fotodienst.',
+      'DNG, das digitale Negativ, ist ein offenes RAW-Format, das Adobe 2004 veröffentlicht hat. Manche Kameras, etwa von Leica und Pentax, speichern direkt DNG, Smartphones nutzen es für ihre Profi- oder RAW-Modi, darunter Apple ProRAW auf dem iPhone, und Fotografen wandeln andere RAW-Formate zum Archivieren in DNG um.',
+      'Technisch basiert eine DNG auf TIFF, doch ihr Hauptbild besteht aus Sensordaten, die erst entwickelt werden müssen. Deshalb zeigen Browser und die meisten Programme sie nicht an. Die meisten DNG-Dateien enthalten zusätzlich eine JPEG-Vorschau, damit andere Software das Foto schnell darstellen kann. Genau diese Vorschau wandelt ImgAlchemy um.',
+      'Ihre Größe hängt von der App ab, die die Datei geschrieben hat: Adobe-Programme und viele Kameras können eine Vorschau in voller Größe einbetten, manche Handy-Apps nur eine kleine oder gar keine. Die Dateikarte nennt die Auflösung oder sagt klar, dass es keine Vorschau gibt. Behalte die DNG, wenn du das Foto später bearbeiten willst.',
+      'Das fertige JPG lässt sich überall öffnen, hochladen und drucken.',
     ],
     faq: [
       {
@@ -726,35 +759,35 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich iPhone-ProRAW-DNGs in JPG umwandeln?',
-        a: 'Ja. Zieh die DNG hierher; sie wird auf unserem sicheren Server entwickelt und kommt als JPG zurück.',
+        a: 'Ja, wenn die Datei eine JPEG-Vorschau enthält. Fehlt sie, sagt es die Karte; die Fotos-App kann dann ein JPG exportieren.',
       },
       {
         q: 'Warum ist meine DNG-Datei so groß?',
-        a: 'Sie enthält rohe Sensordaten mit hoher Bittiefe, manchmal plus zusätzliche Verarbeitungsdaten, und ist deshalb viel größer als ein JPG.',
+        a: 'Sie enthält Sensordaten mit hoher Genauigkeit, manchmal samt zusätzlicher Verarbeitungsdaten, und ist daher viel größer als ein JPG.',
       },
       {
         q: 'Ist es sicher, DNG in JPG umzuwandeln?',
-        a: 'Dateien werden nur mit deiner Zustimmung hochgeladen, sofort umgewandelt und innerhalb einer Stunde gelöscht. Standortdaten werden standardmäßig entfernt.',
+        a: 'Ja. Die Datei wird nie hochgeladen, und der Standort wird aus dem JPG entfernt, außer du willst ihn behalten.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'psd-to-png': {
     title: 'PSD in PNG umwandeln – kostenlos & privat',
     description:
-      'Photoshop-PSD-Dateien ohne Photoshop in PNG-Bilder umwandeln. Kostenlos, auf unserem sicheren Server, innerhalb einer Stunde gelöscht.',
+      'Photoshop-Dateien (PSD) ohne Photoshop in PNG umwandeln, samt Transparenz. Kostenlos, im Browser und ganz ohne Upload.',
     answer:
-      'Um PSD in PNG umzuwandeln, zieh die PSD-Dateien auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade die PNGs herunter. Das ist kostenlos, und die Dateien werden innerhalb einer Stunde gelöscht.',
+      'Um PSD in PNG umzuwandeln, zieh die Dateien auf ImgAlchemy und lade die PNGs herunter. Dein Browser liest das reduzierte Bild, das Photoshop gespeichert hat, und dein Entwurf bleibt auf deinem Gerät.',
     explainer: [
-      'PSD ist das Arbeitsformat von Adobe Photoshop. Es speichert Ebenen, Masken, Einstellungsebenen und Text getrennt – genau das macht es bearbeitbar, und genau deshalb kann ein Browser oder die meisten Bildbetrachter eine PSD nicht öffnen.',
-      'Zum Glück legt Photoshop in jeder PSD ein zusammengefügtes Gesamtbild ab, wenn „Kompatibilität maximieren“ aktiv ist, und das ist standardmäßig der Fall. ImgAlchemy liest dieses Gesamtbild mit ImageMagick auf unserem sicheren Server und speichert es als PNG, Transparenz inklusive. Du bekommst genau das, wie das Dokument beim letzten Speichern aussah.',
-      'Ebenen werden nicht einzeln exportiert, und wurde eine PSD ohne die Kompatibilitätsoption gespeichert, fehlt das Gesamtbild womöglich; erneutes Speichern mit aktivierter Option behebt das. Weil PSD einen Server braucht, fragen wir vor dem Hochladen; die Dateien werden innerhalb einer Stunde gelöscht, mit 20 kostenlosen Cloud-Umwandlungen pro Tag und bis zu 50 MB pro Datei.',
-      'So kannst du ein Design ganz einfach mit Kunden oder Kollegen teilen, die kein Photoshop nutzen.',
+      'PSD ist das Arbeitsformat von Adobe Photoshop. Es speichert Ebenen, Masken, Einstellungsebenen und Text getrennt. Das macht es bearbeitbar, und deshalb lässt sich eine PSD weder im Browser noch in den meisten Bildbetrachtern öffnen.',
+      'Zum Glück legt Photoshop in jeder PSD ein zusammengefügtes Gesamtbild ab, wenn „Kompatibilität maximieren“ aktiv ist, und das ist der Standard. ImgAlchemy liest dieses Bild und speichert es als PNG mit Transparenz. Du bekommst das Dokument so, wie es beim letzten Speichern aussah, einschließlich Effekten und Schriften, die dir fehlen.',
+      'Unterstützt werden Dokumente in RGB, CMYK, Graustufen und indizierten Farben mit 8, 16 oder 32 Bit pro Kanal. Ebenen werden nicht einzeln exportiert. Wurde eine PSD ohne die Kompatibilitätsoption gespeichert, gibt es nichts zu lesen: Dann erscheint ein Hinweis statt eines leeren Bildes, und erneutes Speichern mit der Option behebt das.',
+      'So teilst du einen Entwurf ganz einfach mit Kunden oder Kollegen, die kein Photoshop nutzen.',
     ],
     faq: [
       {
         q: 'Wie öffne ich eine PSD-Datei ohne Photoshop?',
-        a: 'Wandle sie hier in PNG um, um das Bild anzusehen und zu teilen. Zum Bearbeiten der Ebenen nutze ein Programm wie Photopea, GIMP oder Affinity Photo.',
+        a: 'Wandle sie hier in PNG um, um das Bild anzusehen und zu teilen. Zum Bearbeiten der Ebenen nimm ein Programm wie Photopea, GIMP oder Affinity Photo.',
       },
       {
         q: 'Bleibt bei PSD zu PNG die Transparenz erhalten?',
@@ -762,46 +795,74 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich jede Ebene als PNG exportieren?',
-        a: 'Hier nicht: Wir exportieren das zusammengefügte Bild. Ebenen einzeln exportierst du in einem Bildprogramm.',
+        a: 'Hier nicht: Wir exportieren das reduzierte Gesamtbild. Einzelne Ebenen exportierst du in einem Bildbearbeitungsprogramm.',
       },
       {
-        q: 'Warum sieht meine umgewandelte PSD anders aus?',
-        a: 'Das Gesamtbild wird beim Speichern abgelegt. Wurde die PSD ohne „Kompatibilität maximieren“ gespeichert, speichere sie mit dieser Option erneut.',
+        q: 'Warum weichen die Farben meiner PSD leicht ab?',
+        a: 'Ein CMYK-Dokument oder eines mit großem Farbraum wird vereinfacht in Bildschirmfarben umgerechnet. Für exakte Farben wandle es vorher in Photoshop in sRGB um.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
   },
   'pdf-to-jpg': {
-    title: 'PDF in JPG umwandeln – gratis, 1. Seite',
+    title: 'PDF in JPG',
     description:
-      'Die erste Seite eines PDFs kostenlos in ein JPG-Bild umwandeln. Gerendert auf unserem sicheren Server, innerhalb einer Stunde gelöscht.',
-    answer:
-      'Um PDF in JPG umzuwandeln, zieh das PDF auf ImgAlchemy, stimm der Nutzung unseres sicheren Servers zu und lade das JPG der ersten Seite herunter. Das ist kostenlos, und die Datei wird innerhalb einer Stunde gelöscht.',
+      'Wandle PDF-Seiten im Browser in JPG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    answer: 'Wandle PDF-Seiten im Browser in JPG um. Wähle die Auflösung und die Hintergrundfarbe.',
     explainer: [
-      'PDF ist für Dokumente gemacht, nicht für Bilder. Brauchst du ein Bild einer Seite – um einen Flyer in sozialen Netzwerken zu posten, eine Seite in eine Präsentation einzufügen, ein Dokument als Vorschau zu zeigen oder es dort hochzuladen, wo nur Bilder erlaubt sind –, ist JPG das passende Format.',
-      'Unser Server rendert die Seite mit PDFium, der PDF-Engine des Chrome-Browsers, mit 150 dpi. Das ergibt ein scharfes Bild für Bildschirm und Dokumente, das anschließend als JPG gespeichert wird. Text, Vektorgrafiken und Fotos der Seite werden so gerendert, wie sie in einem PDF-Reader erscheinen.',
-      'Vorerst wird nur die erste Seite umgewandelt; ein vollständiger Export aller Seiten ist geplant. Dateien werden nur mit deiner Zustimmung hochgeladen und innerhalb einer Stunde gelöscht, kostenlos sind 20 Cloud-Umwandlungen pro Tag und 50 MB pro Datei.',
-      'Besteht eine Seite vor allem aus Text oder Strichzeichnungen, wähle lieber PNG als Zielformat: Die Buchstaben bleiben schärfer, und die Datei ist oft kleiner als ein JPG.',
+      'JPG spart Platz bei Seiten mit vielen Fotos. Lass das Feld leer, um das gesamte Dokument in JPG umzuwandeln. Mit der Eingabe 1-3,5 erhältst du die ersten drei Seiten und die fünfte Seite. Der Name jeder JPG-Datei enthält die ursprüngliche Seitenzahl. So findest du die Vorlage auch dann wieder, wenn du ein ganzes Kapitel auslässt.',
+      'Die Einstellung gilt für alle ausgewählten Seiten. Beginne mit 150 DPI für eine gut lesbare JPG-Datei auf dem Bildschirm. Wähle 72 DPI für kleine Vorschaubilder und 300 DPI für feine Details im Druck. Bei doppelter Auflösung hat jede Seite viermal so viele Pixel. Teste eine einzelne Seite, bevor du ein langes Dokument in JPG umwandelst.',
+      'Lade jedes JPG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP. Öffne eine Seite in Originalgröße und prüfe die Hintergrundfarbe und kleine Buchstaben, bevor du die übrigen JPG-Bilder an andere weitergibst. Der Browser erstellt die JPG-Bilder lokal. Entferne vorher den Passwortschutz.',
     ],
     faq: [
       {
-        q: 'Kann ich alle Seiten eines PDFs in JPG umwandeln?',
-        a: 'Noch nicht: Umgewandelt wird die erste Seite. Der Export aller Seiten ist geplant.',
+        q: 'Welche Seiten werden zu JPG?',
+        a: 'Lass das Feld leer, um das gesamte Dokument in JPG umzuwandeln.',
       },
       {
-        q: 'Welche Auflösung hat das JPG?',
-        a: 'Die Seite wird mit 150 dpi gerendert. Eine A4-Seite ergibt ein Bild von etwa 1240 × 1754 Pixeln.',
+        q: 'Welche Auflösung eignet sich für JPG?',
+        a: 'Beginne mit 150 DPI für eine gut lesbare JPG-Datei auf dem Bildschirm.',
       },
       {
-        q: 'Ist es sicher, ein PDF hochzuladen?',
-        a: 'Dateien werden nur mit deiner Zustimmung gesendet, sofort umgewandelt und innerhalb einer Stunde gelöscht. Vertrauliche Dokumente lädst du am besten bei keinem Onlinedienst hoch.',
+        q: 'Wie speichere ich mehrere JPG-Bilder?',
+        a: 'Lade jedes JPG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP.',
       },
       {
-        q: 'Sollte ich PDF lieber in PNG umwandeln?',
-        a: 'Bei Seiten voller Text und Diagramme liefert PNG schärfere Buchstaben; wähle im Konverter PNG als Zielformat.',
+        q: 'Muss ich für JPG die PDF hochladen?',
+        a: 'Der Browser erstellt die JPG-Bilder lokal.',
       },
     ],
-    updated: UPDATED,
+    updated: '2026-12-18',
+  },
+  'pdf-to-png': {
+    title: 'PDF in PNG',
+    description:
+      'Wandle PDF-Seiten im Browser in PNG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    answer: 'Wandle PDF-Seiten im Browser in PNG um. Wähle die Auflösung und die Hintergrundfarbe.',
+    explainer: [
+      'PNG bewahrt die scharfen Kanten von Buchstaben und Linien. Lass das Feld leer, um das gesamte Dokument in PNG umzuwandeln. Mit der Eingabe 1-3,5 erhältst du die ersten drei Seiten und die fünfte Seite. Der Name jeder PNG-Datei enthält die ursprüngliche Seitenzahl. So findest du die Vorlage auch dann wieder, wenn du ein ganzes Kapitel auslässt.',
+      'Die Einstellung gilt für alle ausgewählten Seiten. Beginne mit 150 DPI für eine gut lesbare PNG-Datei auf dem Bildschirm. Wähle 72 DPI für kleine Vorschaubilder und 300 DPI für feine Details im Druck. Bei doppelter Auflösung hat jede Seite viermal so viele Pixel. Teste eine einzelne Seite, bevor du ein langes Dokument in PNG umwandelst.',
+      'Lade jedes PNG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP. Öffne eine Seite in Originalgröße und prüfe die Hintergrundfarbe und kleine Buchstaben, bevor du die übrigen PNG-Bilder an andere weitergibst. Der Browser erstellt die PNG-Bilder lokal. Entferne vorher den Passwortschutz.',
+    ],
+    faq: [
+      {
+        q: 'Welche Seiten werden zu PNG?',
+        a: 'Lass das Feld leer, um das gesamte Dokument in PNG umzuwandeln.',
+      },
+      {
+        q: 'Welche Auflösung eignet sich für PNG?',
+        a: 'Beginne mit 150 DPI für eine gut lesbare PNG-Datei auf dem Bildschirm.',
+      },
+      {
+        q: 'Wie speichere ich mehrere PNG-Bilder?',
+        a: 'Lade jedes PNG-Bild einzeln herunter oder speichere nach der Umwandlung alle Bilder als ZIP.',
+      },
+      {
+        q: 'Muss ich für PNG die PDF hochladen?',
+        a: 'Der Browser erstellt die PNG-Bilder lokal.',
+      },
+    ],
+    updated: '2026-12-18',
   },
   'jxl-to-jpg': {
     title: 'JPEG XL in JPG umwandeln – kostenlos & privat',
@@ -908,7 +969,7 @@ export const pairs: SeoContent['pairs'] = {
     explainer: [
       'GIF und PNG sind beide verlustfrei, aber PNG wurde in den 1990er-Jahren genau dafür entwickelt, GIF abzulösen. Es ist nicht auf 256 Farben beschränkt, unterstützt weiche, halbtransparente Kanten, und Bildbearbeitung, Office-Programme und Designtools kommen viel besser damit zurecht.',
       'Beim Umwandeln von GIF in PNG bleibt jedes Pixel genau so, wie es ist: Es geht keine Qualität verloren, und transparente Bereiche bleiben transparent. Das ist der richtige Schritt, wenn du eine alte GIF-Grafik bearbeiten, in ein Dokument einfügen oder als Sticker oder Overlay wiederverwenden willst. Das PNG ist oft sogar etwas kleiner, weil seine Kompression effizienter ist.',
-      'ImgAlchemy wandelt das erste Bild eines GIFs um. Bei einem animierten GIF bekommst du ein Standbild dieses ersten Bildes, und die Dateikarte zeigt dir, dass die Datei animiert war; so holst du dir schnell ein Vorschaubild oder Titelbild aus einer Animation.',
+      'Ein animiertes GIF wird zu einem animierten PNG, auch APNG genannt: gleiche Frames, gleiches Tempo, und jeder Browser spielt es ab. Apps, die APNG nicht kennen, zeigen das erste Bild wie ein normales PNG. Willst du bewusst ein Standbild aus einer Animation holen, wandle das GIF in JPG um: Dabei wird nur das erste Bild verwendet.',
       'Alte Website-Buttons, Cliparts und Diagramme im GIF-Format sind typische Kandidaten: Als PNG lassen sie sich überall öffnen und ohne Verlust nachbearbeiten. Auch große Sammlungen wandelst du in einem Rutsch um und lädst sie als ZIP herunter.',
     ],
     faq: [
@@ -918,7 +979,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Was passiert mit einem animierten GIF, das ich in PNG umwandle?',
-        a: 'Du bekommst das erste Bild als statisches PNG, und die Dateikarte weist darauf hin, dass das GIF animiert war.',
+        a: 'Es bleibt animiert: Das Ergebnis ist ein APNG mit allen Frames. Apps ohne APNG-Unterstützung zeigen einfach das erste Bild.',
       },
       {
         q: 'Behält das PNG den transparenten Hintergrund meines GIFs?',
@@ -929,7 +990,7 @@ export const pairs: SeoContent['pairs'] = {
         a: 'PNG hat keine Grenze von 256 Farben und wird von jedem Bildprogramm unterstützt, du kannst also retuschieren, umfärben und wieder speichern, ohne Qualität zu verlieren.',
       },
     ],
-    updated: '2026-12-05',
+    updated: '2026-12-18',
   },
   'ico-to-png': {
     title: 'ICO in PNG umwandeln – kostenlos & privat',

@@ -7,6 +7,9 @@ import {
   getFormat,
 } from '@imgalchemy/formats';
 
+import { METADATA_OUTPUTS } from './engine/capabilities.ts';
+import type { MetadataChoice } from './engine/local/metadata/types.ts';
+
 /**
  * Output settings (spec §8.3) as the settings panel edits them: one set of values per output
  * format, built from the registry's OptionDefs and remembered on the device.
@@ -18,21 +21,41 @@ export type Settings = Partial<Record<FormatId, FormatSettings>>;
 
 /**
  * Registry options this build can't honour on the device yet, so the panel doesn't offer
- * them: PNG palette quantization and compression level (no local encoder for them),
- * 10-bit AVIF (server only, roadmap step 9) and GIF dithering (gifenc has none).
+ * them: PNG palette quantization and compression level (no local encoder for them) and
+ * 10-bit AVIF (server only, roadmap step 9).
  */
 const NOT_LOCAL: Partial<Record<FormatId, readonly string[]>> = {
   png: ['compressionLevel', 'palette'],
   avif: ['bitDepth'],
-  // gifenc has no dithering.
-  gif: ['dithering'],
 };
+
+/** What happens to the metadata of the source files (spec §8.3): one choice for every format. */
+export interface MetadataSetting {
+  keep: 'none' | MetadataChoice['keep'];
+  /** Keep the GPS position and place names too: only ever with `all`. */
+  location: boolean;
+}
+
+export const NO_METADATA: MetadataSetting = { keep: 'none', location: false };
+export const METADATA_CHOICES = ['none', 'date', 'all'] as const;
+
+/** Anything unexpected means "remove everything", and location needs `all`. */
+export function sanitizeMetadata(raw: unknown): MetadataSetting {
+  if (!raw || typeof raw !== 'object') return NO_METADATA;
+  const { keep, location } = raw as Record<string, unknown>;
+  if (keep !== 'date' && keep !== 'all') return NO_METADATA;
+  return { keep, location: keep === 'all' && location === true };
+}
 
 /** The options the panel shows for this output format, in registry order. */
 export function visibleOptions(format: FormatId): OptionDef[] {
   const hidden = NOT_LOCAL[format] ?? [];
   return getFormat(format).options.filter((def) => !hidden.includes(def.key));
 }
+
+/** Loop count, speed, dropped frames: only offered when a file of the list is animated. */
+export const isAnimationOption = (def: OptionDef): boolean =>
+  'animationOnly' in def && def.animationOnly === true;
 
 const HEX_COLOR = /^#[0-9a-f]{6}$/i;
 
@@ -95,17 +118,22 @@ export type SummaryPart =
   | { kind: 'value'; labelKey: string; value: string; valueKey?: string }
   | { kind: 'flag'; labelKey: string }
   | { kind: 'background'; color: string }
-  | { kind: 'noMetadata' };
+  | { kind: 'noMetadata' | 'keepDate' | 'keepAll' | 'keepLocation' };
 
 /**
  * The summary line, in registry order: numbers and choices as "Label value", switches only
- * when on, the background color, and always "No metadata" (local conversions never copy
- * EXIF/GPS data).
+ * when on, the background color, and always what happens to the metadata.
  */
-export function summaryParts(format: FormatId, values: FormatSettings | undefined): SummaryPart[] {
+export function summaryParts(
+  format: FormatId,
+  values: FormatSettings | undefined,
+  metadata: MetadataSetting = NO_METADATA,
+): SummaryPart[] {
   const parts: SummaryPart[] = [];
   for (const def of visibleOptions(format)) {
     const value = valueOf(def, values);
+    // Animation settings only matter to animated files: shown once changed.
+    if (isAnimationOption(def) && value === def.default) continue;
     if (def.type === 'boolean') {
       if (value === true) parts.push({ kind: 'flag', labelKey: def.labelKey });
     } else if (def.type === 'color') {
@@ -120,17 +148,30 @@ export function summaryParts(format: FormatId, values: FormatSettings | undefine
       });
     }
   }
-  parts.push({ kind: 'noMetadata' });
+  const { keep, location } = METADATA_OUTPUTS.has(format) ? metadata : NO_METADATA;
+  parts.push({
+    kind:
+      keep === 'none'
+        ? 'noMetadata'
+        : keep === 'date'
+          ? 'keepDate'
+          : location
+            ? 'keepLocation'
+            : 'keepAll',
+  });
   return parts;
 }
 
 /** How a choice reads in the UI: ICO sizes "16,32,48,256" → "16, 32, 48, 256 px". */
 export function choiceLabel(def: OptionDef, value: OptionValue): string {
   if (def.key === 'sizes') return `${String(value).split(',').join(', ')} px`;
+  if (def.key === 'speed') return `×${String(value)}`;
   return String(value);
 }
 
-/** Choices that are words, not numbers, read from the messages: PDF page sizes. */
+/** Choices that are words, not numbers, read from the messages: PDF page sizes, loops. */
 export function choiceKey(def: OptionDef, value: OptionValue): string | undefined {
-  return def.key === 'pageSize' ? `options.pageSizes.${String(value)}` : undefined;
+  if (def.key === 'pageSize') return `options.pageSizes.${String(value)}`;
+  if (def.key === 'loop' && !/^\d+$/.test(String(value))) return `options.loops.${String(value)}`;
+  return undefined;
 }

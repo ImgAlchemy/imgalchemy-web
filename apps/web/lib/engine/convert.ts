@@ -1,7 +1,7 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
 import { WorkerPool } from './pool.ts';
-import type { ConvertResult, LocalEngine } from './types.ts';
+import type { ConvertResult, Edit, LocalEngine } from './types.ts';
 
 let pool: WorkerPool | null = null;
 
@@ -38,6 +38,7 @@ export async function convertLocally(
   engine: LocalEngine,
   options: ConvertOptions,
   signal?: AbortSignal,
+  edit?: Edit,
 ): Promise<ConvertResult> {
   const bitmap =
     from === 'svg'
@@ -48,5 +49,8 @@ export async function convertLocally(
         ? await createImageBitmap(file).catch(() => undefined)
         : undefined;
   const input = bitmap ? new ArrayBuffer(0) : await file.arrayBuffer();
-  return getPool().run({ input, from, to, engine, options, bitmap }, signal);
+  // The decoded bitmap has no metadata: send the file too when some is kept (HEIC in Safari).
+  const metadataSource =
+    bitmap && options.metadata && from !== 'svg' ? await file.arrayBuffer() : undefined;
+  return getPool().run({ input, from, to, engine, options, bitmap, metadataSource, edit }, signal);
 }

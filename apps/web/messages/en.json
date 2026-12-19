@@ -1,20 +1,60 @@
 {
+  "updateApp": "Update available · Reload",
   "metadata": {
     "title": "ImgAlchemy — Free & Private Image Converter",
     "description": "Turn any image into any format: HEIC, WebP, AVIF, PNG, JPG and more. Free, no sign-up, and your files never leave your device."
   },
+  "pages": {
+    "range": "Pages (blank for all)",
+    "color": "Background",
+    "render": "Render pages",
+    "remove": "Remove PDF",
+    "invalid": "Invalid page range",
+    "locked": "Password-protected PDF. Unlock it first.",
+    "failed": "Cannot read this PDF. Check the document or lower the resolution."
+  },
   "a11y": {
     "skipToContent": "Skip to content"
   },
+  "edit": {
+    "crop": "Crop images",
+    "rotate": "Rotate images",
+    "pick": "Choose photos",
+    "keys": "Move with arrows, resize with Shift + arrows",
+    "left": "Rotate left",
+    "right": "Rotate right",
+    "horizontal": "Flip horizontally",
+    "vertical": "Flip vertically",
+    "batch": "Transform all",
+    "ratio": "Ratio",
+    "free": "Free",
+    "width": "Width",
+    "height": "Height",
+    "same": "Center all with this ratio",
+    "source": "Original format",
+    "export": "Export",
+    "error": "Cannot process this image",
+    "q": "Where are edits made?",
+    "a": "Crop, rotate and flip photos in your browser. Images stay on this device."
+  },
   "header": {
     "home": "ImgAlchemy home",
+    "actions": {
+      "converter": "Convert",
+      "compress": "Compress",
+      "resize": "Resize",
+      "optimizeGif": "Optimize GIF"
+    },
     "nav": {
       "label": "Main",
       "tools": "Tools",
       "converter": "Image converter",
       "formats": "Formats",
       "compress": "Compress images",
-      "resize": "Resize images"
+      "resize": "Resize images",
+      "optimizeGif": "Optimize GIFs",
+      "watermark": "Add a watermark",
+      "blur": "Blur part of an image"
     }
   },
   "language": {
@@ -41,12 +81,16 @@
   },
   "home": {
     "hero": {
-      "title": "Turn any image into any format",
-      "subtitle": "Convert HEIC, WebP, AVIF, PNG, JPG and more. Your files never leave your device.",
+      "title": "Image converter",
+      "subtitle": "Convert one image or a batch of HEIC, WebP, AVIF, PNG or JPG files.",
       "free": "Free · No sign-up · No ads"
     }
   },
   "formats": {
+    "search": "Name or extension",
+    "clear": "Clear search",
+    "results": "Formats shown: {count} of {total}",
+    "empty": "No matches. Try another name or extension.",
     "title": "Supported formats",
     "intro": "Every format ImgAlchemy can read and write. Most conversions happen on your device; a few need our secure server, which deletes your files within 1 hour.",
     "format": "Format",
@@ -67,18 +111,35 @@
   "dropzone": {
     "title": "Drop your images here",
     "dropping": "Drop to add your images",
-    "or": "or",
     "choose": "Choose images",
     "chooseFolder": "Choose a folder",
-    "paste": "You can also paste an image with {shortcut}.",
+    "paste": "You can also paste an image or its link with {shortcut}.",
     "privacy": "Your files never leave your device",
     "accepted": "Accepted: {formats}"
+  },
+  "url": {
+    "label": "Or add an image from a link",
+    "add": "Add",
+    "cancel": "Cancel",
+    "loading": "Downloading the image…",
+    "hint": "Your browser downloads it directly from its site, never through a server of ours.",
+    "invalid": "Enter a link that starts with https:// or http://.",
+    "blocked": "This site doesn't let other pages download its images, or it can't be reached. Save the image on your device, then add it here.",
+    "notFound": "The site didn't return the image. Check the link, or save the image on your device and add it here.",
+    "notImage": "This link opens a page or another kind of file, not an image. Right-click the image and copy its address.",
+    "tooLarge": "This image is too large to add from a link (max {max} MB). Save it on your device, then add it here.",
+    "offline": "You're offline. Try again once you're connected.",
+    "timeout": "The site took too long to answer. Try again, or save the image on your device and add it here."
   },
   "queue": {
     "title": "{count, plural, one {# file} other {# files}}",
     "clear": "Clear all",
     "added": "{count, plural, one {# file added} other {# files added}}",
     "manyFiles": "That's a lot of files ({count}). Conversion will take a while, and you can keep using the page.",
+    "results": "Batch results",
+    "original": "Original",
+    "output": "Converted",
+    "downloadReady": "Download {count} files (ZIP)",
     "downloadAll": "Download all (ZIP)",
     "zipping": "Preparing the ZIP…",
     "zipError": "The ZIP couldn't be created. Try again.",
@@ -97,7 +158,10 @@
     "retryShort": "Retry",
     "badgeDevice": "On your device",
     "badgeCloud": "Secure cloud",
-    "deleteFromServer": "Delete {name} from our server now"
+    "deleteFromServer": "Delete {name} from our server now",
+    "compare": "Compare {name} with the original",
+    "compareShort": "Compare",
+    "ownQuality": "Quality {quality}, for this file only."
   },
   "rejected": {
     "title": "{count, plural, one {# file couldn't be added} other {# files couldn't be added}}",
@@ -131,7 +195,7 @@
     "larger": "{percent} larger",
     "largerTip": "Larger than the original: try another format or a lower quality.",
     "firstPage": "Only the first page was converted (the file has {pages} pages).",
-    "firstFrame": "Animated GIF: only the first frame was kept.",
+    "firstFrame": "Animated image: only the first frame was kept.",
     "deletedFromServer": "Deleted from our server.",
     "problem": {
       "corrupt": "This file seems damaged and couldn't be read.",
@@ -145,17 +209,45 @@
       "offline": "You're offline — will retry when you're back.",
       "expired": "The converted file was already deleted from our server. Convert it again.",
       "timeout": "The conversion took too long. Try a smaller file.",
-      "soon": "Converting {from} to {to} is coming soon."
+      "soon": "Converting {from} to {to} is coming soon.",
+      "noComposite": "This PSD was saved without its flattened image. In Photoshop, turn on “Maximize compatibility” and save it again.",
+      "colorMode": "This PSD uses a color mode that can't be read here. Convert it to RGB in Photoshop and save it again.",
+      "noPreview": "This RAW file has no JPEG preview inside, so it can't be converted here.",
+      "animationTooLarge": "This animation has too many frames for its size to be converted on this device."
     },
-    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller."
+    "targetMissed": "Still above the target size at the lowest quality: choose a larger size or make the image smaller.",
+    "animated": "Animation kept: {frames, plural, one {# frame} other {# frames}}.",
+    "kept": {
+      "list": "Kept: {details}",
+      "nothing": "The original has no such details to keep.",
+      "date": "capture date",
+      "camera": "camera details",
+      "text": "title and author",
+      "location": "location"
+    },
+    "rawPreview": "Made from the JPEG preview your camera saved in the RAW file (<size></size>), not from the sensor data."
   },
   "settings": {
     "title": "{format} settings",
     "close": "Close settings",
-    "metadata": "Location, camera details and other metadata are always removed.",
+    "metadata": {
+      "title": "Metadata",
+      "none": "Remove everything",
+      "noneHint": "No date, camera details or location in the converted files. Best for sharing.",
+      "date": "Keep the date and orientation",
+      "dateHint": "Your gallery keeps sorting the photos by the day they were taken.",
+      "all": "Keep everything except the location",
+      "allHint": "Date, camera and settings, title, author and copyright.",
+      "location": "Keep the location too",
+      "locationWarning": "Anyone who gets the file can see where the photo was taken, such as your home.",
+      "unsupported": "{format} files have no standard place for metadata: everything is removed."
+    },
     "rename": "File names",
     "renameHint": "{name} = original name, {ext} = new extension, {n} = position in the list.",
-    "renamePreview": "Example: {example}",
+    "originalName": "Original name",
+    "numberedName": "Name + number",
+    "numberOnly": "Number only",
+    "renamePreview": "Download preview",
     "autoConvert": "Convert automatically",
     "autoConvertHint": "When off, a Convert button starts the conversion.",
     "reset": "Reset to defaults",
@@ -165,7 +257,10 @@
       "whiteBackground": "White background",
       "blackBackground": "Black background",
       "background": "Background {color}",
-      "noMetadata": "No metadata"
+      "noMetadata": "No metadata",
+      "keepDate": "Date kept",
+      "keepAll": "Metadata kept, no location",
+      "keepLocation": "Metadata and location kept"
     }
   },
   "options": {
@@ -179,10 +274,18 @@
     "colors": "Colors",
     "pageSize": "Page size",
     "marginMm": "Margin (mm)",
+    "dithering": "Dithering",
+    "loop": "Plays",
+    "speed": "Speed",
+    "dropFrames": "Drop every other frame",
     "pageSizes": {
       "fit": "Image size",
       "a4": "A4",
       "letter": "US Letter"
+    },
+    "loops": {
+      "source": "As in the original",
+      "forever": "Forever"
     }
   },
   "cloud": {
@@ -205,6 +308,7 @@
     "compare": "How do {from} and {to} compare?",
     "faq": "Frequently asked questions",
     "related": "Related conversions",
+    "moreConversions": "More conversions",
     "popular": "Popular conversions",
     "updated": "Last updated: {date}",
     "pairLink": "{from} to {to}",
@@ -287,6 +391,27 @@
     "more": "Privacy policy",
     "label": "Cookie consent"
   },
+  "studio": {
+    "next": "Save PNG and process next image",
+    "keyboard": "Keyboard brush",
+    "cut": "Remove background",
+    "up": "Upscale image",
+    "cutInfo": "Cut out a subject locally and refine its edges with a brush.",
+    "upInfo": "Enlarge photos and illustrations by 2× or 4× on your device.",
+    "model": "Model",
+    "photo": "Photo",
+    "art": "Illustration",
+    "load": "On first use, download the model ({size} MB) and runtime (about {runtime} MB). Images stay on this device.",
+    "time": "Estimated time ≈ {seconds} s, depending on your device.",
+    "working": "Processing",
+    "limit": "Output limit is 8,000 px per side and 32 megapixels.",
+    "failed": "Processing failed. Check your connection or try a smaller JPEG, PNG or WebP to reduce memory use.",
+    "erase": "Erase",
+    "restore": "Restore",
+    "brush": "Brush radius",
+    "color": "Background color",
+    "compare": "Original on the left, result on the right"
+  },
   "tools": {
     "resize": {
       "title": "Resize",
@@ -307,14 +432,115 @@
         "cover": "Crop to fill",
         "fill": "Stretch"
       },
+      "swap": "Swap width and height",
+      "preview": "First image after resizing",
       "noEnlarge": "Don't enlarge smaller images",
       "hint": "Leave the width or the height empty to keep the proportions. Pick the output format below."
     },
     "compress": {
       "title": "Target size per image",
       "custom": "Other (KB)",
-      "hint": "Each image gets the best quality that fits. Works with JPG, WebP and AVIF.",
-      "notLossy": "This format has no quality to lower: choose JPG, WebP or AVIF below to aim for a size."
+      "hint": "Each image gets the best quality that fits. Works with JPG, WebP, AVIF and GIF.",
+      "invalid": "Enter a whole number from 1 to {max, number} KB. The target is still {current}.",
+      "notLossy": "This format has no quality to lower: choose JPG, WebP, AVIF or GIF below to aim for a size."
+    },
+    "optimizeGif": {
+      "title": "GIF settings",
+      "width": "Width",
+      "original": "Original",
+      "size": "Maximum size",
+      "noLimit": "No limit",
+      "hint": "To reach a size, dithering goes first, then colors, then frames. Proportions are always kept."
+    },
+    "watermark": {
+      "title": "Watermark",
+      "kind": "Kind of watermark",
+      "kinds": {
+        "text": "Text",
+        "logo": "Logo"
+      },
+      "text": "Watermark text",
+      "example": "© Your name",
+      "font": "Font",
+      "fonts": {
+        "sans": "Regular",
+        "bold": "Bold",
+        "mono": "Monospace"
+      },
+      "color": "Color",
+      "chooseLogo": "Choose a logo",
+      "changeLogo": "Change the logo",
+      "removeLogo": "Remove the logo",
+      "logoHint": "PNG or SVG with a transparent background works best. The logo stays in this browser and is never sent.",
+      "logoFailed": "This logo can’t be read. Use a PNG, SVG, WebP or JPG image under 10 MB.",
+      "place": "Position",
+      "places": {
+        "topLeft": "Top left",
+        "top": "Top center",
+        "topRight": "Top right",
+        "left": "Middle left",
+        "center": "Center",
+        "right": "Middle right",
+        "bottomLeft": "Bottom left",
+        "bottom": "Bottom center",
+        "bottomRight": "Bottom right",
+        "tiled": "Whole image"
+      },
+      "size": "Width (% of the image)",
+      "margin": "Margin (%)",
+      "spacing": "Spacing (%)",
+      "opacity": "Opacity (%)",
+      "rotation": "Rotation (°)",
+      "needText": "Type a text: your images are converted once there is a watermark.",
+      "needLogo": "Choose a logo: your images are converted once there is a watermark.",
+      "hint": "Sizes follow each image, so the watermark looks the same on the whole batch. These settings are remembered in this browser.",
+      "preview": "Preview of the watermark"
+    },
+    "blur": {
+      "title": "How to hide",
+      "mode": "Effect",
+      "modes": {
+        "blur": "Blur",
+        "pixelate": "Pixelate",
+        "cover": "Black box"
+      },
+      "strength": "Strength",
+      "hint": "Add your images, then choose what to hide in each one. For passwords, numbers or other text, use the black box."
     }
+  },
+  "compare": {
+    "title": "Compare",
+    "close": "Close the comparison",
+    "original": "Original",
+    "result": "Converted",
+    "divider": "Divider between the original and the converted image",
+    "dividerValue": "{percent} original",
+    "stage": "Image: arrow keys move it, + and − zoom",
+    "zoom": "Zoom",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit",
+    "qualityHint": "Only changes this file.",
+    "loading": "Loading the images…",
+    "failed": "These images can't be shown here, but you can still download the result.",
+    "updating": "Converting again…",
+    "updateFailed": "The new quality couldn't be applied. Try another one."
+  },
+  "areas": {
+    "title": "Choose what to hide:",
+    "open": "Choose areas: {name}",
+    "openShort": "Choose areas",
+    "editShort": "Areas",
+    "none": "Nothing hidden yet: choose at least one area to get the result.",
+    "count": "{count, plural, one {# hidden area} other {# hidden areas}}",
+    "area": "Area {number}: {width, number, percent} × {height, number, percent}, {left, number, percent} from the left, {top, number, percent} from the top",
+    "help": "Draw a rectangle on the image, or add an area. Arrow keys move it, Shift + arrows resize it, Delete removes it.",
+    "preview": "Image with the hidden areas",
+    "add": "Add an area",
+    "remove": "Remove the area",
+    "everywhere": "Same areas on all images",
+    "apply": "Apply",
+    "cancel": "Close without applying",
+    "failed": "This image can’t be shown here, so its areas can’t be chosen."
   }
 }

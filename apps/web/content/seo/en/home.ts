@@ -28,7 +28,7 @@ export const home: SeoContent['home'] = {
     },
     {
       q: 'What happens to the location and camera details of my photos?',
-      a: 'They are removed. Converted files keep no location, camera model or other metadata, which makes them safer to share.',
+      a: 'They are removed by default, so converted files are safer to share. In Settings you can keep the capture date, or every detail except the location, which has its own separate checkbox.',
     },
   ],
 };

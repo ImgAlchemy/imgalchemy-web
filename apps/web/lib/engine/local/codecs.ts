@@ -2,7 +2,7 @@ import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
 import { EngineError, type LocalEngine } from '../types.ts';
 import { encodeBmp } from './bmp.ts';
-import { encodeGif, gifFrameCount } from './gif.ts';
+import { encodeGif } from './gif.ts';
 import { buildIco, parseIcoSizes } from './ico.ts';
 import { type Pixels, flattenAlpha } from './pixels.ts';
 import { decodeTiff } from './tiff.ts';
@@ -47,10 +47,10 @@ function bitmapToPixels(bitmap: ImageBitmap): Pixels {
 
 export interface Decoded {
   pixels: Pixels;
+  /** RAW: size of the camera's JPEG preview the pixels come from. */
+  preview?: { width: number; height: number };
   /** Number of pages in the file, when the decoder knows (multi-page TIFF). */
   pages?: number;
-  /** More than one frame (animated GIF): only the first one is kept. */
-  frames?: number;
 }
 
 /**
@@ -67,13 +67,20 @@ export async function decode(input: ArrayBuffer, from: FormatId, mime: string): 
       return { pixels: await decodeNative(input, from, mime) };
     }
   }
+  if (from === 'psd') {
+    const { decodePsd } = await import('./psd.ts');
+    return { pixels: await decodePsd(input, MAX_PIXELS) };
+  }
+  if (from === 'raw') {
+    const { findPreview, orient } = await import('./raw.ts');
+    const found = findPreview(new Uint8Array(input));
+    if (!found) throw new EngineError('NO_PREVIEW', 'No JPEG preview in this RAW file.');
+    const jpeg = await decode(found.jpeg.slice().buffer, 'jpg', mimeOf('jpg'));
+    const pixels = orient(jpeg.pixels, found.orientation);
+    return { pixels, preview: { width: pixels.width, height: pixels.height } };
+  }
   try {
-    const pixels = await decodeNative(input, from, mime);
-    if (from === 'gif') {
-      const frames = gifFrameCount(new Uint8Array(input));
-      return frames > 1 ? { pixels, frames } : { pixels };
-    }
-    return { pixels };
+    return { pixels: await decodeNative(input, from, mime) };
   } catch (error) {
     if (error instanceof EngineError && error.code === 'TOO_MANY_PIXELS') throw error;
     const wasm = (
@@ -212,7 +219,7 @@ export async function encode(
       });
     }
     case 'gif':
-      return encodeGif(img, num(options.colors, 256));
+      return encodeGif(img, num(options.colors, 256), options.dithering !== false);
     case 'bmp':
       flattenAlpha(img, options.background);
       return encodeBmp(img).buffer;

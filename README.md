@@ -30,12 +30,31 @@ German, Portuguese and Arabic.
   never leave your device.
 - **Batch conversion**: drop, pick, paste or add a whole folder. Hundreds of files are converted
   in parallel without freezing the page, as soon as a format is chosen.
+- **From a link**: paste the address of an image and the browser downloads it straight from its
+  site. Sites that block cross-origin downloads (CORS) can't be read this way: save the image first.
+- **Format lookup**: search [supported formats](https://imgalchemy.com/formats) by name or file
+  extension to check read and write support.
 - **Settings per format**: quality, lossless, effort, colors, background, icon sizes… with a
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
-  [resize](https://imgalchemy.com/resize) with presets for Instagram, Full HD and 4K.
-- **Downloads**: one file at a time or everything as a ZIP, with a renaming pattern.
-- **Clean files**: location, camera details and other metadata are removed.
+  [resize](https://imgalchemy.com/resize) with a first-image size preview, a width and height swap button and presets for Instagram, Full HD and 4K.
+- **Editing**: [crop](https://imgalchemy.com/crop), [rotate](https://imgalchemy.com/rotate),
+  [watermark](https://imgalchemy.com/watermark) and [blur](https://imgalchemy.com/blur) a batch,
+  with the mouse, a finger or the keyboard.
+- **AI on your device**: [remove a background](https://imgalchemy.com/remove-background) or
+  [upscale](https://imgalchemy.com/upscale) ×2 and ×4. The models run in the browser.
+- **PDF pages to images**: choose the pages, the resolution and the background color.
+- **Animations**: GIF, WebP and PNG keep their frames, and [heavy GIFs](https://imgalchemy.com/optimize-gif)
+  get smaller.
+- **Offline**: install it as an app and convert without a connection.
+- **Comparison**: see a converted image next to its original, full screen, with a divider and zoom
+  up to 400 %, and change the quality of that file alone.
+- **Downloads**: compare total sizes before and after conversion, then download individual
+  results or a ZIP of the files that are ready.
+- **Batch renaming**: choose original names, numbered names or numbers alone, or type a custom
+  pattern. Preview up to three output names, including duplicate suffixes, without reconverting.
+- **Clean files**: location, camera details and other metadata are removed by default. You can
+  choose to keep the capture date, or everything except the location, which has its own checkbox.
 - **Six languages**, right-to-left Arabic included, light and dark themes, keyboard navigation
   and WCAG 2.2 AA checks.
 - **Guides**: conversion pages (such as [HEIC to JPG](https://imgalchemy.com/heic-to-jpg)) and
@@ -43,13 +62,16 @@ German, Portuguese and Arabic.
 
 ## Formats
 
-| On your device | Formats                                                                                  |
-| -------------- | ---------------------------------------------------------------------------------------- |
-| Read           | JPG, PNG, WebP, AVIF, GIF (first frame), BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC |
-| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                 |
+| On your device | Formats                                                                                                                               |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| Read           | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC, PDF, PSD (flattened image), camera RAW (built-in preview) |
+| Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                                                              |
 
-Formats that need a server (camera RAW, PSD, PDF, JPEG XL output) are shown
-as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is
+PSD files need the flattened image Photoshop saves with “Maximize compatibility” (on by default).
+Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2) are converted from the largest JPEG
+preview stored by the camera, not developed from the sensor data; the file card shows its size.
+
+Formats that need a server (JPEG XL output) are shown as coming soon. The conversion API that handles them is in this repository (`apps/api`) and is
 switched off for now (`NEXT_PUBLIC_CLOUD_ENABLED=false`).
 
 ## Privacy
@@ -120,6 +142,16 @@ docs/         deployment guide and screenshots
 
 Contributions are welcome: read [CONTRIBUTING.md](./CONTRIBUTING.md) (Git Flow, Conventional
 Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
+
+### On-device image tools
+
+Use /remove-background for transparent cutouts and brush corrections. Use /upscale for 2× and 4× enlargement with photo and illustration models. Pick one or more browser-readable images. Save each result before advancing. Outputs are limited to 8,000 pixels per side and 32 megapixels. Time estimates vary with the hardware.
+
+Development and production builds fetch and verify the assets listed in apps/web/scripts/inference.mjs. Deploy the entire static export, including /inference/. The browser requests the runtime and selected model only after starting a job. WebGPU falls back to WASM. Model storage depends on browser cache availability.
+
+### Offline use
+
+Install from Chrome or use Add to Home Screen in iOS Safari. Open the converter and use each codec online first. Visited pages and loaded codecs remain available while browser storage lasts. Android supports sharing images into the installed app. iOS Safari requires picking the files manually.
 
 ## License
 

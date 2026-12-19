@@ -66,7 +66,7 @@ export const LEGAL = {
   maxFileMb: 50,
   freeDailyConversions: 20,
   /** Last change to the legal pages, ISO date. */
-  updated: '2026-12-05',
+  updated: '2026-12-19',
 } as const;
 
 /** Paths of the values still PENDING ("publisher.name", "host.phone"…), for the production guard. */

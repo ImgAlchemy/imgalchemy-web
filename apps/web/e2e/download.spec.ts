@@ -52,7 +52,7 @@ test('downloads 100 converted files as one ZIP', async ({ page }) => {
   test.slow();
   const names = Array.from({ length: 100 }, (_, i) => `photo-${i + 1}.png`);
   await pickPngs(page, names, 48, 32);
-  await expect(page.getByRole('button', { name: 'All converted' })).toBeVisible({
+  await expect(page.getByRole('status').filter({ hasText: 'All converted' })).toBeVisible({
     timeout: 120_000,
   });
 
@@ -80,8 +80,17 @@ test('gives duplicates -1, -2 and applies the rename pattern without converting 
   await page.getByRole('button', { name: /^Settings/ }).click();
   const field = page.getByLabel('File names');
   await expect(field).toHaveValue('{name}.{ext}');
+  const previews = page.getByTestId('rename-preview').getByRole('listitem');
+  await expect(previews).toHaveText(['photo.webp', 'photo-1.webp', 'Photo-2.webp']);
+  await page.getByRole('button', { name: 'Name + number' }).press('Enter');
+  await expect(previews).toHaveText(['photo-1.webp', 'photo-2.webp', 'Photo-3.webp']);
+  await page.getByRole('button', { name: 'Number only' }).click();
+  await expect(previews).toHaveText(['1.webp', '2.webp', '3.webp']);
+  await expect.poll(() => linkNames(page)).toEqual(['1.webp', '2.webp', '3.webp']);
+  await page.getByRole('button', { name: 'Original name' }).click();
+  await expect(field).toHaveValue('{name}.{ext}');
   await field.fill('holiday-{n}');
-  await expect(page.getByTestId('rename-preview')).toHaveText('Example: holiday-1.webp');
+  await expect(previews).toHaveText(['holiday-1.webp', 'holiday-2.webp', 'holiday-3.webp']);
   await field.press('Enter');
   await expect
     .poll(() => linkNames(page))

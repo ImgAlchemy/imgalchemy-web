@@ -4,15 +4,7 @@ import { CLOUD } from './flags.ts';
 
 /** The priority pair pages (spec §12.1), in English; every other language has the same set. */
 /** Pairs only our server converts: noindex "coming soon" pages while the cloud is off (v1). */
-const CLOUD_ONLY = [
-  'raw-to-jpg',
-  'nef-to-jpg',
-  'cr2-to-jpg',
-  'dng-to-jpg',
-  'psd-to-png',
-  'pdf-to-jpg',
-  'jpg-to-jxl',
-];
+const CLOUD_ONLY = ['jpg-to-jxl'];
 
 const PAIRS = [
   'heic-to-jpg',
@@ -40,6 +32,7 @@ const PAIRS = [
   'dng-to-jpg',
   'psd-to-png',
   'pdf-to-jpg',
+  'pdf-to-png',
   'jxl-to-jpg',
   'jpg-to-jxl',
 ];
@@ -128,7 +121,7 @@ test('every pair page answers, with valid structured data', async ({ request }) 
 test('every language has its pages, and unknown pairs are 404', async ({ request }) => {
   for (const url of [
     '/foo-to-bar',
-    '/pdf-to-png',
+    '/pdf-to-xyz',
     '/de/foo-to-bar',
     '/convert/heic',
     '/formats/nope',
@@ -159,7 +152,7 @@ test('translated pages are written in their language, with every alternate', asy
   for (const lang of ['en', 'fr', 'es', 'de', 'pt', 'ar', 'x-default']) {
     await expect(page.locator(`link[rel="alternate"][hreflang="${lang}"]`)).toHaveCount(1);
   }
-  await page.goto('/ar/raw-to-jpg');
+  await page.goto('/ar/jpg-to-jxl');
   await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
   if (CLOUD) {
     await expect(page.getByText('رفع آمن، وحذف خلال ساعة واحدة').first()).toBeVisible();
@@ -188,15 +181,15 @@ test('a pair page presets the converter and keeps its privacy promise honest', a
 
   if (CLOUD) {
     // A pair that uses our server never claims "no upload" (spec §21).
-    await page.goto('/raw-to-jpg');
+    await page.goto('/jpg-to-jxl');
     await expect(page.getByText('Your files never leave your device')).toHaveCount(0);
     await expect(page.getByText('Uploaded securely, deleted within 1 hour').first()).toBeVisible();
   } else {
     // v1: no converter and no promise on a conversion that needs the server.
-    await page.goto('/raw-to-jpg');
+    await page.goto('/jpg-to-jxl');
     await expect(page.getByRole('heading', { name: 'Coming soon' })).toBeVisible();
     await expect(page.getByTestId('file-input')).toHaveCount(0);
-    await expect(page.getByRole('link', { name: 'TIFF to JPG' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'JPG to PNG' })).toBeVisible();
     // HEIC stays live: every browser converts it on the device.
     await page.goto('/heic-to-jpg');
     await expect(page.getByText('Your files never leave your device').first()).toBeVisible();
@@ -220,9 +213,9 @@ test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
   expect(sitemap).toMatch(/<lastmod>2026-11-30/);
   expect(sitemap).toContain('<loc>http://localhost:3000/fr/heic-to-jpg</loc>');
   if (!CLOUD) {
-    expect(sitemap).not.toContain('/raw-to-jpg');
+    expect(sitemap).not.toContain('/jpg-to-jxl');
     expect(sitemap).not.toContain('/convert/jxl');
-    expect(await (await request.get('/llms.txt')).text()).not.toMatch(/raw-to-jpg|secure server/);
+    expect(await (await request.get('/llms.txt')).text()).not.toMatch(/jpg-to-jxl|secure server/);
   }
   expect(sitemap).toContain('hreflang="de" href="http://localhost:3000/de/formats/heic"');
 
@@ -264,7 +257,7 @@ test('pages load without errors and the server HTML is the same on every build m
   request,
 }) => {
   // The paste hint is Ctrl+V in the HTML, ⌘V only after hydration on Apple devices.
-  expect(await (await request.get('/')).text()).toContain('paste an image with Ctrl+V');
+  expect(await (await request.get('/')).text()).toContain('paste an image or its link with Ctrl+V');
   for (const path of ['/', '/heic-to-jpg', '/fr', '/ar/heic-to-jpg', '/privacy', '/fr/legal']) {
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));

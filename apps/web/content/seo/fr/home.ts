@@ -28,7 +28,7 @@ export const home: SeoContent['home'] = {
     },
     {
       q: 'Que deviennent la localisation et les infos d’appareil de mes photos ?',
-      a: 'Elles sont supprimées. Les fichiers convertis ne gardent ni position GPS, ni modèle d’appareil, ni autres métadonnées : vous pouvez les partager plus sereinement.',
+      a: 'Elles sont supprimées par défaut : vous pouvez partager les fichiers convertis plus sereinement. Dans les réglages, vous pouvez garder la date de prise de vue, ou toutes les informations sauf la position, qui a sa propre case à cocher.',
     },
   ],
 };

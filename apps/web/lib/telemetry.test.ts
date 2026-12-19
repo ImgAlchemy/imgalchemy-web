@@ -67,16 +67,16 @@ describe('queue events', () => {
       snapshot([
         item('a', 'png', { status: 'queued' }),
         item('b', 'png', { status: 'queued' }),
-        item('c', 'psd', { status: 'queued' }),
+        item('c', 'tga', { status: 'queued' }),
       ]),
       0,
       starts,
     );
     expect(events).toEqual([
       { name: 'file_added', props: { from: 'png', count: 2 } },
-      { name: 'file_added', props: { from: 'psd', count: 1 } },
+      { name: 'file_added', props: { from: 'tga', count: 1 } },
       { name: 'convert_started', props: { from: 'png', to: 'webp', engine: 'device', count: 2 } },
-      { name: 'convert_started', props: { from: 'psd', to: 'webp', engine: 'cloud', count: 1 } },
+      { name: 'convert_started', props: { from: 'tga', to: 'webp', engine: 'cloud', count: 1 } },
     ]);
     expect(JSON.stringify(events)).not.toContain('holiday');
   });

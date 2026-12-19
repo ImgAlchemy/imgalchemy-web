@@ -82,7 +82,7 @@ test('decodes JPEG XL on the device', async ({ page }) => {
   expect((await outputHead(page)).slice(1, 4)).toBe('PNG');
 });
 
-test('writes static GIFs and keeps the first frame of an animated GIF', async ({ page }) => {
+test('writes still and animated GIFs', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('imgalchemy:target', 'gif'));
   await page.reload();
   await page
@@ -93,12 +93,11 @@ test('writes static GIFs and keeps the first frame of an animated GIF', async ({
     ]);
   await expect(page.getByText('Converted to GIF')).toHaveCount(2);
   expect((await outputHead(page)).slice(0, 6)).toBe('GIF89a');
-  await expect(page.getByText('Animated GIF: only the first frame was kept.')).toHaveCount(1);
+  await expect(page.getByText('Animation kept: 2 frames.')).toHaveCount(1);
 
   await page.getByRole('button', { name: /^Settings/ }).click();
   await expect(page.getByLabel('Colors')).toHaveValue('256');
-  // gifenc has no dithering: the option isn't offered.
-  await expect(page.getByLabel('Dithering')).toHaveCount(0);
+  await expect(page.getByLabel('Dithering')).toBeChecked();
 });
 
 test('converts HEIC on the device in every browser', async ({ page }) => {

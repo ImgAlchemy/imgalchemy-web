@@ -1,20 +1,23 @@
 'use client';
 
 import { type FormatId, type OptionDef, getFormat } from '@imgalchemy/formats';
-import { RotateCcw, ShieldCheck, X } from 'lucide-react';
+import { RotateCcw, ShieldCheck, TriangleAlert, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
+import { METADATA_OUTPUTS } from '@/lib/engine/capabilities.ts';
+import { DEFAULT_RENAME_PATTERN, MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
 import {
+  METADATA_CHOICES,
   type OptionValue,
   choiceKey,
   choiceLabel,
+  isAnimationOption,
   isDefault,
   valueOf,
   visibleOptions,
 } from '@/lib/settings.ts';
-import { extensionOf, useQueue } from '@/lib/store.ts';
+import { downloadNames, extensionOf, useQueue } from '@/lib/store.ts';
 
 /** Slider moves are applied once the user pauses, so dragging doesn't restart every file. */
 const RANGE_COMMIT_DELAY_MS = 300;
@@ -39,7 +42,8 @@ export function SettingsPanel({
   const setOption = useQueue((s) => s.setOption);
   const resetOptions = useQueue((s) => s.resetOptions);
   const setAutoConvert = useQueue((s) => s.setAutoConvert);
-  const defs = visibleOptions(format);
+  const animated = useQueue((s) => s.items.some((i) => i.animated));
+  const defs = visibleOptions(format).filter((def) => animated || !isAnimationOption(def));
 
   return (
     <section
@@ -80,10 +84,7 @@ export function SettingsPanel({
 
         <RenameField format={format} />
 
-        <p className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
-          <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
-          {t('settings.metadata')}
-        </p>
+        <MetadataField format={format} />
 
         <div className="border-t border-zinc-200 pt-3 dark:border-zinc-800">
           <Checkbox
@@ -108,7 +109,77 @@ export function SettingsPanel({
   );
 }
 
-function OptionControl({
+/**
+ * What to keep of the original's metadata (default: nothing). One choice for every format. The
+ * location has its own checkbox and warning, and is never part of "everything".
+ */
+function MetadataField({ format }: { format: FormatId }) {
+  const t = useTranslations();
+  const name = useId();
+  const { keep, location } = useQueue((s) => s.metadata);
+  const setMetadata = useQueue((s) => s.setMetadata);
+
+  if (!METADATA_OUTPUTS.has(format)) {
+    return (
+      <p className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400">
+        <ShieldCheck className="mt-px size-4 shrink-0" aria-hidden="true" />
+        {t('settings.metadata.unsupported', { format: getFormat(format).label })}
+      </p>
+    );
+  }
+  const choices = {
+    none: { label: t('settings.metadata.none'), hint: t('settings.metadata.noneHint') },
+    date: { label: t('settings.metadata.date'), hint: t('settings.metadata.dateHint') },
+    all: { label: t('settings.metadata.all'), hint: t('settings.metadata.allHint') },
+  };
+  return (
+    <fieldset>
+      <legend className="text-sm font-medium">{t('settings.metadata.title')}</legend>
+      {METADATA_CHOICES.map((choice) => (
+        <div key={choice}>
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 text-sm">
+            <input
+              type="radio"
+              name={name}
+              value={choice}
+              checked={keep === choice}
+              aria-describedby={`${name}-${choice}`}
+              onChange={() => setMetadata({ keep: choice })}
+              className="size-5 cursor-pointer accent-accent"
+            />
+            {choices[choice].label}
+          </label>
+          <p
+            id={`${name}-${choice}`}
+            className="ms-8 -mt-2 text-xs text-zinc-600 dark:text-zinc-400"
+          >
+            {choices[choice].hint}
+          </p>
+        </div>
+      ))}
+      {keep === 'all' && (
+        <div className="ms-8 mt-1">
+          <Checkbox
+            label={t('settings.metadata.location')}
+            checked={location}
+            onChange={(on) => setMetadata({ location: on })}
+          />
+          {location && (
+            <p
+              role="alert"
+              className="flex items-start gap-2 text-xs font-medium text-amber-800 dark:text-amber-300"
+            >
+              <TriangleAlert className="mt-px size-4 shrink-0" aria-hidden="true" />
+              {t('settings.metadata.locationWarning')}
+            </p>
+          )}
+        </div>
+      )}
+    </fieldset>
+  );
+}
+
+export function OptionControl({
   def,
   value,
   onChange,
@@ -181,7 +252,7 @@ function OptionControl({
   }
 }
 
-function RangeControl({
+export function RangeControl({
   id,
   label,
   hint,
@@ -288,11 +359,26 @@ function RenameField({ format }: { format: FormatId }) {
   const hintId = useId();
   const rename = useQueue((s) => s.rename);
   const setRename = useQueue((s) => s.setRename);
-  const example = useQueue((s) => s.items[0]?.file.name) ?? 'photo.png';
+  const items = useQueue((s) => s.items);
   // What the user is typing, until it's saved (on pause, Enter or leaving the field).
   const [typing, setTyping] = useState<string | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const value = typing ?? rename;
+  const previews = [...downloadNames(items, value, 3).values()];
+  if (!previews.length) {
+    previews.push(
+      renderName(value, {
+        name: items[0]?.file.name ?? 'photo.png',
+        ext: extensionOf(format),
+        n: 1,
+      }),
+    );
+  }
+  const presets = [
+    { label: t('settings.originalName'), pattern: DEFAULT_RENAME_PATTERN },
+    { label: t('settings.numberedName'), pattern: '{name}-{n}.{ext}' },
+    { label: t('settings.numberOnly'), pattern: '{n}.{ext}' },
+  ];
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
@@ -307,6 +393,19 @@ function RenameField({ format }: { format: FormatId }) {
       <label htmlFor={inputId} className="text-sm font-medium">
         {t('settings.rename')}
       </label>
+      <div className="my-2 flex flex-wrap gap-2">
+        {presets.map(({ label, pattern }) => (
+          <button
+            key={pattern}
+            type="button"
+            aria-pressed={value === pattern}
+            onClick={() => commit(pattern)}
+            className="min-h-11 rounded-lg border border-zinc-300 px-3 text-sm font-medium hover:border-accent aria-pressed:border-accent aria-pressed:bg-violet-100 aria-pressed:text-violet-900 dark:border-zinc-600 dark:aria-pressed:border-violet-400 dark:aria-pressed:bg-violet-950 dark:aria-pressed:text-violet-100"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
       <input
         id={inputId}
         type="text"
@@ -329,13 +428,21 @@ function RenameField({ format }: { format: FormatId }) {
         className="mt-1 block min-h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 font-mono text-sm focus-visible:outline-2 focus-visible:outline-accent dark:border-zinc-700 dark:bg-zinc-900"
       />
       <p id={hintId} className="mt-1 text-xs text-zinc-600 dark:text-zinc-400">
-        {t('settings.renameHint', { name: '{name}', ext: '{ext}', n: '{n}' })}{' '}
-        <span data-testid="rename-preview">
-          {t('settings.renamePreview', {
-            example: renderName(value, { name: example, ext: extensionOf(format), n: 1 }),
-          })}
-        </span>
+        {t('settings.renameHint', { name: '{name}', ext: '{ext}', n: '{n}' })}
       </p>
+      <div className="mt-3 rounded-lg bg-zinc-100 p-3 text-sm dark:bg-zinc-800">
+        <p className="mb-1 font-medium">{t('settings.renamePreview')}</p>
+        <ul
+          data-testid="rename-preview"
+          className="space-y-1 font-mono text-xs text-zinc-700 dark:text-zinc-200"
+        >
+          {previews.map((name) => (
+            <li key={name} className="wrap-anywhere">
+              <bdi dir="ltr">{name}</bdi>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

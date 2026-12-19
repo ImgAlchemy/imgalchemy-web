@@ -12,7 +12,7 @@ const fr: LegalContent = {
         heading: 'Vos images',
         body: [
           'La plupart des conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Pour chaque fichier, le convertisseur indique s’il reste sur votre appareil ou s’il a besoin de notre serveur sécurisé.',
-          'Certains formats ne peuvent pas être convertis dans un navigateur (RAW d’appareil photo, PSD, PDF, sortie JPEG XL…). Dans ce cas, nous vous demandons votre accord avant tout envoi. Si vous acceptez, le fichier part par une connexion chiffrée vers notre serveur, il est converti aussitôt, puis :',
+          'Certains formats ne peuvent pas être convertis dans un navigateur (PDF, sortie JPEG XL…). Dans ce cas, nous vous demandons votre accord avant tout envoi. Si vous acceptez, le fichier part par une connexion chiffrée vers notre serveur, il est converti aussitôt, puis :',
           {
             list: [
               'le fichier d’origine est supprimé dès la fin de la conversion ;',
@@ -21,6 +21,7 @@ const fr: LegalContent = {
               'la localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
             ],
           },
+          'Si vous ajoutez une image depuis un lien, votre navigateur la télécharge directement depuis le site qui l’héberge. Ce site voit la requête, avec votre adresse IP, comme si vous y aviez ouvert l’image ; nous ne lui envoyons aucun cookie et ne lui indiquons pas la page d’où vous venez. Ni le lien ni l’image ne nous parviennent.',
           'Nous ne revendiquons aucun droit sur vos images et ne les utilisons jamais à autre chose que la conversion demandée : ni analyse, ni entraînement, ni partage.',
         ],
       },
@@ -35,7 +36,7 @@ const fr: LegalContent = {
         heading: 'Cookies et stockage dans votre navigateur',
         body: [
           'ImgAlchemy dépose un cookie fonctionnel, NEXT_LOCALE, uniquement si vous choisissez une langue avec le bouton prévu à cet effet ; il mémorise ce choix pendant un an. Les cookies de Google Analytics (_ga et _ga_…) ne sont déposés que si vous les acceptez dans le bandeau affiché à votre première visite, et durent 13 mois au plus. Refuser est aussi simple qu’accepter et ne change rien au convertisseur. Votre choix est conservé dans votre navigateur pendant six mois, et vous pouvez le modifier à tout moment avec « Gestion des cookies » en bas de chaque page. Aucun cookie publicitaire.',
-          'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi, votre thème clair ou sombre et, le temps de la session, votre accord pour utiliser le serveur sécurisé. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
+          'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi, votre thème clair ou sombre, le texte et le logo de l’outil de filigrane si vous l’utilisez et, le temps de la session, votre accord pour utiliser le serveur sécurisé. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
         ],
       },
       {
@@ -126,8 +127,9 @@ const fr: LegalContent = {
     privacy: {
       0: [
         'Toutes les conversions se font entièrement dans votre navigateur : le fichier est lu et converti sur votre appareil, et ne nous est jamais envoyé. Il n’y a aucun envoi, donc rien à stocker, à regarder ni à supprimer de notre côté.',
-        'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti.',
-        'Certains formats demandent plus que ce qu’un navigateur sait faire (RAW d’appareil photo, PSD, PDF, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
+        'La localisation, les informations de l’appareil photo et les autres métadonnées sont retirées du fichier converti par défaut. Dans les réglages, vous pouvez choisir de garder la date de prise de vue, ou toutes les informations sauf la localisation ; celle-ci n’est gardée que si vous cochez une case à part. Cela se passe aussi sur votre appareil.',
+        'Si vous ajoutez une image depuis un lien, votre navigateur la télécharge directement depuis le site qui l’héberge. Ce site voit la requête, avec votre adresse IP, comme si vous y aviez ouvert l’image ; nous ne lui envoyons aucun cookie et ne lui indiquons pas la page d’où vous venez. Ni le lien ni l’image ne nous parviennent.',
+        'Certains formats demandent plus que ce qu’un navigateur sait faire (PDF, sortie JPEG XL). Ils sont annoncés comme bientôt disponibles, et rien n’est envoyé nulle part en attendant.',
       ],
       1: [
         'ImgAlchemy n’a pas de serveur qui reçoit vos fichiers. Comme pour tout site web, les pages sont distribuées par notre hébergeur et son réseau, qui traitent des données techniques comme votre adresse IP uniquement pour afficher les pages et les protéger contre les attaques.',
@@ -144,7 +146,7 @@ const fr: LegalContent = {
     terms: {
       0: [
         'ImgAlchemy convertit des images d’un format à un autre, dans votre navigateur. Il est proposé gratuitement, sans inscription, sans publicité, sans option payante et sans limite.',
-        'Certains formats qui demandent un serveur (RAW d’appareil photo, PSD, PDF, sortie JPEG XL…) arrivent bientôt.',
+        'Certains formats qui demandent un serveur (PDF, sortie JPEG XL…) arrivent bientôt.',
       ],
       1: [
         'Vous conservez tous vos droits sur les fichiers que vous convertissez ; nous n’en revendiquons aucun. Il vous appartient d’avoir le droit de les utiliser. Vos fichiers restent sur votre appareil : nous ne les recevons jamais.',

@@ -53,7 +53,7 @@ export interface HubContent {
   updated: string;
 }
 
-/** A tool page (`/compress`, `/resize`): same rules as a pair page, plus its own heading. */
+/** A tool page (`/compress`, `/resize`…): same rules as a pair page, plus its own heading. */
 export interface ToolContent {
   /** ≤ 60 characters with the suffix. */
   title: string;
@@ -69,7 +69,8 @@ export interface ToolContent {
   updated: string;
 }
 
-export type ToolId = 'compress' | 'resize';
+export const TOOL_IDS = ['compress', 'resize', 'optimize-gif', 'watermark', 'blur'] as const;
+export type ToolId = (typeof TOOL_IDS)[number];
 
 /** Home page text under the converter: answer-first paragraph and FAQ (spec §13.3). */
 export interface HomeContent {

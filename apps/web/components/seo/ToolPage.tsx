@@ -14,7 +14,10 @@ import { type ToolId, formatDate, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 
 /** Output each tool starts on: the compress tool needs a format with a quality (JPG by default). */
-const START_TARGET: Partial<Record<ToolId, FormatId>> = { compress: 'jpg' };
+const START_TARGET: Partial<Record<ToolId, FormatId>> = {
+  compress: 'jpg',
+  'optimize-gif': 'gif',
+};
 
 export async function toolMetadata(locale: Locale, tool: ToolId): Promise<Metadata> {
   const content = (await seoContent(locale)).tools[tool];
@@ -34,7 +37,7 @@ export async function toolMetadata(locale: Locale, tool: ToolId): Promise<Metada
   };
 }
 
-/** `/compress` and `/resize`: the converter with the tool's own settings, then the guide. */
+/** The tool pages (`/compress`, `/resize`, `/watermark`…): the converter with the tool's own settings, then the guide. */
 export async function ToolPage({ locale, tool }: { locale: Locale; tool: ToolId }) {
   const t = await getTranslations();
   const content = (await seoContent(locale)).tools[tool];
@@ -45,10 +48,12 @@ export async function ToolPage({ locale, tool }: { locale: Locale; tool: ToolId 
   ];
   const others = [
     { href: '/', label: t('header.nav.converter') },
-    ...(['compress', 'resize'] as const)
-      .filter((id) => id !== tool)
-      .map((id) => ({ href: `/${id}`, label: t(`header.nav.${id}`) })),
-  ];
+    { href: '/compress', label: t('header.nav.compress') },
+    { href: '/resize', label: t('header.nav.resize') },
+    { href: '/optimize-gif', label: t('header.nav.optimizeGif') },
+    { href: '/watermark', label: t('header.nav.watermark') },
+    { href: '/blur', label: t('header.nav.blur') },
+  ].filter((link) => link.href !== path);
 
   return (
     <article className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-6 sm:py-10">

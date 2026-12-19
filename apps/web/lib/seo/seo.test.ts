@@ -37,13 +37,14 @@ const heicToJpg = () => {
 
 describe('pairs', () => {
   it('parses the priority pairs, slug aliases included', () => {
-    expect(PAIRS).toHaveLength(36);
+    expect(PAIRS).toHaveLength(38);
     expect(findPair('nef-to-jpg')).toMatchObject({
       from: 'raw',
       to: 'jpg',
       fromLabel: 'NEF',
       toLabel: 'JPG',
     });
+    expect(findPair('apng-to-gif')).toMatchObject({ from: 'png', to: 'gif', fromLabel: 'APNG' });
     expect(findPair('jfif-to-jpg')).toMatchObject({ from: 'jpg', fromLabel: 'JFIF' });
     expect(findPair('webp-to-png')).toMatchObject({ fromLabel: 'WebP', toLabel: 'PNG' });
     expect(findPair('jxl-to-jpg')).toMatchObject({ fromLabel: 'JPEG XL' });
@@ -55,8 +56,9 @@ describe('pairs', () => {
   it('knows where each pair is converted (badge and HowTo step)', () => {
     expect(whereFor('png', 'webp')).toBe('device');
     expect(whereFor('heic', 'jpg')).toBe('device');
-    expect(whereFor('raw', 'jpg')).toBe('cloud');
-    expect(whereFor('psd', 'png')).toBe('cloud');
+    expect(whereFor('raw', 'jpg')).toBe('device');
+    expect(whereFor('psd', 'png')).toBe('device');
+    expect(whereFor('tga', 'png')).toBe('cloud');
     expect(whereFor('jpg', 'jxl')).toBe('cloud');
     expect(whereFor('jxl', 'jpg')).toBe('device');
     expect(whereFor('svg', 'png')).toBe('device');
@@ -215,7 +217,10 @@ describe('v1 page set', () => {
       expect(slugs).toContain(slug);
       expect(findPair(slug)?.where).toBe('device');
     }
-    for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'psd-to-png', 'pdf-to-jpg', 'jpg-to-jxl']) {
+    for (const slug of ['raw-to-jpg', 'nef-to-jpg', 'cr2-to-jpg', 'dng-to-jpg', 'psd-to-png']) {
+      expect(slugs).toContain(slug);
+    }
+    for (const slug of ['jpg-to-jxl']) {
       expect(slugs).not.toContain(slug);
     }
     expect(LIVE_HUBS).not.toContain('jxl');
@@ -307,9 +312,14 @@ describe('hreflang and sitemap', () => {
     expect(paths).toContain('/formats/heic');
     expect(paths).toContain('/compress');
     expect(paths).toContain('/resize');
+    expect(paths).toContain('/optimize-gif');
+    expect(paths).toContain('/apng-to-gif');
     expect(paths).toContain('/jpg-to-pdf');
     // v1: pages of conversions that need our server stay out of the sitemap.
-    expect(paths).not.toContain('/raw-to-jpg');
+    expect(paths).toContain('/raw-to-jpg');
+    expect(paths).toContain('/pdf-to-jpg');
+    expect(paths).toContain('/pdf-to-png');
+    expect(paths).not.toContain('/jpg-to-jxl');
     expect(paths).not.toContain('/convert/jxl');
     const entries = sitemapEntries(pages);
     const home = entries.filter((e) => /^http:\/\/localhost:3000\/(fr|es|de|pt|ar)?$/.test(e.url));
