@@ -6,57 +6,62 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
-### Fixes
+## [1.3.0] - 2026-12-19
 
-- Cropping or rotating an animated GIF, WebP or PNG keeps its animation.
-- Upscaled images no longer have darker edges.
-- Rendering the pages of a PDF can be canceled.
-- The background removal brush draws a continuous line, however fast it moves.
-- Opened offline, the installed app starts in the language last used instead of English.
+### Tools
 
-### Watermark and blur
-
-- New `/watermark` page: a text or a logo (PNG, SVG…) on a whole batch, in one of nine places or
+- Watermark (`/watermark`): a text or a logo (PNG, SVG…) on a whole batch, in one of nine places or
   over the whole image, sized relative to each image. The settings and the logo are remembered in
   the browser and never leave the device.
-- New `/blur` page: rectangles drawn with the mouse, a finger or the keyboard are blurred,
-  pixelated or covered in black. A file without any area is not converted, so it can't be mistaken
-  for a finished one.
-- Both work with every output format, the ZIP download and animations (every frame).
+- Blur (`/blur`): rectangles drawn with the mouse, a finger or the keyboard are blurred, pixelated
+  or covered in black. A file without any area is not converted, so it can't be mistaken for a
+  finished one.
+- Crop and rotate (`/crop`, `/rotate`): ratio presets, quarter turns and flips, on one image or a
+  batch. Animations stay animated.
+- Background removal (`/remove-background`) on the device, with a brush to correct the result and a
+  transparent or colored background.
+- Upscaling (`/upscale`) ×2 and ×4 on the device, with models for photos and for illustrations.
+- Resize shows the dimensions of the first image and swaps width and height.
 
-- Install the converter, reopen it offline and share images on Android.
+### Formats
 
-- Add on-device background removal with mask editing and tiled 2× and 4× upscaling.
-- Crop, rotate and flip batches in the browser.
-
-### Animations
-
+- PDF: the pages you choose become images, at 72, 150 or 300 DPI.
+- Photoshop files (PSD): the flattened image, with its transparency. A file saved without it gets a
+  clear message instead of a blank picture.
+- Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2): converted from the largest JPEG preview
+  stored by the camera, turned the right way up. The file card says so and shows its size.
 - Animated GIF, WebP and PNG (APNG) are converted with all their frames, timing and loop count,
-  between these three formats and on the device. Other outputs keep the first frame, and the file
-  card says which one happened. The result plays on the card.
+  between these three formats. Other outputs keep the first frame, and the file card says so.
 - Settings for animated files: number of plays, speed from ×0.5 to ×2, and dropping every other
   frame. Resize and the target size work on animations; a GIF gets fewer colors, then fewer
   frames, until it fits.
 - GIF output has optional dithering, and is exact when the image has few enough colors.
-- New pages: `/optimize-gif` and `/apng-to-gif`.
 
 ### Converter
 
-- Render selected PDF pages locally with PDF.js.
 - Compare a converted image with its original, full screen: a divider to drag, zoom up to 400 %, and
   the quality of that file alone, with the new size and look right away.
-- Add an image from a link: type or paste its address, and the browser downloads it straight from
-  its site, never through a server of ours. When the site doesn't allow it, a message explains
-  what to do instead.
+- Add an image from a link: the browser downloads it straight from its site, never through a server
+  of ours. When the site doesn't allow it, a message explains what to do instead.
 - Keep the capture date, or all metadata except the location, in JPG, PNG, WebP and AVIF files.
   Everything is still removed by default, the location needs its own checkbox, and each file card
   lists what was kept.
-- Photoshop files (PSD) are read on the device: the flattened image, with its transparency. A file
-  saved without it gets a clear message instead of a blank picture.
-- Camera RAW files (CR2, CR3, NEF, ARW, DNG, ORF, RAF, RW2) are converted on the device from the
-  largest JPEG preview stored by the camera, turned the right way up. The file card says so and
-  shows its size.
-- The PSD to PNG, RAW, NEF, CR2 and DNG to JPG pages are live in the six languages.
+- Batch renaming presets, with a preview of the file names.
+- Total size before and after conversion, and a clear count of the files a ZIP will hold.
+- Install ImgAlchemy as an app, use it offline, and share images to it on Android.
+
+### Pages and search
+
+- New pages: GIF optimizer, APNG to GIF and PDF to PNG. The PDF to JPG, PSD to PNG, RAW, NEF, CR2
+  and DNG to JPG pages are live. All in the six languages.
+- The formats page can be searched by name or extension.
+
+### Fixes
+
+- The converter takes less room once files are added, and the tools are one click away on large
+  screens.
+- Menus stay in view on phones and close the same way everywhere.
+- The target size in use no longer changes while another one is being typed.
 
 ## [1.2.0] - 2026-12-06
 

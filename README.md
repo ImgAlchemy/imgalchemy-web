@@ -4,10 +4,6 @@
 
 # ImgAlchemy
 
-Use /watermark to put a text or a logo on a batch, and /blur to blur, pixelate or cover areas of each photo.
-
-Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
-
 _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**
@@ -22,8 +18,6 @@ _Turn any image into any format. Private, instant, free._
 </picture>
 
 </div>
-
-Drop a PDF to render selected pages locally with PDF.js. Set the background and resolution, then download images individually or in a ZIP.
 
 ImgAlchemy converts images between formats right in your browser: HEIC, WebP, AVIF, PNG, JPG,
 GIF, TIFF, BMP, SVG, ICO, JPEG XL and more. Files are converted on your device and never
@@ -44,6 +38,15 @@ German, Portuguese and Arabic.
   summary of what will be applied and the size saved on each file.
 - **Tools**: [compress to a target size](https://imgalchemy.com/compress) (such as 100 KB) and
   [resize](https://imgalchemy.com/resize) with a first-image size preview, a width and height swap button and presets for Instagram, Full HD and 4K.
+- **Editing**: [crop](https://imgalchemy.com/crop), [rotate](https://imgalchemy.com/rotate),
+  [watermark](https://imgalchemy.com/watermark) and [blur](https://imgalchemy.com/blur) a batch,
+  with the mouse, a finger or the keyboard.
+- **AI on your device**: [remove a background](https://imgalchemy.com/remove-background) or
+  [upscale](https://imgalchemy.com/upscale) ×2 and ×4. The models run in the browser.
+- **PDF pages to images**: choose the pages, the resolution and the background color.
+- **Animations**: GIF, WebP and PNG keep their frames, and [heavy GIFs](https://imgalchemy.com/optimize-gif)
+  get smaller.
+- **Offline**: install it as an app and convert without a connection.
 - **Comparison**: see a converted image next to its original, full screen, with a divider and zoom
   up to 400 %, and change the quality of that file alone.
 - **Downloads**: compare total sizes before and after conversion, then download individual
@@ -140,10 +143,6 @@ docs/         deployment guide and screenshots
 Contributions are welcome: read [CONTRIBUTING.md](./CONTRIBUTING.md) (Git Flow, Conventional
 Commits, translations, checks) and the [code of conduct](./CODE_OF_CONDUCT.md).
 
-## License
-
-[MIT](./LICENSE). Third-party libraries and codecs: [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
-
 ### On-device image tools
 
 Use /remove-background for transparent cutouts and brush corrections. Use /upscale for 2× and 4× enlargement with photo and illustration models. Pick one or more browser-readable images. Save each result before advancing. Outputs are limited to 8,000 pixels per side and 32 megapixels. Time estimates vary with the hardware.
@@ -153,3 +152,7 @@ Development and production builds fetch and verify the assets listed in apps/web
 ### Offline use
 
 Install from Chrome or use Add to Home Screen in iOS Safari. Open the converter and use each codec online first. Visited pages and loaded codecs remain available while browser storage lasts. Android supports sharing images into the installed app. iOS Safari requires picking the files manually.
+
+## License
+
+[MIT](./LICENSE). Third-party libraries and codecs: [THIRD_PARTY_LICENSES.md](./THIRD_PARTY_LICENSES.md).
