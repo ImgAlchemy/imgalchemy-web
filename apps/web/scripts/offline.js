@@ -1,5 +1,7 @@
 const namePrefix = 'imgalchemy-shell-';
 const version = namePrefix + 'BUILD_ID';
+/** Home page in the language last used: the installed app always opens on "/". */
+const LAST_HOME = '/last-home';
 const shares = new Map();
 self.addEventListener('install', (event) =>
   event.waitUntil(caches.open(version).then((cache) => cache.addAll(['SHELL']))),
@@ -14,14 +16,14 @@ self.addEventListener('activate', (event) =>
   ),
 );
 self.addEventListener('message', (event) => {
-  if (
-    event.data?.page &&
-    event.data.page !== '/' &&
-    new URL(event.data.page, self.location.origin).origin === self.location.origin
-  ) {
+  const page = event.data?.page;
+  if (page && new URL(page, self.location.origin).origin === self.location.origin) {
+    const home = page.match(/^\/[a-z]{2}(?=\/|$)/)?.[0] ?? '/';
     event.waitUntil(
       caches.open(version).then(async (cache) => {
-        if (!(await cache.match(event.data.page))) await cache.add(event.data.page);
+        await cache.put(LAST_HOME, new Response(home));
+        for (const path of new Set([home, page]))
+          if (!(await cache.match(path))) await cache.add(path);
       }),
     );
   } else if (event.data === 'update') event.waitUntil(self.skipWaiting());
@@ -52,6 +54,12 @@ async function serve(request, page) {
       await cache.put(key, response.clone()).catch(() => {});
     return response;
   } catch {
+    // Opened offline (no referrer: not a link to the English page): the server can't redirect.
+    if (key === '/' && !request.referrer) {
+      const home = await (await cache.match(LAST_HOME))?.text();
+      if (home && home !== '/' && (await cache.match(home)))
+        return Response.redirect(new URL(home, self.location.origin), 302);
+    }
     return hit || (page && (await cache.match('/'))) || Response.error();
   }
 }

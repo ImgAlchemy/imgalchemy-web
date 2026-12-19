@@ -1,5 +1,5 @@
 'use client';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { getDocument, GlobalWorkerOptions } from 'pdfjs-dist';
 import { pageNumbers } from '@/lib/pdfRange.ts';
@@ -15,6 +15,9 @@ export function PdfPages({ file }: { file: File }) {
   const [busy, work] = useState(false);
   const remove = () =>
     useQueue.setState((s) => ({ documents: s.documents.filter((f) => f !== file) }));
+  const running = useRef<ReturnType<typeof getDocument> | null>(null);
+  // Canceled, or the page was left: even a slow page stops at once.
+  useEffect(() => () => void running.current?.destroy(), []);
   async function render() {
     work(true);
     let task: ReturnType<typeof getDocument> | undefined;
@@ -27,6 +30,7 @@ export function PdfPages({ file }: { file: File }) {
         cMapPacked: true,
         wasmUrl: '/pdfjs/wasm/',
       });
+      running.current = task;
       const pdf = await task.promise;
       let pages;
       try {
@@ -54,6 +58,7 @@ export function PdfPages({ file }: { file: File }) {
           );
           const name =
             file.name.replace(/\.pdf$/i, '') + '-p' + String(n).padStart(2, '0') + '.png';
+          if (!useQueue.getState().documents.includes(file)) return;
           await state.addFiles([new File([blob], name, { type: 'image/png' })]);
         } finally {
           page.cleanup();
@@ -69,19 +74,18 @@ export function PdfPages({ file }: { file: File }) {
       );
     } finally {
       work(false);
+      running.current = null;
       await task?.destroy();
     }
   }
   return (
-    <fieldset
-      disabled={busy}
-      className="flex min-w-0 flex-wrap items-center gap-3 rounded-xl border p-4 [&_input]:border [&_select]:bg-inherit"
-    >
+    <fieldset className="flex min-w-0 flex-wrap items-center gap-3 rounded-xl border p-4 [&_input]:border [&_select]:bg-inherit">
       <legend className="break-all">{file.name}</legend>
       <label>
         {t('pages.range')}{' '}
         <input
           dir="ltr"
+          disabled={busy}
           value={range}
           onChange={(e) => setRange(e.target.value)}
           placeholder="1-3,5"
@@ -90,7 +94,7 @@ export function PdfPages({ file }: { file: File }) {
       </label>
       <label>
         DPI{' '}
-        <select value={dpi} onChange={(e) => resolution(+e.target.value)}>
+        <select disabled={busy} value={dpi} onChange={(e) => resolution(+e.target.value)}>
           {[72, 150, 300].map((n) => (
             <option key={n}>{n}</option>
           ))}
@@ -98,14 +102,25 @@ export function PdfPages({ file }: { file: File }) {
       </label>
       <label>
         {t('pages.color')}{' '}
-        <input type="color" value={color} onChange={(e) => background(e.target.value)} />
+        <input
+          type="color"
+          disabled={busy}
+          value={color}
+          onChange={(e) => background(e.target.value)}
+        />
       </label>
-      <button onClick={render} className="rounded-lg bg-accent p-3 text-white">
+      <button disabled={busy} onClick={render} className="rounded-lg bg-accent p-3 text-white">
         {t('pages.render')}
       </button>
-      <button onClick={remove} aria-label={t('pages.remove')}>
-        ×
-      </button>
+      {busy ? (
+        <button onClick={remove} className="rounded-lg border p-3">
+          {t('convert.cancel')}
+        </button>
+      ) : (
+        <button onClick={remove} aria-label={t('pages.remove')}>
+          ×
+        </button>
+      )}
       <p role="status">{status}</p>
     </fieldset>
   );

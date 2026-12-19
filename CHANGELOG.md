@@ -6,6 +6,14 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixes
+
+- Cropping or rotating an animated GIF, WebP or PNG keeps its animation.
+- Upscaled images no longer have darker edges.
+- Rendering the pages of a PDF can be canceled.
+- The background removal brush draws a continuous line, however fast it moves.
+- Opened offline, the installed app starts in the language last used instead of English.
+
 ### Watermark and blur
 
 - New `/watermark` page: a text or a logo (PNG, SVG…) on a whole batch, in one of nine places or

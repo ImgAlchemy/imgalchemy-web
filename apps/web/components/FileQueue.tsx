@@ -16,6 +16,15 @@ const loadBody = () => import('./QueueBody.tsx').then((m) => m.QueueBody);
  */
 const QueueBody = dynamic(loadBody, { ssr: false });
 
+/** One key per file, even added twice: removing a PDF must not restart the others. */
+const keys = new WeakMap<File, number>();
+let lastKey = 0;
+function keyOf(file: File): number {
+  const key = keys.get(file) ?? ++lastKey;
+  keys.set(file, key);
+  return key;
+}
+
 export function FileQueue() {
   const t = useTranslations();
   const documents = useQueue((s) => s.documents);
@@ -44,8 +53,8 @@ export function FileQueue() {
       <p aria-live="polite" className="sr-only">
         {announcement}
       </p>
-      {documents.map((file, i) => (
-        <PdfPages key={file.name + file.lastModified + i} file={file} />
+      {documents.map((file) => (
+        <PdfPages key={keyOf(file)} file={file} />
       ))}
       {count > 0 && <QueueBody />}
     </>

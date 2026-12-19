@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { formatFromMime, route } from '@imgalchemy/formats';
+import { ANIMATED_FORMATS, formatFromMime, route } from '@imgalchemy/formats';
+import { mayBeAnimated } from '@/lib/engine/local/animation/detect.ts';
 import { LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
 import { center, adjust, type Box } from '@/lib/crop.ts';
 type Photo = {
@@ -103,13 +104,36 @@ export function CropEditor() {
     try {
       const { convertLocally } = await import('@/lib/engine/convert.ts');
       for (const photo of photos) {
+        const from = formatFromMime(photo.file.type);
+        const to = LOCAL_TARGETS.find((id) => id === (format || from)) ?? 'png';
+        const name = photo.file.name.replace(/\.[^.]*$/, '') + '.' + to;
+        // A canvas only holds one frame: animations are cropped by the engine, frame by frame.
+        if (
+          from &&
+          ANIMATED_FORMATS.has(from) &&
+          ANIMATED_FORMATS.has(to) &&
+          mayBeAnimated(new Uint8Array(await photo.file.arrayBuffer()), from)
+        ) {
+          const turn = {
+            angle: photo.angle,
+            flipX: photo.sx < 0,
+            flipY: photo.sy < 0,
+            box: photo.box,
+          };
+          const moving = await convertLocally(photo.file, from, to, 'wasm', {}, undefined, {
+            turn,
+          });
+          links.push({
+            url: URL.createObjectURL(new Blob([moving.output], { type: moving.mime })),
+            name,
+          });
+          continue;
+        }
         const c = document.createElement('canvas');
         draw(c, photo, photo.box);
         const png = await new Promise<Blob>((resolve, reject) =>
           c.toBlob((blob) => (blob ? resolve(blob) : reject())),
         );
-        const to =
-          LOCAL_TARGETS.find((id) => id === (format || formatFromMime(photo.file.type))) ?? 'png';
         const engine = route('png', to);
         const blob =
           to === 'png'
@@ -123,7 +147,7 @@ export function CropEditor() {
               ).then((r) => new Blob([r.output], { type: r.mime }));
         links.push({
           url: URL.createObjectURL(blob),
-          name: photo.file.name.replace(/\.[^.]*$/, '') + '.' + to,
+          name,
         });
       }
     } catch {
