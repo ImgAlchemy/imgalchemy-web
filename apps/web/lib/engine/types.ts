@@ -1,9 +1,18 @@
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 
+import type { Area, HideSpec } from '../areas.ts';
+import type { MarkLayout } from '../watermark/settings.ts';
 import type { KeptKind } from './local/metadata/types.ts';
 
 /** Engines that run on the device. */
 export type LocalEngine = 'native' | 'wasm';
+
+/** Changes to the picture itself, made on the device only (watermark and blur tools). */
+export interface Edit {
+  /** Text or logo, already drawn. Transferred to the worker. */
+  mark?: { picture: ImageBitmap; layout: MarkLayout };
+  hide?: { areas: readonly Area[]; spec: HideSpec };
+}
 
 export interface ConvertRequest {
   /** Encoded input. Transferred to the worker (not copied). */
@@ -16,6 +25,7 @@ export interface ConvertRequest {
   bitmap?: ImageBitmap;
   /** The encoded input again, when `bitmap` replaces it and its metadata is to be kept. */
   metadataSource?: ArrayBuffer;
+  edit?: Edit;
 }
 
 export interface ConvertResult {

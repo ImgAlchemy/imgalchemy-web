@@ -102,4 +102,76 @@ export const tools: SeoContent['tools'] = {
     ],
     updated: '2026-12-18',
   },
+  watermark: {
+    title: 'Colocar marca-d’água em fotos — grátis',
+    description:
+      'Coloque seu texto ou logotipo em um lote inteiro de fotos, no navegador. Escolha posição, tamanho e opacidade e baixe um ZIP. Grátis.',
+    h1: 'Colocar marca-d’água em imagens',
+    answer:
+      'Para colocar uma marca-d’água, digite seu texto ou escolha seu logotipo, defina a posição, solte suas fotos e baixe o resultado. É grátis, funciona com lotes inteiros e roda no seu navegador, sem envio.',
+    explainer: [
+      'Uma marca-d’água mostra de onde vem uma imagem. Fotógrafos assinam as provas que enviam, lojas marcam as fotos dos produtos e artistas mantêm o nome em imagens que circulam sem crédito. Ela não impede a cópia, mas um nome discreto no canto acompanha a imagem aonde ela for.',
+      'Escreva um texto, com o símbolo © se quiser, ou use um logotipo: um PNG ou SVG com fundo transparente combina melhor. Depois escolha uma das nove posições, ou repita a marca pela imagem inteira ao enviar amostras que não devem ser usadas como estão. A largura e as margens são porcentagens de cada imagem, então uma foto de celular e um arquivo grande de câmera ficam com a mesma aparência. Diminua a opacidade para manter a foto visível e gire a marca se preferir na diagonal.',
+      'A prévia mostra a primeira imagem enquanto você ajusta. Em seguida, cada foto é convertida para o formato escolhido e pode ser baixada sozinha ou em um ZIP. Seus ajustes e seu logotipo ficam guardados neste navegador para a próxima vez, e nem as fotos nem o logotipo são enviados a lugar nenhum. Guarde os originais: a marca passa a fazer parte da imagem.',
+    ],
+    faq: [
+      {
+        q: 'Como coloco meu logotipo em várias fotos de uma vez?',
+        a: 'Escolha Logotipo, selecione o arquivo e solte todas as fotos juntas. Cada uma recebe o logotipo com o mesmo tamanho relativo e no mesmo lugar, e um botão baixa todas em um ZIP.',
+      },
+      {
+        q: 'Qual opacidade usar em uma marca-d’água?',
+        a: 'Entre 40 e 60% funciona bem na maioria das fotos: dá para ler sem esconder o assunto. Use menos quando a marca se repete pela imagem inteira.',
+      },
+      {
+        q: 'Qual arquivo de logotipo funciona melhor?',
+        a: 'Um SVG fica nítido em qualquer tamanho. Se não tiver, use um PNG com fundo transparente e pelo menos 1000 pixels de largura.',
+      },
+      {
+        q: 'A marca-d’água pode ser removida depois?',
+        a: 'Do arquivo baixado, não: ela é desenhada nos pixels. Um editor às vezes consegue apagar uma marca pequena, então cubra a imagem inteira nas amostras importantes.',
+      },
+      {
+        q: 'Funciona com GIFs animados?',
+        a: 'Sim. Quando a saída é GIF, WebP ou PNG, a marca é desenhada em todos os quadros.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
+  blur: {
+    title: 'Desfocar parte de uma foto — grátis',
+    description:
+      'Desfoque ou pixele rostos, placas e dados pessoais nas suas fotos. Desenhe as áreas e ajuste a intensidade. Grátis e sem envio.',
+    h1: 'Desfocar parte de uma imagem',
+    answer:
+      'Para desfocar parte de uma imagem, adicione-a, desenhe um retângulo sobre o rosto, a placa ou o detalhe que quer ocultar e baixe o resultado. É grátis e roda no seu navegador: o original nunca sai do seu dispositivo.',
+    explainer: [
+      'Uma foto costuma mostrar mais do que você queria compartilhar: uma criança ao fundo, uma placa de carro, um endereço em um pacote, um nome em uma captura de tela. Ocultar esses detalhes leva segundos, e é importante que a ferramenta usada não receba a própria imagem. Aqui, tudo acontece no seu dispositivo.',
+      'Abra uma imagem e desenhe quantos retângulos precisar, com o mouse ou com o dedo. Mova-os, puxe os cantos ou use o teclado: as setas movem uma área, e Shift com as setas muda o tamanho. O desfoque é suave, a pixelação forma quadrados grandes e a tarja preta cobre a área por completo. A intensidade se adapta a cada área: um rosto pequeno fica tão oculto quanto um grande. Se várias imagens têm a mesma disposição, como capturas de tela, aplique as mesmas áreas a todas.',
+      'Os pixels ocultos são substituídos no arquivo baixado, e seus originais não mudam. O desfoque serve bem para rostos e fundos. Para uma senha, um número de cartão ou um texto curto, use a tarja preta: caracteres desfocados ou pixelados às vezes podem ser adivinhados. Uma imagem sem nenhuma área não é convertida, então você não corre o risco de baixá-la achando que está pronta. Os dados da foto, como a localização, também são removidos, a menos que você escolha mantê-los.',
+    ],
+    faq: [
+      {
+        q: 'Alguém consegue desfazer o desfoque?',
+        a: 'Nenhuma ferramenta recupera os pixels, porque eles são misturados em uma média antes de serem trocados. Um texto curto ainda pode ser adivinhado: a tarja preta é mais segura para números e senhas.',
+      },
+      {
+        q: 'Como desfoco um rosto em uma foto?',
+        a: 'Adicione a foto, toque em Escolher áreas, desenhe um retângulo em volta do rosto e toque em Aplicar. Aumente a intensidade se ainda der para reconhecer a pessoa.',
+      },
+      {
+        q: 'É melhor desfocar ou pixelar?',
+        a: 'É questão de estilo, pois aqui os dois ocultam igualmente bem. O desfoque é mais discreto; os quadrados deixam claro que algo foi ocultado de propósito.',
+      },
+      {
+        q: 'Os rostos são encontrados automaticamente?',
+        a: 'Não. Você escolhe as áreas, então confira se há outras pessoas ao fundo antes de compartilhar a imagem.',
+      },
+      {
+        q: 'Posso desfocar um GIF animado?',
+        a: 'Sim, o mesmo retângulo é ocultado em todos os quadros. Se o assunto se move, desenhe uma área que cubra todo o trajeto.',
+      },
+    ],
+    updated: '2026-12-19',
+  },
 };

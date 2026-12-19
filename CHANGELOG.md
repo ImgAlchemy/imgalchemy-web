@@ -6,6 +6,16 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Watermark and blur
+
+- New `/watermark` page: a text or a logo (PNG, SVG…) on a whole batch, in one of nine places or
+  over the whole image, sized relative to each image. The settings and the logo are remembered in
+  the browser and never leave the device.
+- New `/blur` page: rectangles drawn with the mouse, a finger or the keyboard are blurred,
+  pixelated or covered in black. A file without any area is not converted, so it can't be mistaken
+  for a finished one.
+- Both work with every output format, the ZIP download and animations (every frame).
+
 - Install the converter, reopen it offline and share images on Android.
 
 - Add on-device background removal with mask editing and tiled 2× and 4× upscaling.

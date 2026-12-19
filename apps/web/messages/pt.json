@@ -52,7 +52,9 @@
       "formats": "Formatos",
       "compress": "Comprimir imagens",
       "resize": "Redimensionar imagens",
-      "optimizeGif": "Otimizar GIFs"
+      "optimizeGif": "Otimizar GIFs",
+      "watermark": "Adicionar marca-d’água",
+      "blur": "Desfocar parte da imagem"
     }
   },
   "language": {
@@ -445,6 +447,61 @@
       "size": "Tamanho máximo",
       "noLimit": "Sem limite",
       "hint": "Para chegar a um tamanho, sai primeiro o pontilhamento, depois cores e por fim quadros. As proporções são sempre mantidas."
+    },
+    "watermark": {
+      "title": "Marca-d’água",
+      "kind": "Tipo de marca-d’água",
+      "kinds": {
+        "text": "Texto",
+        "logo": "Logotipo"
+      },
+      "text": "Texto da marca-d’água",
+      "example": "© Seu nome",
+      "font": "Fonte",
+      "fonts": {
+        "sans": "Normal",
+        "bold": "Negrito",
+        "mono": "Monoespaçada"
+      },
+      "color": "Cor",
+      "chooseLogo": "Escolher um logotipo",
+      "changeLogo": "Trocar o logotipo",
+      "removeLogo": "Remover o logotipo",
+      "logoHint": "O ideal é um PNG ou SVG com fundo transparente. O logotipo fica neste navegador e nunca é enviado.",
+      "logoFailed": "Não foi possível ler este logotipo. Use uma imagem PNG, SVG, WebP ou JPG com menos de 10 MB.",
+      "place": "Posição",
+      "places": {
+        "topLeft": "No alto à esquerda",
+        "top": "No alto ao centro",
+        "topRight": "No alto à direita",
+        "left": "No meio à esquerda",
+        "center": "No centro",
+        "right": "No meio à direita",
+        "bottomLeft": "Embaixo à esquerda",
+        "bottom": "Embaixo ao centro",
+        "bottomRight": "Embaixo à direita",
+        "tiled": "Imagem inteira"
+      },
+      "size": "Largura (% da imagem)",
+      "margin": "Margem (%)",
+      "spacing": "Espaçamento (%)",
+      "opacity": "Opacidade (%)",
+      "rotation": "Rotação (°)",
+      "needText": "Digite um texto: suas imagens serão convertidas assim que houver uma marca-d’água.",
+      "needLogo": "Escolha um logotipo: suas imagens serão convertidas assim que houver uma marca-d’água.",
+      "hint": "Os tamanhos acompanham cada imagem: a marca fica igual em todo o lote. Estes ajustes ficam guardados neste navegador.",
+      "preview": "Prévia da marca-d’água"
+    },
+    "blur": {
+      "title": "Como ocultar",
+      "mode": "Efeito",
+      "modes": {
+        "blur": "Desfocar",
+        "pixelate": "Pixelar",
+        "cover": "Tarja preta"
+      },
+      "strength": "Intensidade",
+      "hint": "Adicione suas imagens e escolha o que ocultar em cada uma. Para senhas, números ou outros textos, use a tarja preta."
     }
   },
   "compare": {
@@ -464,5 +521,22 @@
     "failed": "Estas imagens não podem ser mostradas aqui, mas você pode baixar o resultado.",
     "updating": "Convertendo de novo…",
     "updateFailed": "Não foi possível aplicar a nova qualidade. Tente outra."
+  },
+  "areas": {
+    "title": "Escolha o que ocultar:",
+    "open": "Escolher áreas: {name}",
+    "openShort": "Escolher áreas",
+    "editShort": "Áreas",
+    "none": "Nada oculto ainda: escolha pelo menos uma área para obter o resultado.",
+    "count": "{count, plural, one {# área oculta} other {# áreas ocultas}}",
+    "area": "Área {number}: {width, number, percent} × {height, number, percent}, a {left, number, percent} da esquerda e {top, number, percent} do topo",
+    "help": "Desenhe um retângulo na imagem ou adicione uma área. As setas movem, Shift + setas redimensionam e Delete remove.",
+    "preview": "Imagem com as áreas ocultas",
+    "add": "Adicionar uma área",
+    "remove": "Remover a área",
+    "everywhere": "Mesmas áreas em todas as imagens",
+    "apply": "Aplicar",
+    "cancel": "Fechar sem aplicar",
+    "failed": "Esta imagem não pode ser mostrada aqui, então não dá para escolher áreas."
   }
 }

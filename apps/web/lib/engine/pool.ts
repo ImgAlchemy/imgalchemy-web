@@ -93,6 +93,7 @@ export class WorkerPool {
     const { request } = job;
     const transferables: Transferable[] = [request.input];
     if (request.bitmap) transferables.push(request.bitmap);
+    if (request.edit?.mark) transferables.push(request.edit.mark.picture);
 
     let settled = false;
     const finish = () => {

@@ -51,6 +51,16 @@ export async function ToolsMenu() {
             {t('edit.rotate')}
           </Link>
         </li>
+        <li>
+          <Link href="/watermark" className={itemClass}>
+            {t('header.nav.watermark')}
+          </Link>
+        </li>
+        <li>
+          <Link href="/blur" className={itemClass}>
+            {t('header.nav.blur')}
+          </Link>
+        </li>
       </ul>
     </NavigationDisclosure>
   );

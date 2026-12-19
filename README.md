@@ -4,6 +4,8 @@
 
 # ImgAlchemy
 
+Use /watermark to put a text or a logo on a batch, and /blur to blur, pixelate or cover areas of each photo.
+
 Use /crop or /rotate to adjust still photos locally. Arrows move the selection and Shift + arrows resize it. Export each result in its original format or choose a new one.
 
 _Turn any image into any format. Private, instant, free._

@@ -12,6 +12,7 @@ import {
   LoaderCircle,
   Lock,
   RotateCcw,
+  SquareDashedMousePointer,
   SquareSplitHorizontal,
   Trash2,
   TriangleAlert,
@@ -33,11 +34,14 @@ export const FileCard = memo(function FileCard({
   item,
   downloadName,
   onCompare,
+  onEdit,
 }: {
   item: QueueItem;
   /** From the rename pattern, unique in the list (null until converted). */
   downloadName: string | null;
   onCompare: (id: string) => void;
+  /** Blur tool: choose what to hide in this file. */
+  onEdit: (id: string) => void;
 }) {
   const t = useTranslations();
   const locale = useLocale();
@@ -53,6 +57,8 @@ export const FileCard = memo(function FileCard({
     item.conversion.status === 'done' && item.conversion.animatedFrames
       ? item.conversion.url
       : null;
+  const choosesAreas = useQueue((s) => s.transform.hide !== null);
+  const areaCount = item.areas?.length ?? 0;
   const { status } = item.conversion;
   const canStop = status === 'queued' || status === 'converting';
   // Retrying only helps when the failure wasn't about the file or the format itself.
@@ -137,6 +143,11 @@ export const FileCard = memo(function FileCard({
           format={item.format}
           before={item.file.size}
         />
+        {choosesAreas && (
+          <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
+            {areaCount > 0 ? t('areas.count', { count: areaCount }) : t('areas.none')}
+          </p>
+        )}
         {ownQuality !== undefined && (
           <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
             {t('card.ownQuality', { quality: String(ownQuality) })}
@@ -179,6 +190,24 @@ export const FileCard = memo(function FileCard({
             className="flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
           >
             <Trash2 className="size-5" aria-hidden="true" />
+          </button>
+        )}
+        {choosesAreas && LOCAL_DECODABLE.has(item.format) && (
+          <button
+            id={`areas-${item.id}`}
+            type="button"
+            onClick={() => onEdit(item.id)}
+            aria-label={t('areas.open', { name: item.file.name })}
+            className={`flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 rounded-lg px-3 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${
+              areaCount > 0
+                ? 'border border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800'
+                : 'bg-accent text-white hover:bg-violet-800'
+            }`}
+          >
+            <SquareDashedMousePointer className="size-4" aria-hidden="true" />
+            <span className={areaCount > 0 ? 'hidden sm:inline' : ''}>
+              {areaCount > 0 ? t('areas.editShort') : t('areas.openShort')}
+            </span>
           </button>
         )}
         {canCompare && (

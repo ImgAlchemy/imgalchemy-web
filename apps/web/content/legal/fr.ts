@@ -36,7 +36,7 @@ const fr: LegalContent = {
         heading: 'Cookies et stockage dans votre navigateur',
         body: [
           'ImgAlchemy dépose un cookie fonctionnel, NEXT_LOCALE, uniquement si vous choisissez une langue avec le bouton prévu à cet effet ; il mémorise ce choix pendant un an. Les cookies de Google Analytics (_ga et _ga_…) ne sont déposés que si vous les acceptez dans le bandeau affiché à votre première visite, et durent 13 mois au plus. Refuser est aussi simple qu’accepter et ne change rien au convertisseur. Votre choix est conservé dans votre navigateur pendant six mois, et vous pouvez le modifier à tout moment avec « Gestion des cookies » en bas de chaque page. Aucun cookie publicitaire.',
-          'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi, votre thème clair ou sombre et, le temps de la session, votre accord pour utiliser le serveur sécurisé. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
+          'Votre navigateur conserve aussi, sur votre appareil uniquement, vos réglages de conversion, le dernier format choisi, votre thème clair ou sombre, le texte et le logo de l’outil de filigrane si vous l’utilisez et, le temps de la session, votre accord pour utiliser le serveur sécurisé. Vous pouvez les effacer à tout moment depuis les réglages de votre navigateur.',
         ],
       },
       {
