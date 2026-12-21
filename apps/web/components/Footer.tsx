@@ -2,12 +2,12 @@ import { getTranslations } from 'next-intl/server';
 
 import { Link } from '@/i18n/navigation.ts';
 import { analyticsEnabled } from '@/lib/analytics.ts';
+import { LEGAL } from '@/lib/legal.ts';
 
 import { ConsentSettings } from './ConsentSettings.tsx';
 
 import { LanguageSwitcher } from './LanguageSwitcher.tsx';
 
-const GITHUB_URL = 'https://github.com/ibrahim-ih/imgalchemy';
 const linkClass =
   'inline-flex min-h-11 items-center rounded-lg hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-accent dark:hover:text-zinc-100';
 
@@ -40,7 +40,7 @@ export async function Footer() {
         <Link href="/contact" className={linkClass}>
           {t('footer.contact')}
         </Link>
-        <a href={GITHUB_URL} className={linkClass}>
+        <a href={LEGAL.repository} className={linkClass}>
           {t('footer.github')}
         </a>
         <LanguageSwitcher placement="up" />

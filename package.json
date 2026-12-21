@@ -3,6 +3,13 @@
   "version": "1.3.0",
   "private": true,
   "description": "Turn any image into any format. Private, instant, free.",
+  "homepage": "https://imgalchemy.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ImgAlchemy/imgalchemy-web.git"
+  },
+  "bugs": "https://github.com/ImgAlchemy/imgalchemy-web/issues",
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.23.0",
   "engines": {

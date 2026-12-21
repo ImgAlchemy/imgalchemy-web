@@ -23,7 +23,7 @@ export const LEGAL = {
    * publisher, it uses the option of LCEN art. 6-III-2: no public identity, the host holds it.
    */
   site: 'https://imgalchemy.com',
-  repository: 'https://github.com/ibrahim-ih/imgalchemy',
+  repository: 'https://github.com/ImgAlchemy/imgalchemy-web',
   /** Privacy requests, legal notices and vulnerability reports (Cloudflare Email Routing). */
   email: 'contact@imgalchemy.com',
   /** Mentions légales: the host of the site, with its address and phone number. */

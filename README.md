@@ -8,8 +8,8 @@ _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**
 
-[![CI](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/ibrahim-ih/imgalchemy)](https://github.com/ibrahim-ih/imgalchemy/releases)
+[![CI](https://github.com/ImgAlchemy/imgalchemy-web/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ImgAlchemy/imgalchemy-web/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ImgAlchemy/imgalchemy-web)](https://github.com/ImgAlchemy/imgalchemy-web/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 <picture>
@@ -82,7 +82,7 @@ Images are processed in the browser only. Audience measurement uses Cloudflare W
 
 ## Contact and support
 
-- Found a bug or want a format? [Open an issue](https://github.com/ibrahim-ih/imgalchemy/issues/new/choose).
+- Found a bug or want a format? [Open an issue](https://github.com/ImgAlchemy/imgalchemy-web/issues/new/choose).
 - Security problem? Report it privately, as described in [SECURITY.md](./SECURITY.md).
 - Anything else: [contact@imgalchemy.com](mailto:contact@imgalchemy.com) or the
   [contact page](https://imgalchemy.com/contact).
@@ -103,7 +103,7 @@ What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 ### Quick start
 
 ```bash
-git clone https://github.com/ibrahim-ih/imgalchemy.git && cd imgalchemy
+git clone https://github.com/ImgAlchemy/imgalchemy-web.git && cd imgalchemy-web
 nvm use && corepack enable && pnpm install
 cp .env.example .env
 pnpm dev            # web → http://localhost:3000 · api → http://localhost:4000/v1/health
