@@ -6,6 +6,13 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-19
+
+### Fixes
+
+- The production build no longer fails when the site that hosts an image model is busy: it tries
+  again for a few minutes, and takes the models from imgalchemy.com once they are there.
+
 ## [1.3.0] - 2026-12-19
 
 ### Tools
@@ -148,7 +155,8 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
-[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.0...develop
+[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.1...develop
+[1.3.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.2.0...v1.3.0
 [1.2.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.1.0...v1.2.0
 [1.1.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.0.0...v1.1.0
