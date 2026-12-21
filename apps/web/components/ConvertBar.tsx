@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { LOCAL_ENCODABLE, LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
+import { LOCAL_ENCODABLE, LOCAL_TARGETS } from '@/lib/engine.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { type SummaryPart, summaryParts } from '@/lib/settings.ts';
 import { COMING_SOON, isWaiting, targetFor, useQueue } from '@/lib/store.ts';

@@ -1,14 +1,11 @@
-import { type ConvertOptions, type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
+import { type FormatId, getFormat, isFormatId } from '@imgalchemy/formats';
+import type { ConvertInfo, ResizeOptions } from 'imgalchemy';
 import { create } from 'zustand';
 
-import { LOCAL_ENCODABLE, METADATA_OUTPUTS } from './engine/capabilities.ts';
 import type { Area, HideSpec } from './areas.ts';
 import type * as Cloud from './cloud/client.ts';
-import type * as Engine from './engine/convert.ts';
-import type { KeptKind } from './engine/local/metadata/types.ts';
-import type * as Pool from './engine/pool.ts';
-import { planConversion } from './engine/router.ts';
-import type { Edit } from './engine/types.ts';
+import type * as Engine from './convert.ts';
+import { LOCAL_ENCODABLE, METADATA_OUTPUTS, planConversion } from './engine.ts';
 import { CLOUD_ENABLED } from './flags.ts';
 import { inspectFile } from './inspect.ts';
 import { cleanPattern, renderName, uniqueNames } from './naming.ts';
@@ -95,7 +92,7 @@ export type Conversion =
       /** Compress tool: even the lowest quality is above the target size. */
       targetMissed?: boolean;
       /** Metadata was to be kept: what this file kept (empty: the original had none). */
-      kept?: KeptKind[];
+      kept?: ConvertInfo['kept'];
       /** Converted by our server: its job, for "Delete from our server now". */
       cloudJobId?: string;
       cloudDeleted?: boolean;
@@ -143,7 +140,8 @@ export interface RejectedFile {
   reason: 'unsupported' | 'empty' | 'unreadable';
 }
 
-export type ResizeSpec = NonNullable<ConvertOptions['resize']>;
+export type ResizeSpec = ResizeOptions &
+  Required<Pick<ResizeOptions, 'fit' | 'withoutEnlargement'>>;
 
 /** What the tool pages add to every conversion (spec Phase 2). */
 export interface Transform {
@@ -411,18 +409,15 @@ async function editFor(
   item: QueueItem,
   watermark: WatermarkSpec | null,
   hide: HideSpec | null,
-): Promise<Edit> {
-  const edit: Edit = {};
+): Promise<Engine.Edit> {
+  const edit: Engine.Edit = {};
   if (watermark) {
     const { markFor } = await import('./watermark/mark.ts');
     const { place, size, margin, opacity, rotation } = watermark;
-    edit.mark = {
-      // A copy: the worker keeps the one it gets.
-      picture: await createImageBitmap(await markFor(watermark)),
-      layout: { place, size, margin, opacity, rotation },
-    };
+    const image = await markFor(watermark);
+    edit.watermark = { image, place, size, margin, opacity, rotation };
   }
-  if (hide) edit.hide = { areas: item.areas ?? [], spec: hide };
+  if (hide) edit.hide = { areas: item.areas ?? [], ...hide };
   return edit;
 }
 
@@ -494,16 +489,16 @@ export const useQueue = create<QueueState>()((set, get) => {
     const plan = planConversion(item.format, to, options);
     // The server would return the picture without the watermark, or with what was to be hidden.
     const localOnly = watermark !== null || hide !== null;
-    if (plan.kind === 'cloud' && localOnly) {
+    if (plan === 'cloud' && localOnly) {
       update(item.id, { status: 'error', problem: 'unsupported' });
       return;
     }
-    if (plan.kind === 'cloud') {
+    if (plan === 'cloud') {
       await viaCloud(item, to, options);
       return;
     }
-    if (plan.kind !== 'local') {
-      const problem = plan.kind === 'impossible' ? 'unsupported' : plan.kind;
+    if (plan !== 'local') {
+      const problem = plan === 'impossible' ? 'unsupported' : plan;
       update(item.id, { status: 'error', problem });
       return;
     }
@@ -517,18 +512,16 @@ export const useQueue = create<QueueState>()((set, get) => {
     try {
       const edit = localOnly ? await editFor(item, watermark, hide) : undefined;
       if (controller.signal.aborted) return;
-      const result = await engineModule.convertLocally(
+      const { blob, width, height, info } = await engineModule.convertLocally(
         item.file,
         item.format,
         to,
-        plan.engine,
         options,
-        controller.signal,
         edit,
+        controller.signal,
       );
       // Cancelled, removed, or restarted with new settings meanwhile: drop this result.
       if (controller.signal.aborted) return;
-      const blob = new Blob([result.output], { type: result.mime });
       set((s) => ({
         items: s.items.map((i) =>
           i.id === item.id
@@ -541,13 +534,13 @@ export const useQueue = create<QueueState>()((set, get) => {
                   url: URL.createObjectURL(blob),
                   size: blob.size,
                   format: to,
-                  ...(result.pages && result.pages > 1 ? { pages: result.pages } : {}),
-                  ...(result.frames && result.frames > 1 ? { frames: result.frames } : {}),
-                  ...(result.preview ? { preview: result.preview } : {}),
-                  ...(result.animatedFrames ? { animatedFrames: result.animatedFrames } : {}),
-                  ...(resize ? { width: result.width, height: result.height } : {}),
-                  ...(result.targetMissed ? { targetMissed: true } : {}),
-                  ...(result.kept ? { kept: result.kept } : {}),
+                  ...(info.pages && info.pages > 1 ? { pages: info.pages } : {}),
+                  ...(info.frames && info.frames > 1 ? { frames: info.frames } : {}),
+                  ...(info.preview ? { preview: info.preview } : {}),
+                  ...(info.animatedFrames ? { animatedFrames: info.animatedFrames } : {}),
+                  ...(resize ? { width, height } : {}),
+                  ...(info.targetMissed ? { targetMissed: true } : {}),
+                  ...(info.kept ? { kept: info.kept } : {}),
                 },
               }
             : i,
@@ -674,9 +667,9 @@ export const useQueue = create<QueueState>()((set, get) => {
     runner ??= (async () => {
       set({ converting: true });
       // The engine (workers, codecs) is only downloaded once the user converts something.
-      let modules: [typeof Engine, typeof Pool];
+      let engineModule: typeof Engine;
       try {
-        modules = await Promise.all([import('./engine/convert.ts'), import('./engine/pool.ts')]);
+        engineModule = await import('./convert.ts');
       } catch {
         // Its code couldn't be downloaded (offline before the first conversion): say so on every
         // waiting file; they go again when the device is back online.
@@ -692,7 +685,6 @@ export const useQueue = create<QueueState>()((set, get) => {
         runner = null;
         return;
       }
-      const [engineModule, { poolSize }] = modules;
       const claimed = new Set<string>();
       const next = () =>
         get().items.find((i) => i.conversion.status === 'queued' && !claimed.has(i.id));
@@ -704,7 +696,7 @@ export const useQueue = create<QueueState>()((set, get) => {
         }
       };
       do {
-        await Promise.all(Array.from({ length: poolSize() + 1 }, lane));
+        await Promise.all(Array.from({ length: engineModule.WORKERS + 1 }, lane));
       } while (next());
       runner = null;
       set({ converting: false });

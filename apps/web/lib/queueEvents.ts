@@ -1,7 +1,7 @@
 import type { FormatId } from '@imgalchemy/formats';
 
 import type { AnalyticsEvent } from './analytics.ts';
-import { planConversion } from './engine/router.ts';
+import { planConversion } from './engine.ts';
 import { type QueueItem, type QueueState, targetFor } from './store.ts';
 
 type Snapshot = Pick<QueueState, 'items' | 'target' | 'cloudConsent'>;
@@ -19,7 +19,7 @@ function countBy<T>(items: readonly T[], key: (item: T) => string) {
 }
 
 const engineOf = (item: QueueItem, to: FormatId): 'device' | 'cloud' =>
-  item.where ?? (planConversion(item.format, to, {}).kind === 'local' ? 'device' : 'cloud');
+  item.where ?? (planConversion(item.format, to, {}) === 'local' ? 'device' : 'cloud');
 
 /**
  * The spec §15 events implied by one change of the queue: files added, conversions queued,

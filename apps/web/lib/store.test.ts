@@ -2,7 +2,7 @@ import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_HIDE } from './areas.ts';
-import type { Edit } from './engine/types.ts';
+import type { Edit } from './convert.ts';
 import {
   NO_TRANSFORM,
   defaultTarget,
@@ -58,16 +58,15 @@ vi.mock('./cloud/client.ts', () => {
   };
 });
 
-vi.mock('./engine/pool.ts', () => ({ poolSize: () => 2 }));
-vi.mock('./engine/convert.ts', () => ({
+vi.mock('./convert.ts', () => ({
+  WORKERS: 2,
   convertLocally: (
     _file: Blob,
     _from: FormatId,
     to: FormatId,
-    _engine: string,
     options: ConvertOptions,
+    edit: Edit | undefined,
     signal: AbortSignal,
-    edit?: Edit,
   ) =>
     new Promise((resolve, reject) => {
       signal.addEventListener('abort', () => reject(new DOMException('stop', 'AbortError')));
@@ -77,7 +76,7 @@ vi.mock('./engine/convert.ts', () => ({
         signal,
         edit,
         finish: (pages?: number) =>
-          resolve({ output: new ArrayBuffer(4), mime: 'image/webp', width: 1, height: 1, pages }),
+          resolve({ blob: new Blob(['abcd']), width: 1, height: 1, info: { pages } }),
       });
     }),
 }));
@@ -717,7 +716,7 @@ describe('watermark and blur tools', () => {
     const [a, b] = useQueue.getState().items;
     useQueue.getState().setAreas([a?.id ?? ''], [AREA]);
     await vi.waitFor(() => expect(calls).toHaveLength(1));
-    expect(calls[0]?.edit).toEqual({ hide: { areas: [AREA], spec: DEFAULT_HIDE } });
+    expect(calls[0]?.edit).toEqual({ hide: { areas: [AREA], ...DEFAULT_HIDE } });
     calls[0]?.finish();
     await idle();
     expect(statuses()).toEqual(['done', 'idle']);

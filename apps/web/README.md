@@ -30,13 +30,12 @@ Use logical utilities (`ms-*`, `pe-*`, `start-*`, `text-start`…). ESLint rejec
 - `lib/inspect.ts`: reads the first bytes of each file and runs `detect()` from `@imgalchemy/formats`; the extension is only a hint.
 - Thumbnails are object URLs for formats the browser may show (JPG, PNG, WebP, GIF, AVIF, BMP, SVG, ICO, plus HEIC and TIFF in Safari); they are revoked when files are removed. When the browser can't show one, the card shows the format chip.
 
-## Local codecs
+## Conversions on the device
 
-- `lib/engine/local/codecs.ts` (in the worker): browser decoder first, then our decoders, all loaded on first use: jSquash JPEG/PNG/WebP/AVIF, JPEG XL (`@jsquash/jxl`, decoder only), TIFF (`utif2`, first page; the card says when a file has more pages). Encoders: native canvas, jSquash, `gifenc` (static GIF), and small BMP/ICO writers.
-- HEIC is decoded by the browser itself (Safari on macOS and iOS), detected once with a 622-byte sample (`lib/engine/probe.ts`). Other browsers, JPEG XL output and animated GIF go to the cloud path.
-- PSD (`lib/engine/local/psd.ts`): the flattened image, read by ag-psd. A file saved without it, or in Lab, duotone or multichannel, gets its own message. Embedded color profiles are not applied.
-- Camera RAW (`lib/engine/local/raw.ts`): the largest JPEG preview in the file, found through its TIFF directories, CR3 boxes or RAF header, then by scanning for JPEG data when only a thumbnail is documented. Nothing is developed from the sensor data.
-- Animated GIF input: only the first frame is converted, and the card says so.
+- The [`imgalchemy`](https://github.com/ImgAlchemy/imgalchemy) library makes them, in workers of its own: reading, tools (crop, resize, watermark, blur), animations, metadata and writing. Its codecs are loaded on first use.
+- `lib/convert.ts` is the only file that calls it, and is imported on demand. `imgalchemy/tools` (a few kB, no codec) draws the previews of the tools with the code of the conversion.
+- `lib/engine.ts`: what is converted on the device and what goes to the server.
+- PDF files are read by PDF.js (`components/PdfPages.tsx`), which gives the choice of pages, resolution and background; the library then converts each page.
 
 ## Cloud path (secure server)
 

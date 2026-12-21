@@ -1,12 +1,12 @@
 'use client';
 
+import { resizedSize } from 'imgalchemy/tools';
 import { ArrowLeftRight } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
 import { useEffect, useId, useState } from 'react';
 
 import { DEFAULT_HIDE } from '@/lib/areas.ts';
-import { planResize } from '@/lib/engine/local/resize.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { NO_TRANSFORM, type ResizeSpec, targetFor, useQueue } from '@/lib/store.ts';
 import { DEFAULT_WATERMARK } from '@/lib/watermark/settings.ts';
@@ -131,12 +131,7 @@ function ResizeControls() {
   const locale = useLocale();
   const first = useQueue((s) => s.items[0]);
   const dimensions =
-    first?.width && first.height
-      ? (planResize(first.width, first.height, spec) ?? {
-          width: first.width,
-          height: first.height,
-        })
-      : null;
+    first?.width && first.height ? resizedSize(first.width, first.height, spec) : null;
   const preset = RESIZE_PRESETS.find(
     (p) => p.width === spec.width && p.height === spec.height && p.fit === spec.fit,
   );

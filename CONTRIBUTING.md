@@ -50,8 +50,8 @@ The web app runs on http://localhost:3000 and the API on http://localhost:4000.
   naturally rather than word for word. `pnpm i18n:check` fails on a missing or unused key.
 - **Right to left**: use logical Tailwind utilities (`ms-*`, `pe-*`, `start-*`), never physical
   ones (`ml-*`, `pr-*`, `left-*`); ESLint enforces it. Check `/ar` after a UI change.
-- **Formats**: `packages/formats/src/registry.ts` is the single source of truth for what can be
-  read and written, and where.
+- **Formats**: `@imgalchemy/formats`, in the [library](https://github.com/ImgAlchemy/imgalchemy), is the
+  single source of truth for what can be read and written, and where.
 - **Privacy**: conversions must stay on the device unless the user consents to the server path.
   A new origin the browser talks to must be added to the content security policy
   (`apps/web/lib/security.ts`).

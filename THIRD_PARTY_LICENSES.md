@@ -3,48 +3,28 @@
 PDF.js (pdfjs-dist, Mozilla, Apache-2.0) is served locally on demand. The distribution license and bundled font and WASM notices ship under /pdfjs/.
 
 Libraries that ship to the browser with ImgAlchemy, with their license. Each license text is in
-the package (`node_modules/<package>/LICENSE*`); codecs compiled to WebAssembly also include the
-license of the upstream project (`codec/LICENSE.codec.md` in the jSquash packages).
+the package (`node_modules/<package>/LICENSE*`).
 
 Image imports from links use the browser’s native Fetch and Streams APIs and add no third-party library.
-JPEG previews in camera RAW files are found by ImgAlchemy’s own code, without a RAW library.
 The crop editor uses native Canvas APIs.
-Watermarks and blurred areas are drawn by ImgAlchemy’s own code with native Canvas APIs, and watermark text uses the fonts of the site (Inter, JetBrains Mono, Noto Sans Arabic).
+Watermark text uses the fonts of the site (Inter, JetBrains Mono, Noto Sans Arabic).
 The comparison view is ImgAlchemy’s own code, without a third-party library.
-Metadata (EXIF and XMP) is read and written by ImgAlchemy’s own code, without a third-party library.
 
 Before adding a codec, add it here and check its license (see the project spec, §18.3).
 
-## Image codecs (loaded on demand, in a Web Worker)
+## Conversions on the device (loaded on demand)
 
-| Package                                                        | Version | License      | Used for                                       | Upstream codec                           |
-| -------------------------------------------------------------- | ------- | ------------ | ---------------------------------------------- | ---------------------------------------- |
-| [@jsquash/jpeg](https://github.com/jamsinclair/jSquash)        | 1.6.0   | Apache-2.0   | JPEG decode/encode (MozJPEG)                   | MozJPEG / libjpeg-turbo (BSD-style, IJG) |
-| [@jsquash/png](https://github.com/jamsinclair/jSquash)         | 3.1.1   | Apache-2.0   | PNG decode/encode                              | see `codec/LICENSE.codec.md`             |
-| [@jsquash/oxipng](https://github.com/jamsinclair/jSquash)      | 2.3.0   | Apache-2.0   | PNG optimization                               | OxiPNG (MIT)                             |
-| [@jsquash/webp](https://github.com/jamsinclair/jSquash)        | 1.5.0   | Apache-2.0   | WebP decode/encode                             | libwebp (BSD-3-Clause)                   |
-| [@jsquash/avif](https://github.com/jamsinclair/jSquash)        | 2.1.1   | Apache-2.0   | AVIF decode/encode (single-threaded build)     | libavif (BSD-2-Clause)                   |
-| [@jsquash/jxl](https://github.com/jamsinclair/jSquash)         | 1.3.0   | Apache-2.0   | JPEG XL **decode only**                        | libjxl (BSD-3-Clause)                    |
-| [utif2](https://github.com/photopea/UTIF.js)                   | 4.1.0   | MIT          | TIFF decode                                    | —                                        |
-| [pako](https://github.com/nodeca/pako)                         | 1.0.11  | MIT AND Zlib | deflate data inside TIFF (dependency of utif2) | zlib port                                |
-| [ag-psd](https://github.com/Agamnentzar/ag-psd)                | 34.2.6  | MIT          | PSD decode (flattened image)                   | —                                        |
-| [base64-js](https://github.com/beatgammit/base64-js)           | 1.5.1   | MIT          | dependency of ag-psd                           | —                                        |
-| [pako](https://github.com/nodeca/pako)                         | 2.1.0   | MIT AND Zlib | deflate data inside PSD (dependency of ag-psd) | zlib port                                |
-| [gifenc](https://github.com/mattdesl/gifenc)                   | 1.0.3   | MIT          | GIF encode (animated too)                      | —                                        |
-| [libheif-js](https://github.com/catdad-experiments/libheif-js) | 1.23.5  | LGPL-3.0     | HEIC/HEIF decode (browsers other than Safari)  | libheif + libde265 (LGPL-3.0)            |
-
-libheif-js is LGPL-3.0. It is used unmodified, as its own lazily loaded chunk (fetched only when a
-HEIC file is converted), so it can be replaced by another build of the same library. Its source is
-at https://github.com/catdad-experiments/libheif-js, libheif at https://github.com/strukturag/libheif
-and libde265 at https://github.com/strukturag/libde265. It only decodes HEVC; nothing encodes it.
+[imgalchemy](https://github.com/ImgAlchemy/imgalchemy) (MIT) and its codecs, among them libheif-js
+(LGPL-3.0, unmodified, in a file of its own that is loaded with the first HEIC image). The full list
+is in the library's
+[THIRD_PARTY_LICENSES.md](https://github.com/ImgAlchemy/imgalchemy/blob/main/THIRD_PARTY_LICENSES.md),
+and the license texts are in its packages.
 
 ## Other browser libraries
 
-| Package                                                                        | Version | License    | Used for                   |
-| ------------------------------------------------------------------------------ | ------- | ---------- | -------------------------- |
-| [client-zip](https://github.com/Touffy/client-zip)                             | 2.5.1   | MIT        | "Download all" ZIP         |
-| [comlink](https://github.com/GoogleChromeLabs/comlink)                         | 4.4.2   | Apache-2.0 | Web Worker messaging       |
-| [wasm-feature-detect](https://github.com/GoogleChromeLabs/wasm-feature-detect) | 1.10.1  | Apache-2.0 | WebAssembly feature checks |
+| Package                                            | Version | License | Used for           |
+| -------------------------------------------------- | ------- | ------- | ------------------ |
+| [client-zip](https://github.com/Touffy/client-zip) | 2.5.1   | MIT     | "Download all" ZIP |
 
 ## API server (not shipped to browsers)
 

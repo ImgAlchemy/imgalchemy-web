@@ -1,6 +1,7 @@
 'use client';
 
 import { getFormat } from '@imgalchemy/formats';
+import type { MetadataKind } from 'imgalchemy';
 import {
   CircleAlert,
   CircleSlash,
@@ -22,8 +23,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { memo } from 'react';
 
 import { track } from '@/lib/analytics.ts';
-import { LOCAL_DECODABLE } from '@/lib/engine/capabilities.ts';
-import type { KeptKind } from '@/lib/engine/local/metadata/types.ts';
+import { LOCAL_DECODABLE } from '@/lib/engine.ts';
 import { formatBytes, formatDimensions } from '@/lib/format.ts';
 import { sizeChange } from '@/lib/naming.ts';
 import { type Conversion, type ConversionProblem, type QueueItem, useQueue } from '@/lib/store.ts';
@@ -430,7 +430,7 @@ function ConversionStatus({
 }
 
 /** "Kept: capture date, camera details", with a warning icon when the location is in the file. */
-function KeptMetadata({ kept }: { kept: readonly KeptKind[] }) {
+function KeptMetadata({ kept }: { kept: readonly MetadataKind[] }) {
   const t = useTranslations();
   const locale = useLocale();
   const names = {

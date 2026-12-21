@@ -102,7 +102,6 @@ COPY apps/api/package.json apps/api/
 # Every workspace manifest, so the frozen lockfile matches (only the API's deps are installed).
 COPY apps/web/package.json apps/web/
 COPY packages/config/package.json packages/config/
-COPY packages/formats/package.json packages/formats/
 COPY packages/types/package.json packages/types/
 RUN pnpm install --frozen-lockfile --ignore-scripts --filter @imgalchemy/api...
 
@@ -115,7 +114,7 @@ RUN mkdir -p /prod/apps/api \
  && cp package.json pnpm-lock.yaml pnpm-workspace.yaml .npmrc /prod/ \
  && cp apps/api/package.json /prod/apps/api/ \
  && mkdir -p /prod/apps/web && cp apps/web/package.json /prod/apps/web/ \
- && for p in config formats types; do mkdir -p /prod/packages/$p && cp packages/$p/package.json /prod/packages/$p/; done \
+ && for p in config types; do mkdir -p /prod/packages/$p && cp packages/$p/package.json /prod/packages/$p/; done \
  && cd /prod \
  && pnpm install --frozen-lockfile --prod --ignore-scripts --no-optional --filter @imgalchemy/api \
  && SHARP_DIR="$(dirname "$(dirname "$(cd apps/api && node -p "require.resolve('sharp')")")")" \

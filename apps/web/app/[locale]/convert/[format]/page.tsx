@@ -12,7 +12,7 @@ import { LinkGrid, Section, pillClass } from '@/components/seo/Prose.tsx';
 import { getLocaleConfig, isLocale } from '@/i18n/config.ts';
 import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
-import { LOCAL_ENCODABLE } from '@/lib/engine/capabilities.ts';
+import { LOCAL_ENCODABLE } from '@/lib/engine.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';

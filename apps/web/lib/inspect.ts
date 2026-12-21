@@ -5,8 +5,7 @@ import {
   detect,
   formatFromExtension,
 } from '@imgalchemy/formats';
-
-import { mayBeAnimated } from './engine/local/animation/detect.ts';
+import { mayBeAnimated } from 'imgalchemy/tools';
 
 /**
  * Formats a browser may show in an <img> (SVG in <img> never runs scripts). HEIC and TIFF only

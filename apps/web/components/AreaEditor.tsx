@@ -1,5 +1,6 @@
 'use client';
 
+import { hideAreas } from 'imgalchemy/tools';
 import { LoaderCircle, Plus, Trash2, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { type KeyboardEvent, type PointerEvent, useEffect, useId, useRef, useState } from 'react';
@@ -14,7 +15,6 @@ import {
   moveArea,
   resizeArea,
 } from '@/lib/areas.ts';
-import { hideAreas } from '@/lib/engine/local/hide.ts';
 import { type QueueItem, useQueue } from '@/lib/store.ts';
 
 import { HideSettings } from './BlurControls.tsx';

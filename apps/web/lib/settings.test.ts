@@ -2,7 +2,7 @@ import { FORMAT_IDS, type FormatId, type OptionDef, getFormat } from '@imgalchem
 import { describe, expect, it } from 'vitest';
 
 import en from '../messages/en.json' with { type: 'json' };
-import { LOCAL_TARGETS } from './engine/capabilities.ts';
+import { LOCAL_TARGETS } from './engine.ts';
 import {
   choiceKey,
   choiceLabel,

@@ -1,10 +1,6 @@
-/** A rectangle of an image, in fractions of its width and height (0–1): the same at any size. */
-export interface Area {
-  x: number;
-  y: number;
-  width: number;
-  height: number;
-}
+import type { Area, HideMode } from 'imgalchemy/tools';
+
+export { type Area, DEFAULT_HIDE, type HideSpec } from 'imgalchemy/tools';
 
 export interface AreaPoint {
   x: number;
@@ -49,15 +45,4 @@ export function resizeArea(area: Area, corner: Corner, dx: number, dy: number): 
   return { x, y, width: right - x, height: bottom - y };
 }
 
-export const HIDE_MODES = ['blur', 'pixelate', 'cover'] as const;
-export type HideMode = (typeof HIDE_MODES)[number];
-
-/** How the chosen areas of an image are made unreadable. */
-export interface HideSpec {
-  /** `cover` paints them black: nothing of the original is left. */
-  mode: HideMode;
-  /** 1–100, relative to the area: a small face is hidden as well as a large one. */
-  strength: number;
-}
-
-export const DEFAULT_HIDE: HideSpec = { mode: 'blur', strength: 60 };
+export const HIDE_MODES = ['blur', 'pixelate', 'cover'] as const satisfies readonly HideMode[];

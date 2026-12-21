@@ -1,10 +1,10 @@
 'use client';
 
+import { drawWatermark } from 'imgalchemy/tools';
 import { ImageUp, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { drawMark } from '@/lib/engine/local/watermark.ts';
 import { readJson, writeJson } from '@/lib/localJson.ts';
 import { useQueue } from '@/lib/store.ts';
 import { type Logo, loadLogo, removeLogo, saveLogo } from '@/lib/watermark/logo.ts';
@@ -320,7 +320,7 @@ function Preview({ spec }: { spec: WatermarkSpec }) {
         ctx.fillStyle = sky;
         ctx.fillRect(0, 0, target.width, target.height);
       }
-      if (mark) drawMark(ctx, target.width, target.height, mark, spec);
+      if (mark) drawWatermark(ctx, target.width, target.height, mark, spec);
     };
     void draw();
     return () => {

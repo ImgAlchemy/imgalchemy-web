@@ -2,6 +2,15 @@ packages:
   - apps/*
   - packages/*
 
+# The library, until it is on npm: its packages as `pnpm examples:pack` writes them in its own
+# repository, cloned next to this one. Remove this block once it is published.
+overrides:
+  imgalchemy: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz
+  '@imgalchemy/core': file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz
+  '@imgalchemy/formats': file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
+  '@imgalchemy/heic': file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz
+  '@imgalchemy/pdf': file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz
+
 # Install scripts: pnpm blocks them unless listed here (true = run, false = skip silently).
 allowBuilds:
   protobufjs: false
@@ -16,3 +25,4 @@ minimumReleaseAgeExclude:
   - lucide-react@1.84.0
   - '@tanstack/react-virtual@3.14.29'
   - '@tanstack/virtual-core@3.19.14'
+  - '@pdfbastion/core@1.2.1'

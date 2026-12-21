@@ -1,9 +1,9 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { useLocale, useTranslations } from 'next-intl';
-import { ANIMATED_FORMATS, formatFromMime, route } from '@imgalchemy/formats';
-import { mayBeAnimated } from '@/lib/engine/local/animation/detect.ts';
-import { LOCAL_TARGETS } from '@/lib/engine/capabilities.ts';
+import { ANIMATED_FORMATS, formatFromMime } from '@imgalchemy/formats';
+import { mayBeAnimated } from 'imgalchemy/tools';
+import { LOCAL_TARGETS } from '@/lib/engine.ts';
 import { center, adjust, type Box } from '@/lib/crop.ts';
 type Photo = {
   file: File;
@@ -33,6 +33,11 @@ function draw(canvas: HTMLCanvasElement, p: Photo, b: Box) {
 const ratioOf = (value: string) => {
   const [w, h] = (value.split(' ')[0] ?? '').split(':').map(Number);
   return w && h ? w / h : 0;
+};
+const quarterTurns = (angle: number) => (((angle % 360) + 360) % 360) as 0 | 90 | 180 | 270;
+const flipOf = ({ sx, sy }: Photo) => {
+  if (sx < 0 && sy < 0) return 'both';
+  return sx < 0 ? 'horizontal' : sy < 0 ? 'vertical' : undefined;
 };
 export function CropEditor() {
   const t = useTranslations();
@@ -102,7 +107,7 @@ export function CropEditor() {
     fail(false);
     const links = [];
     try {
-      const { convertLocally } = await import('@/lib/engine/convert.ts');
+      const { convertLocally } = await import('@/lib/convert.ts');
       for (const photo of photos) {
         const from = formatFromMime(photo.file.type);
         const to = LOCAL_TARGETS.find((id) => id === (format || from)) ?? 'png';
@@ -114,19 +119,21 @@ export function CropEditor() {
           ANIMATED_FORMATS.has(to) &&
           mayBeAnimated(new Uint8Array(await photo.file.arrayBuffer()), from)
         ) {
-          const turn = {
-            angle: photo.angle,
-            flipX: photo.sx < 0,
-            flipY: photo.sy < 0,
-            box: photo.box,
-          };
-          const moving = await convertLocally(photo.file, from, to, 'wasm', {}, undefined, {
-            turn,
-          });
-          links.push({
-            url: URL.createObjectURL(new Blob([moving.output], { type: moving.mime })),
-            name,
-          });
+          const { x, y, w, h } = photo.box;
+          const { blob } = await convertLocally(
+            photo.file,
+            from,
+            to,
+            {},
+            {
+              transform: {
+                rotate: quarterTurns(photo.angle),
+                flip: flipOf(photo),
+                crop: { x, y, width: w, height: h },
+              },
+            },
+          );
+          links.push({ url: URL.createObjectURL(blob), name });
           continue;
         }
         const c = document.createElement('canvas');
@@ -134,17 +141,7 @@ export function CropEditor() {
         const png = await new Promise<Blob>((resolve, reject) =>
           c.toBlob((blob) => (blob ? resolve(blob) : reject())),
         );
-        const engine = route('png', to);
-        const blob =
-          to === 'png'
-            ? png
-            : await convertLocally(
-                png,
-                'png',
-                to,
-                engine === 'native' ? 'native' : 'wasm',
-                {},
-              ).then((r) => new Blob([r.output], { type: r.mime }));
+        const blob = to === 'png' ? png : (await convertLocally(png, 'png', to)).blob;
         links.push({
           url: URL.createObjectURL(blob),
           name,

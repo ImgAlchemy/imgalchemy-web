@@ -19,8 +19,6 @@ const nextConfig: NextConfig = {
   ...(dev ? {} : { output: 'export' as const }),
   reactStrictMode: true,
   poweredByHeader: false,
-  // Workspace packages ship TypeScript source.
-  transpilePackages: ['@imgalchemy/formats'],
   // `next dev` only (an export has no server): the same headers as _headers, and English pages
   // without prefix like on Pages.
   ...(dev && {

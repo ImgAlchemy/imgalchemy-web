@@ -1,17 +1,16 @@
 import { readFile } from 'node:fs/promises';
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { pdfPage, writePdf } from '../lib/engine/local/pdf.ts';
+import { pdfOf } from './pdf.ts';
 test('loads PDF worker on demand and exports selected pages in order', async ({ page }) => {
   const urls: string[] = [];
   page.on('request', (r) => urls.push(r.url()));
   await page.goto('/pdf-to-jpg');
   expect(urls.some((u) => u.includes('pdf.worker'))).toBe(false);
-  const image = pdfPage(await readFile('e2e/fixtures/photo-gps.jpg'), 64, 48);
   await page.getByTestId('file-input').setInputFiles({
     name: 'notes.pdf',
     mimeType: 'application/pdf',
-    buffer: Buffer.from(writePdf([image, image, image])),
+    buffer: await pdfOf(3),
   });
   await page.getByPlaceholder('1-3,5').fill('3,1');
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
@@ -29,12 +28,11 @@ test('keeps 101 pages in document order in the PNG archive', async ({ page }) =>
   test.slow();
   const { readZip } = await import('./zip.ts');
   await page.goto('/pdf-to-png');
-  const image = pdfPage(await readFile('e2e/fixtures/photo-gps.jpg'), 64, 48);
-  const pages = Array.from({ length: 101 }, () => image);
+  const pages = 101;
   await page.getByTestId('file-input').setInputFiles({
     name: 'book.pdf',
     mimeType: 'application/pdf',
-    buffer: Buffer.from(writePdf(pages)),
+    buffer: await pdfOf(pages),
   });
   const button = page.getByRole('button', { name: 'Render pages' });
   await button.click();
@@ -48,7 +46,7 @@ test('keeps 101 pages in document order in the PNG archive', async ({ page }) =>
   ]);
   const files = readZip(await readFile(await download.path()));
   expect(files.map((f) => f.name)).toEqual(
-    pages.map((_, i) => 'book-p' + String(i + 1).padStart(2, '0') + '.png'),
+    Array.from({ length: pages }, (_, i) => 'book-p' + String(i + 1).padStart(2, '0') + '.png'),
   );
 });
 test('reports broken documents on their card', async ({ page }) => {
@@ -64,13 +62,14 @@ test('reports broken documents on their card', async ({ page }) => {
 
 test('a long PDF can be canceled, without disturbing another one', async ({ page }) => {
   await page.goto('/pdf-to-jpg');
-  const image = pdfPage(await readFile('e2e/fixtures/photo-gps.jpg'), 600, 800);
-  const pdf = (name: string, pages: number) => ({
+  const pdf = async (name: string, pages: number) => ({
     name,
     mimeType: 'application/pdf',
-    buffer: Buffer.from(writePdf(Array.from({ length: pages }, () => image))),
+    buffer: await pdfOf(pages, { width: 600, height: 800 }),
   });
-  await page.getByTestId('file-input').setInputFiles([pdf('long.pdf', 300), pdf('short.pdf', 12)]);
+  await page
+    .getByTestId('file-input')
+    .setInputFiles([await pdf('long.pdf', 300), await pdf('short.pdf', 12)]);
   const card = (name: string) => page.locator('fieldset').filter({ hasText: name });
   await card('long.pdf').getByRole('button', { name: 'Render pages' }).click();
   await card('short.pdf').getByRole('button', { name: 'Render pages' }).click();

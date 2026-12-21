@@ -1,4 +1,4 @@
-import { type Bytes, concat, fromAscii, u16, u32 } from '../lib/engine/local/metadata/bytes.ts';
+import { type Bytes, concat, fromAscii, u16, u32 } from './bytes.ts';
 
 /**
  * Small camera RAW files for the tests, built here so no third-party photo is needed: the real

@@ -94,11 +94,21 @@ What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 ### Stack
 
 - **Web**: Next.js 16 (App Router, Turbopack, static export), React 19, Tailwind CSS 4, next-intl,
-  jSquash and other WebAssembly codecs
+  the [imgalchemy](https://github.com/ImgAlchemy/imgalchemy) library for the conversions on the device
 - **API**: Node.js 24 LTS, Fastify 5, zod 4, sharp
-- **Shared**: `packages/formats` (format registry), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
+- **Shared**: `@imgalchemy/formats` (format registry, from the library), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
 - **Tooling**: TypeScript 6 (strict), pnpm 12 workspaces, ESLint 9, Prettier, Vitest, Playwright, Husky + commitlint
 - **Hosting**: Cloudflare Pages
+
+### The library
+
+Until the `imgalchemy` packages are on npm, they come from the library's own repository, cloned
+next to this one. Pack them once, and again after each change of the library, then run
+`pnpm install` here:
+
+```bash
+cd ../imgalchemy && pnpm install && pnpm build && pnpm examples:pack
+```
 
 ### Quick start
 

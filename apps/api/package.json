@@ -22,7 +22,7 @@
   },
   "devDependencies": {
     "@imgalchemy/config": "workspace:*",
-    "@imgalchemy/formats": "workspace:*",
+    "@imgalchemy/formats": "0.1.0",
     "@imgalchemy/types": "workspace:*",
     "esbuild": "0.28.2",
     "pino-pretty": "13.2.0",

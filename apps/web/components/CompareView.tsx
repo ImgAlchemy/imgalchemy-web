@@ -215,9 +215,9 @@ export function useImageUrl(blob: Blob, format: FormatId, displayable: boolean):
     const show = async () => {
       let source = blob;
       if (decode) {
-        const { convertLocally } = await import('@/lib/engine/convert.ts');
-        const decoded = await convertLocally(blob, format, 'png', 'native', {}, controller.signal);
-        source = new Blob([decoded.output], { type: decoded.mime });
+        const { convertLocally } = await import('@/lib/convert.ts');
+        const decoded = await convertLocally(blob, format, 'png', {}, {}, controller.signal);
+        source = decoded.blob;
       }
       if (controller.signal.aborted) return;
       url = URL.createObjectURL(source);
