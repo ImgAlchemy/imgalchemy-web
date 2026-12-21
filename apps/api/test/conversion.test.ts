@@ -1,4 +1,4 @@
-import { readFile, readdir, stat, mkdir, utimes } from 'node:fs/promises';
+import { readFile, readdir, rm, stat, mkdir, utimes } from 'node:fs/promises';
 import path from 'node:path';
 
 import type { FastifyInstance } from 'fastify';
@@ -87,6 +87,19 @@ for (const driver of drivers) {
       const gone = await app.inject({ method: 'GET', url: `/v1/jobs/${jobId}` });
       expect(gone.statusCode).toBe(404);
       expect(gone.json()).toMatchObject({ error: { code: 'JOB_NOT_FOUND' } });
+    });
+
+    it('refuses the link of a file that is gone, and a link it did not sign', async () => {
+      const { jobId } = (await convert(app, 'webp', await pngFile())).json<{ jobId: string }>();
+      const { url } = resultOf(await waitForJob(app, jobId));
+      await rm(path.join(dir, jobId, 'output.webp'));
+      const gone = await app.inject({ method: 'GET', url });
+      expect(gone.statusCode).toBe(404);
+      expect(gone.json()).toMatchObject({ error: { code: 'JOB_NOT_FOUND' } });
+      await app.inject({ method: 'DELETE', url: `/v1/jobs/${jobId}` });
+      expect((await app.inject({ method: 'GET', url })).statusCode).toBe(404);
+      const forged = await app.inject({ method: 'GET', url: '/v1/files/not.signed' });
+      expect(forged.json()).toMatchObject({ error: { code: 'NOT_FOUND' } });
     });
 
     it('reports a file that only fails while decoding as a job error', async () => {

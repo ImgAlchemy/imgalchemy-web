@@ -32,6 +32,18 @@ describe('signed file tokens', () => {
   });
 });
 
+describe('signed tokens that hold something else', () => {
+  it('are refused, even with a good signature', () => {
+    for (const claim of [null, 5, {}, { jobId: 1, exp: NOW }, { jobId: 'a', exp: 'later' }]) {
+      const token = signFileToken(claim as never, 'k');
+      expect(verifyFileToken(token, 'k', NOW), JSON.stringify(claim)).toEqual({
+        ok: false,
+        reason: 'invalid',
+      });
+    }
+  });
+});
+
 describe('options', () => {
   it('fills registry defaults and keeps valid values', () => {
     expect(parseOptions('jpg', { quality: 50 })).toEqual({

@@ -45,6 +45,32 @@ describe('GET /v1/health', () => {
 });
 
 describe('security headers (spec §11)', () => {
+  it('ask for HTTPS in production only', async () => {
+    const header = async (instance: FastifyInstance) =>
+      (await instance.inject({ method: 'GET', url: '/v1/health' })).headers[
+        'strict-transport-security'
+      ];
+    expect(await header(app)).toBeUndefined();
+    const { app: live } = await testApp({
+      NODE_ENV: 'production',
+      SIGNING_SECRET: 'a-long-random-secret',
+    });
+    expect(await header(live)).toMatch(/max-age=\d+/);
+    await live.close();
+  });
+
+  it('come with a clean error when a request is malformed', async () => {
+    const res = await app.inject({
+      method: 'POST',
+      url: '/v1/convert',
+      headers: { 'content-type': 'application/json' },
+      payload: '{',
+    });
+    expect(res.statusCode).toBeGreaterThanOrEqual(400);
+    expect(res.statusCode).toBeLessThan(500);
+    expect(res.json()).toMatchObject({ error: { code: 'VALIDATION_ERROR' } });
+  });
+
   it('are sent on every response, errors included', async () => {
     for (const url of ['/v1/health', '/v1/nope']) {
       const res = await app.inject({ method: 'GET', url });
