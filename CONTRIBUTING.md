@@ -5,8 +5,8 @@ welcome. By taking part you agree to follow the [code of conduct](./CODE_OF_COND
 
 ## Report a bug or ask for a feature
 
-- Search the [existing issues](https://github.com/ibrahim-ih/imgalchemy/issues) first.
-- Open a new one with the [issue templates](https://github.com/ibrahim-ih/imgalchemy/issues/new/choose).
+- Search the [existing issues](https://github.com/ImgAlchemy/imgalchemy-web/issues) first.
+- Open a new one with the [issue templates](https://github.com/ImgAlchemy/imgalchemy-web/issues/new/choose).
   For a bug, give the browser, the input and output formats and the steps to reproduce it.
 - Never attach private images. If a file is needed, share one without personal content.
 - Security problems are reported privately, never in a public issue: see [SECURITY.md](./SECURITY.md).
@@ -16,7 +16,7 @@ welcome. By taking part you agree to follow the [code of conduct](./CODE_OF_COND
 Requirements: Node.js 24 (`.nvmrc`) and pnpm through Corepack.
 
 ```bash
-git clone https://github.com/ibrahim-ih/imgalchemy.git && cd imgalchemy
+git clone https://github.com/ImgAlchemy/imgalchemy-web.git && cd imgalchemy-web
 nvm use && corepack enable && pnpm install
 cp .env.example .env
 pnpm dev

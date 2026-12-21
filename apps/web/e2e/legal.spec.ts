@@ -91,10 +91,10 @@ test('the contact page exists in every language and points to email and GitHub',
   );
   await expect(page.getByRole('link', { name: 'Ouvrir un rapport de bug' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/imgalchemy/issues/new?template=bug.yml',
+    'https://github.com/ImgAlchemy/imgalchemy-web/issues/new?template=bug.yml',
   );
   await expect(page.getByRole('link', { name: 'Signaler en privé' })).toHaveAttribute(
     'href',
-    'https://github.com/ibrahim-ih/imgalchemy/security/advisories/new',
+    'https://github.com/ImgAlchemy/imgalchemy-web/security/advisories/new',
   );
 });

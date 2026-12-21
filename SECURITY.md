@@ -10,7 +10,7 @@ Only the latest release and the `develop` branch receive security fixes.
 ## Reporting a vulnerability
 
 Please do **not** open a public issue. Report it privately through GitHub:
-[Report a vulnerability](https://github.com/ibrahim-ih/imgalchemy/security/advisories/new),
+[Report a vulnerability](https://github.com/ImgAlchemy/imgalchemy-web/security/advisories/new),
 or by e-mail to [contact@imgalchemy.com](mailto:contact@imgalchemy.com).
 
 Include what you found, the steps or a proof of concept to reproduce it, and the impact you
