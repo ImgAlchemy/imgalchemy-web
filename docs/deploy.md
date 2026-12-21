@@ -152,7 +152,7 @@ formats, counts and codes only, never file names.
 ## Limits of the free plan (as of December 2026)
 
 - 500 builds a month; 20,000 files and 25 MiB per file per deployment (the site has about
-  2,000 files, the largest 3.3 MB).
+  3,100 files, the largest about 22 MB).
 - Static requests are unlimited. The language Function counts toward the Workers free quota
   (100,000 requests a day): `_routes.json` keeps it off assets and prefixed pages, and the
   English pages redirect only on a first visit.
