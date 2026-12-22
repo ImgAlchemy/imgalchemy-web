@@ -1024,7 +1024,7 @@ packages:
     os: [win32]
 
   '@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz':
-    resolution: {integrity: sha512-JSLJX63tIRrcUU7RlMrYJsikV/uHDI7vLupuJo3VfSGLdu9vDhHYEoSunjElrf6Jfc8YsRqf/pCqU6riH6cGXw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz}
+    resolution: {integrity: sha512-exCyCWgPOCKbtCK0XdivOyoJX8sDlUaiKyaVfJqdCnWEUpw7O7XZjAzhHQ91Y9yf1IQxfjEiaGeuB/6xN2RC0w==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz}
     version: 0.1.0
 
   '@imgalchemy/formats@file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz':
@@ -1032,7 +1032,7 @@ packages:
     version: 0.1.0
 
   '@imgalchemy/heic@file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz':
-    resolution: {integrity: sha512-0vYcQyuqjybUmorUTqcn6c3H1cM80Jp5Uj1cD0bCbnUv1D2UOaFO63ILNnFkOSs/WbasvauH0JiME6o8ECcZ/g==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz}
+    resolution: {integrity: sha512-ub/eGx97mTmCqXpHQ8iMODA/DocwbJsRl059Bsgc6zRTp9m7aNFBHrQNCeP/uuquGzNmMPBz0/gtiDIWMCiMCA==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz}
     version: 0.1.0
     peerDependencies:
       '@imgalchemy/core': ^0.1.0
