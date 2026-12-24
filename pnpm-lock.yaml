@@ -1024,24 +1024,24 @@ packages:
     os: [win32]
 
   '@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz':
-    resolution: {integrity: sha512-exCyCWgPOCKbtCK0XdivOyoJX8sDlUaiKyaVfJqdCnWEUpw7O7XZjAzhHQ91Y9yf1IQxfjEiaGeuB/6xN2RC0w==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz}
-    version: 0.1.0
+    resolution: {integrity: sha512-bVWFb7oYcNbMdX1djMAOGTs8y/eFlysIjXBwGjRAbfv67RIPk/UP0legbb+8Dl069qBlIxp6pHMwFC5ceijYCw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz}
+    version: 1.0.0
 
   '@imgalchemy/formats@file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz':
-    resolution: {integrity: sha512-RRmt6L5ajcN7sj8E+8daatCruQPqm1UXr0nta7pucQyFAfK227hmRST/ax90cuWk2ybfjvDd/p5L5CYdoWzK3Q==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz}
-    version: 0.1.0
+    resolution: {integrity: sha512-8SFQfoPjXZUG6V81JipQZOXXWsGKXNvIKzr87rqyGpZx5AP8ITH5KgB6ZbY53d6RyCOyjRJfedjk81Ji4kjzhA==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz}
+    version: 1.0.0
 
   '@imgalchemy/heic@file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz':
-    resolution: {integrity: sha512-ub/eGx97mTmCqXpHQ8iMODA/DocwbJsRl059Bsgc6zRTp9m7aNFBHrQNCeP/uuquGzNmMPBz0/gtiDIWMCiMCA==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz}
-    version: 0.1.0
+    resolution: {integrity: sha512-FcHbNzu0lrpBzSN6cFJ3apB75CJWjUBgeFvnnwWtslsQO+ICMm3u+ChLN/VbeBkx6RlreVwy1fIDPcxhMrqPxg==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz}
+    version: 1.0.0
     peerDependencies:
-      '@imgalchemy/core': ^0.1.0
+      '@imgalchemy/core': ^1.0.0
 
   '@imgalchemy/pdf@file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz':
-    resolution: {integrity: sha512-ySamwze8y7teQ/cdJonN5kUkBQpZCcQ30480/gFB7FPFMSOBt926c16UZC9R1XOld3V3+SnQOKYqIYCA/ZvulQ==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz}
-    version: 0.1.0
+    resolution: {integrity: sha512-5wTjsazvvAnU9CRg9+dcMmZ8wi3Nj6xYKu68WGhRhMi4WYjWU0UQ3m8NLmFFeZ9A92K0vDh6Uu/lyk7DumbYQw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz}
+    version: 1.0.0
     peerDependencies:
-      '@imgalchemy/core': ^0.1.0
+      '@imgalchemy/core': ^1.0.0
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -3236,8 +3236,8 @@ packages:
     resolution: {integrity: sha512-W7+sO6/yhxy83L0G7xR8YAc5Z5QFtYEXXRV6EaE8tuYBZJnA3gVgp3q7X7muhLZVodeb9UfvjSbwt9VJwjIYAg==}
 
   imgalchemy@file:../imgalchemy/examples/.tarballs/imgalchemy.tgz:
-    resolution: {integrity: sha512-XgjMtFXbRm2oSX+QBV2oB+PVeUFMRmMj3PyB5qHKuOIoe1UAB3eRE316535RhPujN7CRzyZBTxTCEWZmJF5bSQ==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz}
-    version: 0.1.0
+    resolution: {integrity: sha512-6VP+IkY6Wonta1Mv0WHe+0qPtMERXag4+umuvDd+kxnrfaLZCH+AYVdbnOd9TN2vVkXBWHOoY0KVoWprySX3nw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz}
+    version: 1.0.0
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
