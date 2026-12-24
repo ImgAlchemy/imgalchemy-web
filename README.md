@@ -102,13 +102,9 @@ What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 
 ### The library
 
-Until the `imgalchemy` packages are on npm, they come from the library's own repository, cloned
-next to this one. Pack them once, and again after each change of the library, then run
-`pnpm install` here:
-
-```bash
-cd ../imgalchemy && pnpm install && pnpm build && pnpm examples:pack
-```
+Images are converted on the device by [`imgalchemy`](https://github.com/ImgAlchemy/imgalchemy),
+installed from npm like any other dependency. `apps/web/lib/convert.ts` is the only file that calls
+it.
 
 ### Quick start
 

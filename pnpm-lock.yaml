@@ -181,13 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-overrides:
-  imgalchemy: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz
-  '@imgalchemy/core': file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz
-  '@imgalchemy/formats': file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
-  '@imgalchemy/heic': file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz
-  '@imgalchemy/pdf': file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz
-
 importers:
 
   .:
@@ -263,8 +256,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/config
       '@imgalchemy/formats':
-        specifier: file:../../../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
-        version: file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
+        specifier: 1.0.0
+        version: 1.0.0
       '@imgalchemy/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -281,8 +274,8 @@ importers:
   apps/web:
     dependencies:
       '@imgalchemy/formats':
-        specifier: file:../../../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
-        version: file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
+        specifier: 1.0.0
+        version: 1.0.0
       '@sentry/browser':
         specifier: 11.21.0
         version: 11.21.0
@@ -293,8 +286,8 @@ importers:
         specifier: 2.5.1
         version: 2.5.1
       imgalchemy:
-        specifier: file:../../../imgalchemy/examples/.tarballs/imgalchemy.tgz
-        version: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz
+        specifier: 1.0.0
+        version: 1.0.0
       lucide-react:
         specifier: 1.84.0
         version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
@@ -1023,23 +1016,19 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz':
-    resolution: {integrity: sha512-bVWFb7oYcNbMdX1djMAOGTs8y/eFlysIjXBwGjRAbfv67RIPk/UP0legbb+8Dl069qBlIxp6pHMwFC5ceijYCw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz}
-    version: 1.0.0
+  '@imgalchemy/core@1.0.0':
+    resolution: {integrity: sha512-bVWFb7oYcNbMdX1djMAOGTs8y/eFlysIjXBwGjRAbfv67RIPk/UP0legbb+8Dl069qBlIxp6pHMwFC5ceijYCw==}
 
-  '@imgalchemy/formats@file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz':
-    resolution: {integrity: sha512-8SFQfoPjXZUG6V81JipQZOXXWsGKXNvIKzr87rqyGpZx5AP8ITH5KgB6ZbY53d6RyCOyjRJfedjk81Ji4kjzhA==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz}
-    version: 1.0.0
+  '@imgalchemy/formats@1.0.0':
+    resolution: {integrity: sha512-8SFQfoPjXZUG6V81JipQZOXXWsGKXNvIKzr87rqyGpZx5AP8ITH5KgB6ZbY53d6RyCOyjRJfedjk81Ji4kjzhA==}
 
-  '@imgalchemy/heic@file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz':
-    resolution: {integrity: sha512-FcHbNzu0lrpBzSN6cFJ3apB75CJWjUBgeFvnnwWtslsQO+ICMm3u+ChLN/VbeBkx6RlreVwy1fIDPcxhMrqPxg==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz}
-    version: 1.0.0
+  '@imgalchemy/heic@1.0.0':
+    resolution: {integrity: sha512-FcHbNzu0lrpBzSN6cFJ3apB75CJWjUBgeFvnnwWtslsQO+ICMm3u+ChLN/VbeBkx6RlreVwy1fIDPcxhMrqPxg==}
     peerDependencies:
       '@imgalchemy/core': ^1.0.0
 
-  '@imgalchemy/pdf@file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz':
-    resolution: {integrity: sha512-5wTjsazvvAnU9CRg9+dcMmZ8wi3Nj6xYKu68WGhRhMi4WYjWU0UQ3m8NLmFFeZ9A92K0vDh6Uu/lyk7DumbYQw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz}
-    version: 1.0.0
+  '@imgalchemy/pdf@1.0.0':
+    resolution: {integrity: sha512-5wTjsazvvAnU9CRg9+dcMmZ8wi3Nj6xYKu68WGhRhMi4WYjWU0UQ3m8NLmFFeZ9A92K0vDh6Uu/lyk7DumbYQw==}
     peerDependencies:
       '@imgalchemy/core': ^1.0.0
 
@@ -3235,9 +3224,8 @@ packages:
   image-ssim@0.2.0:
     resolution: {integrity: sha512-W7+sO6/yhxy83L0G7xR8YAc5Z5QFtYEXXRV6EaE8tuYBZJnA3gVgp3q7X7muhLZVodeb9UfvjSbwt9VJwjIYAg==}
 
-  imgalchemy@file:../imgalchemy/examples/.tarballs/imgalchemy.tgz:
-    resolution: {integrity: sha512-6VP+IkY6Wonta1Mv0WHe+0qPtMERXag4+umuvDd+kxnrfaLZCH+AYVdbnOd9TN2vVkXBWHOoY0KVoWprySX3nw==, tarball: file:../imgalchemy/examples/.tarballs/imgalchemy.tgz}
-    version: 1.0.0
+  imgalchemy@1.0.0:
+    resolution: {integrity: sha512-6VP+IkY6Wonta1Mv0WHe+0qPtMERXag4+umuvDd+kxnrfaLZCH+AYVdbnOd9TN2vVkXBWHOoY0KVoWprySX3nw==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -5606,9 +5594,9 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz':
+  '@imgalchemy/core@1.0.0':
     dependencies:
-      '@imgalchemy/formats': file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz
+      '@imgalchemy/formats': 1.0.0
       '@jsquash/avif': 2.1.1
       '@jsquash/jpeg': 1.6.0
       '@jsquash/jxl': 1.3.0
@@ -5618,16 +5606,16 @@ snapshots:
       comlink: 4.4.2
       wasm-feature-detect: 1.10.1
 
-  '@imgalchemy/formats@file:../imgalchemy/examples/.tarballs/imgalchemy-formats.tgz': {}
+  '@imgalchemy/formats@1.0.0': {}
 
-  '@imgalchemy/heic@file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz(@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz)':
+  '@imgalchemy/heic@1.0.0(@imgalchemy/core@1.0.0)':
     dependencies:
-      '@imgalchemy/core': file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz
+      '@imgalchemy/core': 1.0.0
       libheif-js: 1.23.7
 
-  '@imgalchemy/pdf@file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz(@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz)':
+  '@imgalchemy/pdf@1.0.0(@imgalchemy/core@1.0.0)':
     dependencies:
-      '@imgalchemy/core': file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz
+      '@imgalchemy/core': 1.0.0
       '@pdfbastion/core': 1.2.1
 
   '@inquirer/external-editor@1.0.3(@types/node@24.19.4)':
@@ -7796,11 +7784,11 @@ snapshots:
 
   image-ssim@0.2.0: {}
 
-  imgalchemy@file:../imgalchemy/examples/.tarballs/imgalchemy.tgz:
+  imgalchemy@1.0.0:
     dependencies:
-      '@imgalchemy/core': file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz
-      '@imgalchemy/heic': file:../imgalchemy/examples/.tarballs/imgalchemy-heic.tgz(@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz)
-      '@imgalchemy/pdf': file:../imgalchemy/examples/.tarballs/imgalchemy-pdf.tgz(@imgalchemy/core@file:../imgalchemy/examples/.tarballs/imgalchemy-core.tgz)
+      '@imgalchemy/core': 1.0.0
+      '@imgalchemy/heic': 1.0.0(@imgalchemy/core@1.0.0)
+      '@imgalchemy/pdf': 1.0.0(@imgalchemy/core@1.0.0)
 
   import-fresh@3.3.1:
     dependencies:
