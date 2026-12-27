@@ -101,7 +101,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'webp-to-png': {
-    title: 'Converter WebP em PNG — grátis e privado',
+    title: 'Converter WebP em PNG — grátis, sem upload',
     description:
       'Converta WebP em PNG mantendo a transparência, direto no navegador. Grátis, sem cadastro, nada é enviado, com download em ZIP.',
     answer:
@@ -194,7 +194,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'png-to-webp': {
-    title: 'Converter PNG em WebP — grátis e privado',
+    title: 'Converter PNG em WebP — grátis, sem upload',
     description:
       'Deixe imagens PNG mais leves para a web: converta em WebP no navegador, com transparência. Grátis, ilimitado e nada é enviado.',
     answer:

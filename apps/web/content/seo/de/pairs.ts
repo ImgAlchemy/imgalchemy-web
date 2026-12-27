@@ -133,7 +133,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: '2026-12-18',
   },
   'png-to-jpg': {
-    title: 'PNG in JPG umwandeln – kostenlos & privat',
+    title: 'PNG in JPG umwandeln – kostenlos, ohne Upload',
     description:
       'PNG-Bilder im Browser in JPG umwandeln und verkleinern. Kostenlos, unbegrenzt, ohne Upload. Qualität und Hintergrundfarbe frei wählbar.',
     answer:

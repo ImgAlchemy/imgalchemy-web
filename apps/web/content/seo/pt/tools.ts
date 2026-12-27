@@ -39,7 +39,7 @@ export const tools: SeoContent['tools'] = {
     updated: '2026-12-06',
   },
   resize: {
-    title: 'Redimensionar imagens online — Grátis',
+    title: 'Redimensionar imagem online — Grátis',
     description:
       'Redimensione fotos para Instagram, Full HD, 4K ou a largura e altura que quiser, no navegador. Cortar ou encaixar, ZIP. Grátis e sem upload.',
     h1: 'Redimensionar imagens',

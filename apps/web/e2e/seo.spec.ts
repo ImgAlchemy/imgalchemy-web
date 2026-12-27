@@ -42,7 +42,7 @@ test.describe('without JavaScript', () => {
 
   test('a pair page is complete as static HTML (spec §12.2)', async ({ page }) => {
     await page.goto('/heic-to-jpg');
-    await expect(page).toHaveTitle('HEIC to JPG Converter — Free & Private | ImgAlchemy');
+    await expect(page).toHaveTitle('HEIC to JPG Converter — Free, No Upload | ImgAlchemy');
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Convert HEIC to JPG');
     await expect(page.getByText(/^To convert HEIC to JPG, drop your iPhone photos/)).toBeVisible();
     for (const h2 of [

@@ -4,9 +4,9 @@ const UPDATED = '2026-11-30';
 
 export const formats: SeoContent['formats'] = {
   jpg: {
-    title: 'JPG / JPEG: ما هي ومتى تستخدمها',
+    title: 'ما هي صيغة JPG؟ الفرق بين JPG و JPEG',
     description:
-      'شرح صيغة JPG ‏(JPEG): كيف تضغط الصور الفوتوغرافية، ونقاط قوتها وحدودها، ومتى تفضّلها على PNG أو WebP أو AVIF.',
+      'ما هو ملف JPG، ولماذا JPG و JPEG صيغة واحدة، وكيف تضغط الصور الفوتوغرافية، ومتى تفضّلها على PNG أو WebP أو AVIF.',
     answer:
       'JPG، أو JPEG، هي صيغة الصور الأوسع دعمًا، صُممت عام 1992 للصور الفوتوغرافية. تستخدم ضغطًا مع فقدان لتبقى الملفات صغيرة وتُفتح على كل جهاز.',
     body: [
@@ -139,8 +139,9 @@ export const formats: SeoContent['formats'] = {
     updated: UPDATED,
   },
   ico: {
-    title: 'ICO: شرح ملفات الأيقونات وأيقونات المواقع',
-    description: 'ما هو ملف ICO، ولماذا يضم عدة أحجام، وكيف تنشئ ملف favicon.ico من صورة PNG.',
+    title: 'ما هو ملف ICO؟ شرح favicon.ico',
+    description:
+      'ما هو ملف ICO، ولماذا يضم ملف favicon.ico عدة أحجام، وكيف تنشئ أيقونة موقع مجانًا من صورة PNG أو JPG.',
     answer:
       'ICO هي صيغة الأيقونات في Windows. يضم ملف ‎.ico واحد عدة أحجام للأيقونة نفسها، ولهذا يُستخدم لأيقونات المواقع.',
     body: [

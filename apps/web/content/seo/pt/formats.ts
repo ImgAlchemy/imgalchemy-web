@@ -4,9 +4,9 @@ const UPDATED = '2026-11-30';
 
 export const formats: SeoContent['formats'] = {
   jpg: {
-    title: 'JPG / JPEG: o que é e quando usar',
+    title: 'JPG ou JPEG: são a mesma coisa?',
     description:
-      'O JPG (JPEG) explicado: como ele comprime fotos, pontos fortes e limites, e quando escolhê-lo em vez de PNG, WebP ou AVIF.',
+      'O que é um arquivo JPG, por que JPG e JPEG são o mesmo formato, como ele comprime fotos e quando escolhê-lo em vez de PNG, WebP ou AVIF.',
     answer:
       'O JPG, ou JPEG, é o formato de imagem mais compatível que existe, criado em 1992 para fotografias. Ele usa compressão com perdas para manter os arquivos leves e abre em qualquer aparelho.',
     body: [
@@ -139,9 +139,9 @@ export const formats: SeoContent['formats'] = {
     updated: UPDATED,
   },
   ico: {
-    title: 'ICO: arquivos de ícone e favicons',
+    title: 'O que é um arquivo ICO? O favicon.ico',
     description:
-      'O que é um arquivo ICO, por que ele guarda vários tamanhos e como criar um favicon.ico a partir de um PNG.',
+      'O que é um arquivo ICO, por que um favicon.ico guarda vários tamanhos e como criar um favicon grátis a partir de um PNG ou JPG.',
     answer:
       'O ICO é o formato de ícones do Windows. Um arquivo .ico guarda vários tamanhos do mesmo ícone, por isso é usado nos favicons dos sites.',
     body: [
