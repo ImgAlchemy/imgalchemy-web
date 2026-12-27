@@ -6,9 +6,9 @@ import {
   defaultOptions,
   getFormat,
 } from '@imgalchemy/formats';
+import type { MetadataChoice } from 'imgalchemy';
 
-import { METADATA_OUTPUTS } from './engine/capabilities.ts';
-import type { MetadataChoice } from './engine/local/metadata/types.ts';
+import { METADATA_OUTPUTS } from './engine.ts';
 
 /**
  * Output settings (spec §8.3) as the settings panel edits them: one set of values per output

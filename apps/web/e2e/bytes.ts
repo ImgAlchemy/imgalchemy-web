@@ -1,12 +1,8 @@
-/** Small byte helpers shared by the metadata readers and writers. */
+/** Small byte helpers to write test files. */
 
 export type Bytes = Uint8Array<ArrayBuffer>;
 
-export const viewOf = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
-
-/** Latin-1 text of a range: signatures, chunk names and box types. */
-export const ascii = (b: Uint8Array, start: number, length: number) =>
-  String.fromCharCode(...b.subarray(start, start + length));
+const viewOf = (b: Uint8Array) => new DataView(b.buffer, b.byteOffset, b.byteLength);
 
 export const fromAscii = (text: string): Bytes =>
   Uint8Array.from(text, (c) => c.charCodeAt(0) & 0xff);

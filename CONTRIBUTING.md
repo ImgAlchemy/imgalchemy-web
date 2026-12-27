@@ -5,8 +5,8 @@ welcome. By taking part you agree to follow the [code of conduct](./CODE_OF_COND
 
 ## Report a bug or ask for a feature
 
-- Search the [existing issues](https://github.com/ibrahim-ih/imgalchemy/issues) first.
-- Open a new one with the [issue templates](https://github.com/ibrahim-ih/imgalchemy/issues/new/choose).
+- Search the [existing issues](https://github.com/ImgAlchemy/imgalchemy-web/issues) first.
+- Open a new one with the [issue templates](https://github.com/ImgAlchemy/imgalchemy-web/issues/new/choose).
   For a bug, give the browser, the input and output formats and the steps to reproduce it.
 - Never attach private images. If a file is needed, share one without personal content.
 - Security problems are reported privately, never in a public issue: see [SECURITY.md](./SECURITY.md).
@@ -16,7 +16,7 @@ welcome. By taking part you agree to follow the [code of conduct](./CODE_OF_COND
 Requirements: Node.js 24 (`.nvmrc`) and pnpm through Corepack.
 
 ```bash
-git clone https://github.com/ibrahim-ih/imgalchemy.git && cd imgalchemy
+git clone https://github.com/ImgAlchemy/imgalchemy-web.git && cd imgalchemy-web
 nvm use && corepack enable && pnpm install
 cp .env.example .env
 pnpm dev
@@ -50,8 +50,8 @@ The web app runs on http://localhost:3000 and the API on http://localhost:4000.
   naturally rather than word for word. `pnpm i18n:check` fails on a missing or unused key.
 - **Right to left**: use logical Tailwind utilities (`ms-*`, `pe-*`, `start-*`), never physical
   ones (`ml-*`, `pr-*`, `left-*`); ESLint enforces it. Check `/ar` after a UI change.
-- **Formats**: `packages/formats/src/registry.ts` is the single source of truth for what can be
-  read and written, and where.
+- **Formats**: `@imgalchemy/formats`, in the [library](https://github.com/ImgAlchemy/imgalchemy), is the
+  single source of truth for what can be read and written, and where.
 - **Privacy**: conversions must stay on the device unless the user consents to the server path.
   A new origin the browser talks to must be added to the content security policy
   (`apps/web/lib/security.ts`).

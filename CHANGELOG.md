@@ -6,6 +6,19 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-27
+
+### Converter
+
+- Images are now converted by [imgalchemy](https://github.com/ImgAlchemy/imgalchemy) 1.0.0, the
+  open-source library made from this site's engine. Nothing changes in how the site is used, and
+  files still never leave the device.
+- iPhone photos in HEIC have the same colors in every browser. In Safari, recent iPhones' photos
+  are no longer too bright.
+- HEIC photos that store their rotation only in EXIF, such as an iPhone 7's, are turned the right
+  way up.
+- CMYK JPEG files (made for print) get the colors of their profile, the same in every browser.
+
 ## [1.3.1] - 2026-12-19
 
 ### Fixes
@@ -155,6 +168,10 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
-[1.2.0]: https://github.com/ibrahim-ih/imgalchemy/compare/v1.1.0...v1.2.0
-[1.1.0]: https://github.com/ibrahim-ih/imgalchemy/compare/v1.0.0...v1.1.0
-[1.0.0]: https://github.com/ibrahim-ih/imgalchemy/releases/tag/v1.0.0
+[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.0...develop
+[1.4.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.1...v1.4.0
+[1.3.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.0...v1.3.1
+[1.3.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.2.0...v1.3.0
+[1.2.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.1.0...v1.2.0
+[1.1.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.0.0...v1.1.0
+[1.0.0]: https://github.com/ImgAlchemy/imgalchemy-web/releases/tag/v1.0.0

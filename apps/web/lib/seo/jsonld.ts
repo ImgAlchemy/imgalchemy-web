@@ -2,6 +2,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/i18n/config.ts';
 
 import { localizedPath } from '../alternates.ts';
 import { publicEnv } from '../env.ts';
+import { LEGAL } from '../legal.ts';
 
 /**
  * Schema.org structured data (spec §12.2, §13.3), built from the same content as the page so
@@ -10,7 +11,7 @@ import { publicEnv } from '../env.ts';
 export type JsonLdObject = Record<string, unknown>;
 
 export const SITE_NAME = 'ImgAlchemy';
-export const GITHUB_URL = 'https://github.com/ibrahim-ih/imgalchemy';
+export const GITHUB_URL = LEGAL.repository;
 
 /** Absolute URL of a page in a language. */
 export const absoluteUrl = (locale: Locale, path: string) =>

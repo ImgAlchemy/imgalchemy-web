@@ -1,6 +1,6 @@
 import { type FormatId, formatFromSlug, getFormat, listFormats, route } from '@imgalchemy/formats';
 
-import { LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine/capabilities.ts';
+import { LOCAL_DECODABLE, LOCAL_ENCODABLE } from '../engine.ts';
 import { CLOUD_ENABLED } from '../flags.ts';
 
 /**

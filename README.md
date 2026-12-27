@@ -8,8 +8,8 @@ _Turn any image into any format. Private, instant, free._
 
 **[imgalchemy.com](https://imgalchemy.com)**
 
-[![CI](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ibrahim-ih/imgalchemy/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/ibrahim-ih/imgalchemy)](https://github.com/ibrahim-ih/imgalchemy/releases)
+[![CI](https://github.com/ImgAlchemy/imgalchemy-web/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/ImgAlchemy/imgalchemy-web/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/ImgAlchemy/imgalchemy-web)](https://github.com/ImgAlchemy/imgalchemy-web/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 
 <picture>
@@ -82,7 +82,7 @@ Images are processed in the browser only. Audience measurement uses Cloudflare W
 
 ## Contact and support
 
-- Found a bug or want a format? [Open an issue](https://github.com/ibrahim-ih/imgalchemy/issues/new/choose).
+- Found a bug or want a format? [Open an issue](https://github.com/ImgAlchemy/imgalchemy-web/issues/new/choose).
 - Security problem? Report it privately, as described in [SECURITY.md](./SECURITY.md).
 - Anything else: [contact@imgalchemy.com](mailto:contact@imgalchemy.com) or the
   [contact page](https://imgalchemy.com/contact).
@@ -94,16 +94,22 @@ What changed in each version: [CHANGELOG.md](./CHANGELOG.md).
 ### Stack
 
 - **Web**: Next.js 16 (App Router, Turbopack, static export), React 19, Tailwind CSS 4, next-intl,
-  jSquash and other WebAssembly codecs
+  the [imgalchemy](https://github.com/ImgAlchemy/imgalchemy) library for the conversions on the device
 - **API**: Node.js 24 LTS, Fastify 5, zod 4, sharp
-- **Shared**: `packages/formats` (format registry), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
+- **Shared**: `@imgalchemy/formats` (format registry, from the library), `packages/types` (API types), `packages/config` (TS, ESLint, Prettier)
 - **Tooling**: TypeScript 6 (strict), pnpm 12 workspaces, ESLint 9, Prettier, Vitest, Playwright, Husky + commitlint
 - **Hosting**: Cloudflare Pages
+
+### The library
+
+Images are converted on the device by [`imgalchemy`](https://github.com/ImgAlchemy/imgalchemy),
+installed from npm like any other dependency. `apps/web/lib/convert.ts` is the only file that calls
+it.
 
 ### Quick start
 
 ```bash
-git clone https://github.com/ibrahim-ih/imgalchemy.git && cd imgalchemy
+git clone https://github.com/ImgAlchemy/imgalchemy-web.git && cd imgalchemy-web
 nvm use && corepack enable && pnpm install
 cp .env.example .env
 pnpm dev            # web → http://localhost:3000 · api → http://localhost:4000/v1/health

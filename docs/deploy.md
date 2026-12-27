@@ -24,7 +24,7 @@ the same rules and runs the Function). The e2e tests and Lighthouse use the same
 ## 1. Connect the repository
 
 In the Cloudflare dashboard: **Workers & Pages → Create → Pages → Connect to Git**, choose
-`ibrahim-ih/imgalchemy`.
+`ImgAlchemy/imgalchemy-web`.
 
 | Setting                | Value                                                                                                  |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
