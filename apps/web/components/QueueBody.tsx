@@ -1,6 +1,7 @@
 'use client';
 
 import { useWindowVirtualizer } from '@tanstack/react-virtual';
+import { mergePdfs } from 'imgalchemy/tools';
 import { Download, FileText, LoaderCircle } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import { useLocale, useTranslations } from 'next-intl';
@@ -245,10 +246,7 @@ function DownloadOnePdf({ items, names }: ListProps) {
       const files = await Promise.all(
         entries.map(async (e) => new Uint8Array(await e.blob.arrayBuffer())),
       );
-      const [{ mergePdfs }, { saveBlob }] = await Promise.all([
-        import('@/lib/engine/local/pdf.ts'),
-        import('@/lib/zip.ts'),
-      ]);
+      const { saveBlob } = await import('@/lib/zip.ts');
       const merged = mergePdfs(files);
       if (!merged) throw new Error('not our PDF');
       saveBlob(

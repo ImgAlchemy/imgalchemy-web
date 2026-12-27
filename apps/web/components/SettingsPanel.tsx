@@ -5,7 +5,7 @@ import { RotateCcw, ShieldCheck, TriangleAlert, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useId, useRef, useState } from 'react';
 
-import { METADATA_OUTPUTS } from '@/lib/engine/capabilities.ts';
+import { METADATA_OUTPUTS } from '@/lib/engine.ts';
 import { DEFAULT_RENAME_PATTERN, MAX_PATTERN_LENGTH, renderName } from '@/lib/naming.ts';
 import {
   METADATA_CHOICES,

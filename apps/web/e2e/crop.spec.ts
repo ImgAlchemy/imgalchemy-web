@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
-import { readGif } from '../lib/engine/local/animation/gif.ts';
+import { readFrames } from './frames.ts';
 test('edits a crop with the keyboard and rotates before export', async ({ page }) => {
   await page.goto('/crop');
   await page.locator('input[type=file]').setInputFiles('e2e/fixtures/photo-gps.jpg');
@@ -17,22 +17,16 @@ test('edits a crop with the keyboard and rotates before export', async ({ page }
 
 test('keeps an animated GIF moving, turned and cropped', async ({ page }) => {
   const file = new URL('./fixtures/animated.gif', import.meta.url);
-  const frames = async (bytes: Uint8Array) => {
-    const animation = readGif(new Uint8Array(bytes));
-    if (!animation) throw new Error('not a GIF');
-    const pictures = [];
-    for await (const frame of animation.frames()) pictures.push(frame);
-    return { pictures, delays: animation.delays };
-  };
-  const before = await frames(await readFile(file));
   await page.goto('/crop');
+  const before = await readFrames(page, await readFile(file));
   await page.locator('input[type=file]').setInputFiles(fileURLToPath(file));
   await page.getByRole('button', { name: 'Rotate right' }).click();
   await page.getByRole('combobox', { name: 'Ratio' }).selectOption('1:1');
   await page.getByRole('button', { name: 'Export' }).click();
   const link = page.locator('a[download]');
   await expect(link).toHaveAttribute('download', 'animated.gif');
-  const after = await frames(
+  const after = await readFrames(
+    page,
     Uint8Array.from(
       await link.evaluate(async (a) => [
         ...new Uint8Array(await (await fetch((a as HTMLAnchorElement).href)).arrayBuffer()),
