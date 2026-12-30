@@ -4,9 +4,9 @@ const UPDATED = '2026-11-30';
 
 export const formats: SeoContent['formats'] = {
   jpg: {
-    title: 'JPG / JPEG: was es ist und wann es passt',
+    title: 'JPG oder JPEG: Was ist der Unterschied?',
     description:
-      'JPG (JPEG) erklärt: wie es Fotos komprimiert, Stärken und Grenzen und wann es die bessere Wahl gegenüber PNG, WebP oder AVIF ist.',
+      'Was eine JPG-Datei ist, warum JPG und JPEG dasselbe Format sind, wie es Fotos komprimiert und wann es besser passt als PNG, WebP oder AVIF.',
     answer:
       'JPG oder JPEG ist das am breitesten unterstützte Bildformat, 1992 für Fotos entwickelt. Durch verlustbehaftete Kompression bleiben die Dateien klein und lassen sich auf jedem Gerät öffnen.',
     body: [
@@ -139,9 +139,9 @@ export const formats: SeoContent['formats'] = {
     updated: UPDATED,
   },
   ico: {
-    title: 'ICO: Icon- und Favicon-Dateien erklärt',
+    title: 'ICO-Datei: favicon.ico einfach erklärt',
     description:
-      'Was eine ICO-Datei ist, warum sie mehrere Größen enthält und wie du aus einem PNG eine favicon.ico erstellst.',
+      'Was eine ICO-Datei ist, warum eine favicon.ico mehrere Größen enthält und wie du kostenlos ein Favicon aus einem PNG oder JPG erstellst.',
     answer:
       'ICO ist das Icon-Format von Windows. Eine .ico-Datei enthält mehrere Größen desselben Icons, deshalb wird sie für Favicons von Websites verwendet.',
     body: [

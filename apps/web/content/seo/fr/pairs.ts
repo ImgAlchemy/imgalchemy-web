@@ -1142,9 +1142,9 @@ export const pairs: SeoContent['pairs'] = {
     updated: '2026-12-05',
   },
   'jpg-to-pdf': {
-    title: 'Convertir JPG en PDF — Gratuit, sans envoi',
+    title: 'Convertir JPG en PDF gratuitement en ligne',
     description:
-      'Transformez vos photos JPG en PDF dans le navigateur, un fichier par photo ou un seul document. A4, Lettre US ou taille de l’image. Gratuit.',
+      'Transformez vos photos JPG en PDF en ligne, sans inscription ni envoi : un fichier par photo ou un seul document, en A4, Lettre US ou taille de l’image.',
     answer:
       'Pour convertir un JPG en PDF, déposez vos photos sur ImgAlchemy avec PDF sélectionné et téléchargez chaque PDF, ou l’ensemble en un seul document. C’est gratuit et vos fichiers ne quittent jamais votre appareil.',
     explainer: [
