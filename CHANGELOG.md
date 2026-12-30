@@ -6,6 +6,13 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Converter
+
+- Scans in TIFF that are stored turned come out the right way up, and those that keep each color
+  in a separate plane have the right colors (imgalchemy 1.0.1).
+- A TIFF file cut short, by an interrupted download for example, is reported as damaged. It could
+  give a black image without a warning.
+
 ## [1.4.0] - 2026-12-27
 
 ### Converter
