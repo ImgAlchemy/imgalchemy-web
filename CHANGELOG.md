@@ -6,12 +6,19 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-30
+
 ### Converter
 
 - Scans in TIFF that are stored turned come out the right way up, and those that keep each color
   in a separate plane have the right colors (imgalchemy 1.0.1).
 - A TIFF file cut short, by an interrupted download for example, is reported as damaged. It could
   give a black image without a warning.
+
+### Search
+
+- New titles and descriptions for the JPG and ICO guides, the resize tool, JPG to PDF and eight
+  conversion pages, with the words people search for.
 
 ## [1.4.0] - 2026-12-27
 
@@ -175,7 +182,8 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
-[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.0...develop
+[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.1...develop
+[1.4.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.2.0...v1.3.0
