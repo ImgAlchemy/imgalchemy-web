@@ -46,6 +46,14 @@ test('converts LZW and multi-page TIFFs, and says only the first page was kept',
   ).toHaveCount(1);
 });
 
+test('says that a TIFF cut short is damaged', async ({ page }) => {
+  const file = await fixture('sunset.tif', 'image/tiff');
+  const buffer = file.buffer.subarray(0, file.buffer.length / 2);
+  await page.getByTestId('file-input').setInputFiles({ ...file, buffer });
+  await expect(page.getByText("This file seems damaged and couldn't be read.")).toBeVisible();
+  await expect(page.locator('a[download]')).toHaveCount(0);
+});
+
 test('writes a PDF on the device', async ({ page }) => {
   await page.evaluate(() => localStorage.setItem('imgalchemy:target', 'pdf'));
   await page.reload();
