@@ -117,7 +117,7 @@ export const FileCard = memo(function FileCard({
           <FormatChip format={item.format} />
           {/* Proportional font: localized units (Arabic, French "Mo") don't suit a monospace font. */}
           <span className="tabular-nums">
-            <bdi>{formatBytes(item.file.size, locale)}</bdi>
+            <bdi>{formatBytes(item.size, locale)}</bdi>
           </span>
           {item.width !== null && item.height !== null && (
             // Width × height reads left to right in every language.
@@ -138,11 +138,7 @@ export const FileCard = memo(function FileCard({
             {t('card.large')}
           </p>
         )}
-        <ConversionStatus
-          conversion={item.conversion}
-          format={item.format}
-          before={item.file.size}
-        />
+        <ConversionStatus conversion={item.conversion} format={item.format} before={item.size} />
         {choosesAreas && (
           <p className="mt-0.5 text-xs text-zinc-600 dark:text-zinc-400">
             {areaCount > 0 ? t('areas.count', { count: areaCount }) : t('areas.none')}
@@ -397,12 +393,6 @@ function ConversionStatus({
             <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
               <Film className="size-3.5 shrink-0" aria-hidden="true" />
               {t('status.animated', { frames: conversion.animatedFrames })}
-            </p>
-          )}
-          {conversion.pages && (
-            <p className="mt-0.5 flex items-center gap-1 text-xs text-sky-800 dark:text-sky-300">
-              <Info className="size-3.5 shrink-0" aria-hidden="true" />
-              {t('status.firstPage', { pages: conversion.pages })}
             </p>
           )}
         </>

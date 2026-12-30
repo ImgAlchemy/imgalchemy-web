@@ -194,7 +194,6 @@
     "smaller": "{percent} plus léger",
     "larger": "{percent} plus lourd",
     "largerTip": "Plus lourd que l'original : essayez un autre format ou une qualité plus basse.",
-    "firstPage": "Seule la première page a été convertie (le fichier en compte {pages}).",
     "firstFrame": "Image animée : seule la première image a été conservée.",
     "deletedFromServer": "Supprimé de notre serveur.",
     "problem": {

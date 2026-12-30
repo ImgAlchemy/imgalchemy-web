@@ -31,19 +31,28 @@ test('converts a TIFF on the device', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Download sunset.webp' })).toBeVisible();
 });
 
-test('converts LZW and multi-page TIFFs, and says only the first page was kept', async ({
-  page,
-}) => {
+test('converts LZW TIFFs, and every page of a multi-page one', async ({ page }) => {
   await page
     .getByTestId('file-input')
     .setInputFiles([
       await fixture('sunset-lzw.tif', 'image/tiff'),
       await fixture('two-pages.tif', 'image/tiff'),
     ]);
-  await expect(page.getByText('Converted to WebP')).toHaveCount(2);
-  await expect(
-    page.getByText('Only the first page was converted (the file has 2 pages).'),
-  ).toHaveCount(1);
+  await expect(page.getByText('Converted to WebP')).toHaveCount(3);
+  for (const name of ['sunset-lzw.webp', 'two-pages-p01.webp', 'two-pages-p02.webp']) {
+    await expect(page.getByRole('link', { name: `Download ${name}` })).toBeVisible();
+  }
+  // Two different pictures, not twice the first page.
+  const [first, second] = await page.getByRole('link', { name: /two-pages/ }).evaluateAll((links) =>
+    Promise.all(
+      links.map(async (a) => {
+        const file = await (await fetch((a as HTMLAnchorElement).href)).arrayBuffer();
+        const hash = await crypto.subtle.digest('SHA-256', file);
+        return [...new Uint8Array(hash)].join();
+      }),
+    ),
+  );
+  expect(first).not.toBe(second);
 });
 
 test('says that a TIFF cut short is damaged', async ({ page }) => {
