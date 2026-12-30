@@ -573,13 +573,13 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-jpg': {
     title: 'TIFF to JPG Converter — Free & Private',
     description:
-      'Convert large TIFF scans and photos to light JPG files in your browser. Free, no upload, multi-page notice, ZIP for batches.',
+      'Convert large TIFF scans and photos to light JPG files in your browser. Free, no upload, every page of a scan, ZIP for batches.',
     answer:
       'To convert TIFF to JPG, drop the TIFF files on ImgAlchemy and download the JPGs. It is free and the conversion runs on your device.',
     explainer: [
       'TIFF has been around since 1986 and remains the format of scanners, professional photography and print. It can store images without loss and in high bit depths, which makes the files large: a single scanned page or photo can weigh tens of megabytes.',
       'For sharing, email or the web, those files are impractical, and many browsers and phones cannot even display TIFF. Converting to JPG reduces the size dramatically while keeping a quality that is more than enough on screen and for ordinary prints.',
-      'ImgAlchemy reads uncompressed, LZW and Deflate TIFF files with its own decoder, so it works in every browser. A TIFF can contain several pages, such as a multi-page scan; for now the first page is converted and the file card tells you how many pages the file had. Keep your TIFF originals for archiving and professional printing.',
+      'ImgAlchemy reads uncompressed, LZW and Deflate TIFF files with its own decoder, so it works in every browser. A TIFF can contain several pages, such as a multi-page scan: each page becomes a JPG of its own, with its number in the file name. Keep your TIFF originals for archiving and professional printing.',
       'A typical case is a batch of scanned documents or film negatives: converted to JPG, a whole album becomes small enough to share by email or upload to a photo service.',
     ],
     faq: [
@@ -589,7 +589,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Can I convert a multi-page TIFF to JPG?',
-        a: 'The first page is converted for now, and the card shows how many pages the file contains.',
+        a: 'Yes. Each page becomes a separate JPG, with its number in the file name. Download them one by one or together in a ZIP.',
       },
       {
         q: 'Is JPG good enough instead of TIFF?',
@@ -1047,14 +1047,14 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-png': {
     title: 'TIFF to PNG Converter — Free & Private',
     description:
-      'Convert TIFF scans and graphics to lossless PNG in your browser. Free, no sign-up, no upload, multi-page notice, ZIP for batches.',
+      'Convert TIFF scans and graphics to lossless PNG in your browser. Free, no sign-up, no upload, every page of a scan, ZIP for batches.',
     answer:
       'To convert TIFF to PNG, drop the TIFF files on ImgAlchemy and download the PNGs. It is lossless, free and runs on your device.',
     explainer: [
       'TIFF is the format of scanners, faxes, print shops and professional imaging. It is reliable and lossless, but browsers cannot display it, most websites refuse it, and many phone apps cannot open it.',
       'PNG keeps the lossless quality of TIFF while being readable everywhere. That makes it the right choice for scanned documents with text, diagrams, maps, screenshots and anything with sharp edges, where the artifacts of JPG would be visible. Transparency stored in a TIFF is kept too.',
       'PNG files are usually smaller than uncompressed TIFF files, but larger than JPG. For photos you only want to share, TIFF to JPG gives lighter files; for documents and graphics you may edit again, PNG is the better target.',
-      'ImgAlchemy converts the first page of a TIFF file. When a TIFF contains several pages, such as a multi-page scan or a fax, the file card tells you so.',
+      'ImgAlchemy converts every page of a TIFF file. When a TIFF contains several pages, such as a multi-page scan or a fax, each one becomes a PNG of its own, with its number in the file name.',
       'A common case is an office that scanned its paper archives to TIFF years ago: converted to PNG, the pages can be opened on any computer or phone, attached to an email or shown on an intranet, with the text still perfectly readable.',
     ],
     faq: [
@@ -1068,7 +1068,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'What about TIFF files with several pages?',
-        a: 'The first page is converted, and the file card warns you when the TIFF has more pages.',
+        a: 'Each page becomes a separate PNG, with its number in the file name. You can remove the pages you don’t need from the list.',
       },
       {
         q: 'Why is my PNG smaller than the TIFF?',

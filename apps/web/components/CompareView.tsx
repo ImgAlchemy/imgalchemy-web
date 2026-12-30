@@ -81,7 +81,7 @@ export function CompareView({ item, onClose }: { item: QueueItem; onClose: () =>
 
 function Comparison({ item, result }: { item: QueueItem; result: Result }) {
   const t = useTranslations();
-  const before = useImageUrl(item.file, item.format, item.previewUrl !== null);
+  const before = useImageUrl(item.file, item.format, item.previewUrl !== null, item.page);
   const after = useImageUrl(result.blob, result.format, true);
   const [sizes, setSizes] = useState({ before: NO_SIZE, after: NO_SIZE });
   const { status } = item.conversion;
@@ -99,7 +99,7 @@ function Comparison({ item, result }: { item: QueueItem; result: Result }) {
         <Facts
           title={t('compare.original')}
           format={item.format}
-          bytes={item.file.size}
+          bytes={item.size}
           size={sizes.before}
         />
         <Facts
@@ -107,7 +107,7 @@ function Comparison({ item, result }: { item: QueueItem; result: Result }) {
           format={result.format}
           bytes={result.blob.size}
           size={sizes.after}
-          change={sizeChange(item.file.size, result.blob.size)}
+          change={sizeChange(item.size, result.blob.size)}
         />
         <Quality item={item} format={result.format} />
         <p
@@ -201,7 +201,13 @@ export interface ImageUrl {
  * An object URL the browser can show, revoked when it is replaced or the view closes. Formats it
  * can't show (HEIC, TIFF…) are decoded by the engine first.
  */
-export function useImageUrl(blob: Blob, format: FormatId, displayable: boolean): ImageUrl {
+export function useImageUrl(
+  blob: Blob,
+  format: FormatId,
+  displayable: boolean,
+  /** From 1, when the file has several. */
+  page?: number,
+): ImageUrl {
   const [shown, setShown] = useState<{ url: string | null; failed: boolean }>({
     url: null,
     failed: false,
@@ -216,7 +222,14 @@ export function useImageUrl(blob: Blob, format: FormatId, displayable: boolean):
       let source = blob;
       if (decode) {
         const { convertLocally } = await import('@/lib/convert.ts');
-        const decoded = await convertLocally(blob, format, 'png', {}, {}, controller.signal);
+        const decoded = await convertLocally(
+          blob,
+          format,
+          'png',
+          {},
+          page ? { page } : {},
+          controller.signal,
+        );
         source = decoded.blob;
       }
       if (controller.signal.aborted) return;
@@ -230,7 +243,7 @@ export function useImageUrl(blob: Blob, format: FormatId, displayable: boolean):
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, [blob, format, decode]);
+  }, [blob, format, decode, page]);
 
   return {
     ...shown,

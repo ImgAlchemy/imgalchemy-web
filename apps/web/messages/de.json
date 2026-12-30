@@ -194,7 +194,6 @@
     "smaller": "{percent} kleiner",
     "larger": "{percent} größer",
     "largerTip": "Größer als das Original: Versuche ein anderes Format oder eine niedrigere Qualität.",
-    "firstPage": "Nur die erste Seite wurde umgewandelt (die Datei hat {pages} Seiten).",
     "firstFrame": "Animiertes Bild: Nur das erste Bild wurde übernommen.",
     "deletedFromServer": "Von unserem Server gelöscht.",
     "problem": {

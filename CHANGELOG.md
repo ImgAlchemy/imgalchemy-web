@@ -6,6 +6,13 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Converter
+
+- Every page of a TIFF file is converted, not only the first one. Each page has its own line in the
+  list and its number in the file name, and the pages can be joined into one PDF.
+- TIFF files made for print, in CMYK, are read in every browser, with the colors of their profile
+  (imgalchemy 1.0.2).
+
 ## [1.4.1] - 2026-12-30
 
 ### Converter

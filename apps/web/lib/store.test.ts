@@ -1,3 +1,5 @@
+import { readFile } from 'node:fs/promises';
+
 import type { ConvertOptions, FormatId } from '@imgalchemy/formats';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -28,7 +30,7 @@ interface Call {
   options: ConvertOptions;
   signal: AbortSignal;
   edit?: Edit;
-  finish: (pages?: number) => void;
+  finish: () => void;
 }
 const calls: Call[] = [];
 
@@ -75,8 +77,7 @@ vi.mock('./convert.ts', () => ({
         options,
         signal,
         edit,
-        finish: (pages?: number) =>
-          resolve({ blob: new Blob(['abcd']), width: 1, height: 1, info: { pages } }),
+        finish: () => resolve({ blob: new Blob(['abcd']), width: 1, height: 1, info: {} }),
       });
     }),
 }));
@@ -320,14 +321,43 @@ describe('conversion runner', () => {
     expect(cloud.upload).not.toHaveBeenCalled();
   });
 
-  it('converts TIFF on the device and keeps the page count', async () => {
+  it('converts TIFF on the device', async () => {
     await useQueue.getState().addFiles([new File([TIFF], 'scan.tif')]);
+    expect(useQueue.getState().items[0]).toMatchObject({ file: { name: 'scan.tif' }, size: 8 });
     useQueue.getState().convertNew();
     await settle();
     expect(calls).toHaveLength(1);
-    calls[0]?.finish(3);
+    calls[0]?.finish();
     await idle();
-    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ status: 'done', pages: 3 });
+    expect(useQueue.getState().items[0]?.conversion).toMatchObject({ status: 'done' });
+  });
+
+  it('converts each page of a TIFF as a file of its own, never in the cloud', async () => {
+    const bytes = await readFile(new URL('../e2e/fixtures/two-pages.tif', import.meta.url));
+    const file = new File([new Uint8Array(bytes)], 'my.scan.tif', { type: 'image/tiff' });
+    await useQueue.getState().addFiles([file]);
+    const { items } = useQueue.getState();
+    expect(items.map((i) => [i.file.name, i.page])).toEqual([
+      ['my.scan-p01.tif', 1],
+      ['my.scan-p02.tif', 2],
+    ]);
+    // Each counts for its own part, so that the total is not twice the file.
+    expect(items.reduce((sum, i) => sum + i.size, 0)).toBeLessThanOrEqual(file.size);
+    useQueue.getState().convertNew();
+    await vi.waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls.map((call) => call.edit)).toEqual([{ page: 1 }, { page: 2 }]);
+    for (const call of calls) call.finish();
+    await idle();
+    expect([...downloadNames(useQueue.getState().items, '{name}.{ext}').values()]).toEqual([
+      'my.scan-p01.webp',
+      'my.scan-p02.webp',
+    ]);
+    // JPEG XL needs the server, which would only send back the first page.
+    useQueue.getState().setTarget('jxl');
+    useQueue.getState().convertNew();
+    await idle();
+    expect(statuses()).toEqual(['error', 'error']);
+    expect(cloud.upload).not.toHaveBeenCalled();
   });
 
   it('converts HEIC on the device, in every browser', async () => {

@@ -112,7 +112,7 @@ function BatchDownloads({ items, names }: ListProps) {
   let after = 0;
   for (const item of items) {
     if (item.conversion.status !== 'done' || !names.has(item.id)) continue;
-    before += item.file.size;
+    before += item.size;
     after += item.conversion.size;
   }
   const change = sizeChange(before, after);

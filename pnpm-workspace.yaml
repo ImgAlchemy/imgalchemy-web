@@ -16,9 +16,9 @@ minimumReleaseAgeExclude:
   - lucide-react@1.84.0
   - '@tanstack/react-virtual@3.14.29'
   - '@tanstack/virtual-core@3.19.14'
-  - '@pdfbastion/core@1.2.1'
-  - imgalchemy@1.0.1
-  - '@imgalchemy/core@1.0.1'
-  - '@imgalchemy/formats@1.0.1'
-  - '@imgalchemy/heic@1.0.1'
-  - '@imgalchemy/pdf@1.0.1'
+  - '@pdfbastion/core@1.3.0'
+  - imgalchemy@1.0.2
+  - '@imgalchemy/core@1.0.2'
+  - '@imgalchemy/formats@1.0.2'
+  - '@imgalchemy/heic@1.0.2'
+  - '@imgalchemy/pdf@1.0.2'

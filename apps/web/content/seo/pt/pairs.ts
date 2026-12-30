@@ -573,13 +573,13 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-jpg': {
     title: 'Converter TIFF em JPG — grátis e privado',
     description:
-      'Converta digitalizações e fotos TIFF pesadas em JPGs leves no navegador. Grátis, sem upload, aviso de várias páginas e ZIP para lotes.',
+      'Converta digitalizações e fotos TIFF pesadas em JPGs leves no navegador. Grátis, sem upload, todas as páginas e ZIP para lotes.',
     answer:
       'Para converter TIFF em JPG, solte os arquivos TIFF no ImgAlchemy e baixe os JPGs. É grátis e a conversão roda no seu dispositivo.',
     explainer: [
       'O TIFF existe desde 1986 e continua sendo o formato de scanners, da fotografia profissional e das gráficas. Ele guarda imagens sem perdas e com grande profundidade de cor, o que deixa os arquivos pesados: uma única página digitalizada ou uma foto pode ter dezenas de megabytes.',
       'Para compartilhar, mandar por e-mail ou publicar na web, esses arquivos são pouco práticos, e muitos navegadores e celulares nem conseguem exibir TIFF. Converter em JPG reduz drasticamente o tamanho e mantém uma qualidade mais que suficiente para a tela e para impressões comuns.',
-      'O ImgAlchemy lê TIFFs sem compressão, LZW e Deflate com o próprio decodificador, então funciona em qualquer navegador. Um TIFF pode ter várias páginas, como uma digitalização com vários documentos; por enquanto a primeira página é convertida, e o cartão do arquivo mostra quantas páginas ele tinha. Guarde os TIFFs originais para arquivo e impressão profissional.',
+      'O ImgAlchemy lê TIFFs sem compressão, LZW e Deflate com o próprio decodificador, então funciona em qualquer navegador. Um TIFF pode ter várias páginas, como uma digitalização com vários documentos: cada página vira um JPG próprio, com o número dela no nome do arquivo. Guarde os TIFFs originais para arquivo e impressão profissional.',
       'Um caso típico é uma série de documentos ou negativos digitalizados: em JPG, um álbum inteiro fica leve o bastante para ir por e-mail ou para um serviço de fotos.',
     ],
     faq: [
@@ -589,7 +589,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Posso converter um TIFF de várias páginas em JPG?',
-        a: 'Por enquanto a primeira página é convertida, e o cartão mostra quantas páginas o arquivo tem.',
+        a: 'Sim. Cada página vira um JPG separado, com o número dela no nome do arquivo. Baixe um por um ou todos juntos em um ZIP.',
       },
       {
         q: 'O JPG é suficiente no lugar do TIFF?',
@@ -1047,14 +1047,14 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-png': {
     title: 'Converter TIFF em PNG — grátis e privado',
     description:
-      'Converta digitalizações e gráficos TIFF em PNG sem perdas no navegador. Grátis, sem cadastro, sem upload, aviso de várias páginas e ZIP.',
+      'Converta digitalizações e gráficos TIFF em PNG sem perdas no navegador. Grátis, sem cadastro, sem upload, todas as páginas e ZIP.',
     answer:
       'Para converter TIFF em PNG, solte os arquivos TIFF no ImgAlchemy e baixe os PNGs. É sem perdas, grátis e roda no seu dispositivo.',
     explainer: [
       'O TIFF é o formato de scanners, faxes, gráficas e imagem profissional. Ele é confiável e sem perdas, mas os navegadores não o exibem, a maioria dos sites o recusa e muitos apps de celular não o abrem.',
       'O PNG mantém a qualidade sem perdas do TIFF e abre em qualquer lugar. Por isso é a escolha certa para documentos digitalizados com texto, diagramas, plantas, capturas de tela e tudo o que tem bordas nítidas, onde os defeitos do JPG apareceriam. Uma eventual transparência do TIFF também é mantida.',
       'Um PNG costuma ser menor que um TIFF sem compressão, mas maior que um JPG. Para fotos que você só quer compartilhar, TIFF em JPG gera arquivos mais leves; para documentos e gráficos que você vai editar de novo, o PNG é o destino melhor.',
-      'O ImgAlchemy converte a primeira página de um arquivo TIFF. Quando um TIFF tem várias páginas, como uma digitalização de várias páginas ou um fax, o cartão do arquivo avisa.',
+      'O ImgAlchemy converte todas as páginas de um arquivo TIFF. Quando um TIFF tem várias páginas, como uma digitalização de várias páginas ou um fax, cada uma vira um PNG próprio, com o número dela no nome do arquivo.',
       'Um caso comum é um escritório que digitalizou o arquivo de papel em TIFF anos atrás: em PNG, as páginas abrem em qualquer computador ou celular, vão anexadas num e-mail ou aparecem numa intranet, com o texto ainda perfeitamente legível.',
     ],
     faq: [
@@ -1068,7 +1068,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'E os arquivos TIFF com várias páginas?',
-        a: 'A primeira página é convertida, e o cartão do arquivo avisa quando o TIFF tem mais páginas.',
+        a: 'Cada página vira um PNG separado, com o número dela no nome do arquivo. Você pode remover da lista as páginas de que não precisa.',
       },
       {
         q: 'Por que meu PNG ficou menor que o TIFF?',

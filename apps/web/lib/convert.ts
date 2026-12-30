@@ -10,8 +10,11 @@ import {
  * the landing page loads none of it.
  */
 
-/** Changes to the picture itself, made on the device only (crop, watermark and blur tools). */
-export type Edit = Pick<LibraryOptions, 'transform' | 'hide' | 'watermark'>;
+/**
+ * What only the device does: changes to the picture itself (crop, watermark and blur tools), and
+ * the choice of a page.
+ */
+export type Edit = Pick<LibraryOptions, 'transform' | 'hide' | 'watermark' | 'page'>;
 
 /** One worker per core but one, left to the page, and four at most (spec §7.2). */
 export const WORKERS = Math.max(

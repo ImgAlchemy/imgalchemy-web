@@ -63,8 +63,7 @@ export function queueEvents(
         to: item.conversion.format,
         engine: item.where ?? 'device',
         ms: started === undefined ? 0 : Math.round(now - started),
-        savedPct:
-          item.file.size > 0 ? Math.round((1 - item.conversion.size / item.file.size) * 100) : 0,
+        savedPct: item.size > 0 ? Math.round((1 - item.conversion.size / item.size) * 100) : 0,
       },
     });
   }

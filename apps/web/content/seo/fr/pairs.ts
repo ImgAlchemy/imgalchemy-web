@@ -573,13 +573,13 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-jpg': {
     title: 'Convertir TIFF en JPG — gratuit et privé',
     description:
-      'Convertissez vos scans et photos TIFF volumineux en JPG légers dans le navigateur. Gratuit, sans envoi, avis multipage, ZIP pour les lots.',
+      'Convertissez vos scans et photos TIFF volumineux en JPG légers dans le navigateur. Gratuit, sans envoi, toutes les pages, ZIP pour les lots.',
     answer:
       'Pour convertir un TIFF en JPG, déposez les fichiers TIFF sur ImgAlchemy et téléchargez les JPG. C’est gratuit et la conversion tourne sur votre appareil.',
     explainer: [
       'Le TIFF existe depuis 1986 et reste le format des scanners, de la photo professionnelle et de l’imprimerie. Il peut stocker les images sans perte et en haute profondeur de couleur, ce qui rend les fichiers lourds : une seule page scannée ou une photo peut peser des dizaines de mégaoctets.',
       'Pour partager, envoyer par mail ou publier sur le web, ces fichiers sont peu pratiques, et beaucoup de navigateurs et de téléphones ne savent même pas afficher un TIFF. Le passage en JPG réduit fortement le poids tout en gardant une qualité largement suffisante à l’écran et pour des tirages courants.',
-      'ImgAlchemy lit les TIFF non compressés, LZW et Deflate avec son propre décodeur : cela fonctionne dans tous les navigateurs. Un TIFF peut contenir plusieurs pages, comme un scan multipage ; pour l’instant, la première page est convertie et la carte du fichier indique combien de pages il comptait. Conservez vos TIFF d’origine pour l’archivage et l’impression professionnelle.',
+      'ImgAlchemy lit les TIFF non compressés, LZW et Deflate avec son propre décodeur : cela fonctionne dans tous les navigateurs. Un TIFF peut contenir plusieurs pages, comme un scan multipage : chaque page devient un JPG, avec son numéro dans le nom du fichier. Conservez vos TIFF d’origine pour l’archivage et l’impression professionnelle.',
       'Exemple typique : une série de documents ou de négatifs scannés. Une fois en JPG, un album entier devient assez léger pour partir par mail ou sur un service photo.',
     ],
     faq: [
@@ -589,7 +589,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Peut-on convertir un TIFF multipage en JPG ?',
-        a: 'Pour l’instant, la première page est convertie, et la carte affiche le nombre de pages du fichier.',
+        a: 'Oui. Chaque page devient un JPG séparé, avec son numéro dans le nom du fichier. Téléchargez-les un par un ou ensemble dans un ZIP.',
       },
       {
         q: 'Le JPG suffit-il à la place du TIFF ?',
@@ -1047,14 +1047,14 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-png': {
     title: 'Convertir TIFF en PNG — gratuit et privé',
     description:
-      'Convertissez scans et visuels TIFF en PNG sans perte dans le navigateur. Gratuit, sans inscription, sans envoi, alerte multipage, ZIP par lots.',
+      'Convertissez scans et visuels TIFF en PNG sans perte dans le navigateur. Gratuit, sans inscription, sans envoi, toutes les pages, ZIP par lots.',
     answer:
       'Pour convertir un TIFF en PNG, déposez les fichiers TIFF sur ImgAlchemy et téléchargez les PNG. C’est sans perte, gratuit et cela se fait sur votre appareil.',
     explainer: [
       'Le TIFF est le format des scanners, des fax, des imprimeurs et de l’imagerie professionnelle. Il est fiable et sans perte, mais les navigateurs ne l’affichent pas, la plupart des sites le refusent et beaucoup d’applications mobiles ne l’ouvrent pas.',
       'Le PNG garde la qualité sans perte du TIFF tout en se lisant partout. C’est donc le bon choix pour les documents scannés avec du texte, les schémas, les plans, les captures d’écran et tout ce qui a des contours nets, là où les défauts du JPG se verraient. La transparence éventuelle du TIFF est conservée.',
       'Un PNG est en général plus léger qu’un TIFF non compressé, mais plus lourd qu’un JPG. Pour des photos à simplement partager, TIFF en JPG donne des fichiers plus légers ; pour des documents et visuels que vous retoucherez, le PNG est la meilleure cible.',
-      'ImgAlchemy convertit la première page d’un fichier TIFF. Quand un TIFF contient plusieurs pages, comme un scan multipage ou un fax, la carte du fichier vous le signale.',
+      'ImgAlchemy convertit toutes les pages d’un fichier TIFF. Quand un TIFF contient plusieurs pages, comme un scan multipage ou un fax, chacune devient un PNG, avec son numéro dans le nom du fichier.',
       'Cas fréquent : un cabinet qui a numérisé ses archives papier en TIFF il y a des années. Converties en PNG, les pages s’ouvrent sur n’importe quel ordinateur ou téléphone, se joignent à un e-mail ou s’affichent sur un intranet, avec un texte toujours parfaitement lisible.',
     ],
     faq: [
@@ -1068,7 +1068,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Et les fichiers TIFF de plusieurs pages ?',
-        a: 'La première page est convertie, et la carte du fichier vous prévient quand le TIFF en contient d’autres.',
+        a: 'Chaque page devient un PNG séparé, avec son numéro dans le nom du fichier. Vous pouvez retirer de la liste les pages inutiles.',
       },
       {
         q: 'Pourquoi mon PNG est-il plus léger que le TIFF ?',

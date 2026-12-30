@@ -21,6 +21,7 @@ import {
   visibleOptions,
 } from './settings.ts';
 
+import { tiffPages } from './tiffPages.ts';
 import { type WatermarkSpec, isEmptyMark } from './watermark/settings.ts';
 
 /** Why a file couldn't be converted, as shown on its card. */
@@ -78,8 +79,6 @@ export type Conversion =
       url: string;
       size: number;
       format: FormatId;
-      /** Pages in a multi-page input (TIFF): only the first one was converted. */
-      pages?: number;
       /** Frames in an animated input: only the first one was kept… */
       frames?: number;
       /** RAW: size of the camera's built-in JPEG preview that was converted. */
@@ -109,6 +108,10 @@ export type Conversion =
 export interface QueueItem {
   id: string;
   file: File;
+  /** The page to convert, from 1, when the file has several (TIFF): each has its own item. */
+  page?: number;
+  /** Size of the original in bytes: the file's, or the page's part of it. */
+  size: number;
   /** Real format from the magic bytes. */
   format: FormatId;
   /** Format the extension claims, when it differs. */
@@ -418,6 +421,7 @@ async function editFor(
     edit.watermark = { image, place, size, margin, opacity, rotation };
   }
   if (hide) edit.hide = { areas: item.areas ?? [], ...hide };
+  if (item.page) edit.page = item.page;
   return edit;
 }
 
@@ -487,8 +491,9 @@ export const useQueue = create<QueueState>()((set, get) => {
       ...(metadata.keep !== 'none' && METADATA_OUTPUTS.has(to) ? { metadata } : {}),
     };
     const plan = planConversion(item.format, to, options);
-    // The server would return the picture without the watermark, or with what was to be hidden.
-    const localOnly = watermark !== null || hide !== null;
+    // The server would return the picture without the watermark, or with what was to be hidden, and
+    // always the first page.
+    const localOnly = watermark !== null || hide !== null || item.page !== undefined;
     if (plan === 'cloud' && localOnly) {
       update(item.id, { status: 'error', problem: 'unsupported' });
       return;
@@ -534,7 +539,6 @@ export const useQueue = create<QueueState>()((set, get) => {
                   url: URL.createObjectURL(blob),
                   size: blob.size,
                   format: to,
-                  ...(info.pages && info.pages > 1 ? { pages: info.pages } : {}),
                   ...(info.frames && info.frames > 1 ? { frames: info.frames } : {}),
                   ...(info.preview ? { preview: info.preview } : {}),
                   ...(info.animatedFrames ? { animatedFrames: info.animatedFrames } : {}),
@@ -908,12 +912,16 @@ export const useQueue = create<QueueState>()((set, get) => {
     addFiles: async (files) => {
       const list = [...files];
       const results = await Promise.all(
-        list.map(async (file) => ({ file, info: await inspectFile(file) })),
+        list.map(async (file) => {
+          const info = await inspectFile(file);
+          const pages = info.ok && info.format === 'tiff' ? await tiffPages(file) : [];
+          return { file, info, pages };
+        }),
       );
       const items: QueueItem[] = [];
       const rejected: RejectedFile[] = [];
       const documents: File[] = [];
-      for (const { file, info } of results) {
+      for (const { file, info, pages } of results) {
         const id = crypto.randomUUID();
         if (
           info.ok
@@ -927,9 +935,10 @@ export const useQueue = create<QueueState>()((set, get) => {
           rejected.push({ id, name: file.name, reason: info.reason });
           continue;
         }
-        items.push({
+        const item: QueueItem = {
           id,
           file,
+          size: file.size,
           format: info.format,
           claimed: info.claimed,
           large: info.large,
@@ -940,7 +949,26 @@ export const useQueue = create<QueueState>()((set, get) => {
           conversion: { status: 'idle' },
           downloaded: false,
           where: null,
-        });
+        };
+        if (pages.length < 2) {
+          items.push(item);
+          continue;
+        }
+        const digits = Math.max(2, String(pages.at(-1)?.number).length);
+        for (const [n, { number, bytes }] of pages.entries()) {
+          const suffix = `-p${String(number).padStart(digits, '0')}`;
+          const name = file.name.replace(/(\.[^.]*)?$/, (extension) => suffix + extension);
+          items.push({
+            ...item,
+            id: n === 0 ? id : crypto.randomUUID(),
+            // The same bytes under another name, not a copy.
+            file: new File([file], name, { type: file.type, lastModified: file.lastModified }),
+            page: number,
+            size: bytes || file.size / pages.length,
+            // The browsers that show TIFF files show their first page.
+            previewUrl: n === 0 ? item.previewUrl : null,
+          });
+        }
       }
       set((s) => ({
         items: [...s.items, ...items],
