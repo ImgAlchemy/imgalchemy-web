@@ -43,6 +43,9 @@ export async function Footer() {
         <a href={LEGAL.repository} className={linkClass}>
           {t('footer.github')}
         </a>
+        <a href={LEGAL.library} className={linkClass}>
+          {t('footer.library')}
+        </a>
         <LanguageSwitcher placement="up" />
       </div>
     </footer>

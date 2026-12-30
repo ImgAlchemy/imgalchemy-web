@@ -12,6 +12,7 @@ import { Link } from '@/i18n/navigation.ts';
 import { alternatesFor } from '@/lib/alternates.ts';
 import { type ToolId, formatDate, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, faqPage, webApplication } from '@/lib/seo/jsonld.ts';
+import { shareMetadata } from '@/lib/seo/share.ts';
 
 /** Output each tool starts on: the compress tool needs a format with a quality (JPG by default). */
 const START_TARGET: Partial<Record<ToolId, FormatId>> = {
@@ -26,14 +27,7 @@ export async function toolMetadata(locale: Locale, tool: ToolId): Promise<Metada
     title: content.title,
     description: content.description,
     alternates: alternatesFor(locale, path),
-    openGraph: {
-      title: content.title,
-      description: content.description,
-      type: 'website',
-      siteName: 'ImgAlchemy',
-      locale: getLocaleConfig(locale).intl.replace('-', '_'),
-      url: path,
-    },
+    ...shareMetadata({ locale, path, title: content.title, description: content.description }),
   };
 }
 
