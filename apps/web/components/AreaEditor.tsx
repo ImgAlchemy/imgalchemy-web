@@ -54,7 +54,7 @@ export function AreaEditor({ item, onClose }: { item: QueueItem; onClose: () => 
   const spec = useQueue((s) => s.transform.hide) ?? DEFAULT_HIDE;
   const setAreas = useQueue((s) => s.setAreas);
   const others = useQueue((s) => s.items.length) - 1;
-  const image = useImageUrl(item.file, item.format, item.previewUrl !== null);
+  const image = useImageUrl(item.file, item.format, item.previewUrl !== null, item.page);
   const [original, setOriginal] = useState<ImageData | null>(null);
   const [areas, change] = useState<readonly Area[]>(item.areas ?? []);
   const [selected, select] = useState<number | null>(null);

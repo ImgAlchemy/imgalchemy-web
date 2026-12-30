@@ -6,6 +6,15 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-30
+
+### Converter
+
+- Every page of a TIFF file is converted, not only the first one. Each page has its own line in the
+  list and its number in the file name, and the pages can be joined into one PDF.
+- TIFF files made for print, in CMYK, are read in every browser, with the colors of their profile
+  (imgalchemy 1.0.2).
+
 ## [1.4.1] - 2026-12-30
 
 ### Converter
@@ -182,7 +191,8 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
-[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.1...develop
+[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.5.0...develop
+[1.5.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.0...v1.3.1

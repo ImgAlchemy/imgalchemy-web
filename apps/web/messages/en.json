@@ -194,7 +194,6 @@
     "smaller": "{percent} smaller",
     "larger": "{percent} larger",
     "largerTip": "Larger than the original: try another format or a lower quality.",
-    "firstPage": "Only the first page was converted (the file has {pages} pages).",
     "firstFrame": "Animated image: only the first frame was kept.",
     "deletedFromServer": "Deleted from our server.",
     "problem": {

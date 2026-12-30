@@ -45,6 +45,7 @@ const item = (id: string, format: string, conversion: QueueItem['conversion'], s
   ({
     id,
     file: { size, name: `holiday-${id}.${format}` },
+    size,
     format,
     where: null,
     conversion,

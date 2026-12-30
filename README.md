@@ -64,7 +64,7 @@ German, Portuguese and Arabic.
 
 | On your device | Formats                                                                                                                               |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Read           | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF (first page), ICO, SVG, JPEG XL, HEIC, PDF, PSD (flattened image), camera RAW (built-in preview) |
+| Read           | JPG, PNG, WebP, AVIF, GIF, BMP, TIFF (every page), ICO, SVG, JPEG XL, HEIC, PDF, PSD (flattened image), camera RAW (built-in preview) |
 | Write          | WebP, JPG, PNG, AVIF, GIF, ICO, BMP, PDF                                                                                              |
 
 PSD files need the flattened image Photoshop saves with “Maximize compatibility” (on by default).

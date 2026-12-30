@@ -194,7 +194,6 @@
     "smaller": "{percent} menor",
     "larger": "{percent} maior",
     "largerTip": "Maior que o original: tente outro formato ou uma qualidade menor.",
-    "firstPage": "Só a primeira página foi convertida (o arquivo tem {pages} páginas).",
     "firstFrame": "Imagem animada: só o primeiro quadro foi mantido.",
     "deletedFromServer": "Excluído do nosso servidor.",
     "problem": {

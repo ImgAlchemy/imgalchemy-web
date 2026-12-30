@@ -582,13 +582,13 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-jpg': {
     title: 'TIFF in JPG umwandeln – kostenlos & privat',
     description:
-      'Große TIFF-Scans und -Fotos im Browser in kleine JPGs umwandeln. Kostenlos, ohne Upload, mit Hinweis bei mehrseitigen Dateien und ZIP-Download.',
+      'Große TIFF-Scans und -Fotos im Browser in kleine JPGs umwandeln. Kostenlos, ohne Upload, alle Seiten mehrseitiger Dateien, ZIP-Download.',
     answer:
       'Um TIFF in JPG umzuwandeln, zieh die TIFF-Dateien auf ImgAlchemy und lade die JPGs herunter. Das ist kostenlos, und die Umwandlung läuft auf deinem Gerät.',
     explainer: [
       'TIFF gibt es seit 1986, und es ist bis heute das Format von Scannern, Profifotografie und Druck. Es kann Bilder verlustfrei und mit hoher Farbtiefe speichern, was die Dateien groß macht: Eine einzige gescannte Seite oder ein Foto kann Dutzende Megabyte wiegen.',
       'Zum Teilen, Mailen oder für das Web sind solche Dateien unpraktisch, und viele Browser und Handys können TIFF gar nicht anzeigen. Als JPG wird die Datei drastisch kleiner, die Qualität reicht für den Bildschirm und normale Abzüge aber mehr als aus.',
-      'ImgAlchemy liest unkomprimierte, LZW- und Deflate-TIFFs mit einem eigenen Decoder, das funktioniert also in jedem Browser. Ein TIFF kann mehrere Seiten enthalten, etwa bei einem mehrseitigen Scan; vorerst wird die erste Seite umgewandelt, und die Dateikarte zeigt, wie viele Seiten die Datei hatte. Behalte deine TIFF-Originale für Archiv und professionellen Druck.',
+      'ImgAlchemy liest unkomprimierte, LZW- und Deflate-TIFFs mit einem eigenen Decoder, das funktioniert also in jedem Browser. Ein TIFF kann mehrere Seiten enthalten, etwa bei einem mehrseitigen Scan: Aus jeder Seite wird ein eigenes JPG mit der Seitenzahl im Dateinamen. Behalte deine TIFF-Originale für Archiv und professionellen Druck.',
       'Ein typischer Fall sind eingescannte Dokumente oder Negative: Als JPG wird ein ganzes Album klein genug, um es per E-Mail zu verschicken oder bei einem Fotodienst hochzuladen.',
     ],
     faq: [
@@ -598,7 +598,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Kann ich ein mehrseitiges TIFF in JPG umwandeln?',
-        a: 'Vorerst wird die erste Seite umgewandelt, und die Karte zeigt, wie viele Seiten die Datei enthält.',
+        a: 'Ja. Aus jeder Seite wird ein eigenes JPG mit der Seitenzahl im Dateinamen. Lade sie einzeln oder zusammen als ZIP herunter.',
       },
       {
         q: 'Reicht JPG statt TIFF?',
@@ -1059,14 +1059,14 @@ export const pairs: SeoContent['pairs'] = {
   'tiff-to-png': {
     title: 'TIFF in PNG umwandeln – kostenlos & privat',
     description:
-      'TIFF-Scans und -Grafiken im Browser verlustfrei in PNG umwandeln. Kostenlos, ohne Anmeldung, ohne Upload, Hinweis bei mehreren Seiten, ZIP.',
+      'TIFF-Scans und -Grafiken im Browser verlustfrei in PNG umwandeln. Kostenlos, ohne Anmeldung, ohne Upload, alle Seiten, ZIP.',
     answer:
       'Um TIFF in PNG umzuwandeln, zieh die TIFF-Dateien auf ImgAlchemy und lade die PNGs herunter. Das ist verlustfrei, kostenlos und läuft auf deinem Gerät.',
     explainer: [
       'TIFF ist das Format von Scannern, Faxgeräten, Druckereien und professioneller Bildbearbeitung. Es ist zuverlässig und verlustfrei, aber Browser zeigen es nicht an, die meisten Websites lehnen es ab, und viele Handy-Apps können es nicht öffnen.',
       'PNG behält die verlustfreie Qualität von TIFF und lässt sich trotzdem überall öffnen. Damit ist es die richtige Wahl für gescannte Dokumente mit Text, Diagramme, Pläne, Screenshots und alles mit scharfen Kanten, wo die Artefakte von JPG auffallen würden. Eine eventuelle Transparenz im TIFF bleibt ebenfalls erhalten.',
       'PNG-Dateien sind meist kleiner als unkomprimierte TIFFs, aber größer als JPGs. Für Fotos, die du nur teilen willst, ergibt TIFF in JPG leichtere Dateien; für Dokumente und Grafiken, die du weiter bearbeitest, ist PNG das bessere Ziel.',
-      'ImgAlchemy wandelt die erste Seite einer TIFF-Datei um. Enthält ein TIFF mehrere Seiten, etwa einen mehrseitigen Scan oder ein Fax, sagt dir das die Dateikarte.',
+      'ImgAlchemy wandelt alle Seiten einer TIFF-Datei um. Enthält ein TIFF mehrere Seiten, etwa einen mehrseitigen Scan oder ein Fax, wird aus jeder ein eigenes PNG mit der Seitenzahl im Dateinamen.',
       'Ein häufiger Fall ist ein Büro, das sein Papierarchiv vor Jahren als TIFF gescannt hat: Als PNG lassen sich die Seiten auf jedem Computer und Handy öffnen, an eine E-Mail hängen oder im Intranet zeigen, und der Text bleibt perfekt lesbar.',
     ],
     faq: [
@@ -1080,7 +1080,7 @@ export const pairs: SeoContent['pairs'] = {
       },
       {
         q: 'Und TIFF-Dateien mit mehreren Seiten?',
-        a: 'Die erste Seite wird umgewandelt, und die Dateikarte warnt dich, wenn das TIFF weitere Seiten hat.',
+        a: 'Aus jeder Seite wird ein eigenes PNG mit der Seitenzahl im Dateinamen. Seiten, die du nicht brauchst, kannst du aus der Liste entfernen.',
       },
       {
         q: 'Warum ist mein PNG kleiner als das TIFF?',
