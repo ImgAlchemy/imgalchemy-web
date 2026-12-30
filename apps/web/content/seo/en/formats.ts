@@ -4,9 +4,9 @@ const UPDATED = '2026-11-30';
 
 export const formats: SeoContent['formats'] = {
   jpg: {
-    title: 'JPG / JPEG: what it is and when to use it',
+    title: 'What is JPG? JPG vs JPEG explained',
     description:
-      'JPG (JPEG) explained: how it compresses photos, its strengths and limits, and when to choose it over PNG, WebP or AVIF.',
+      'What a JPG file is, why JPG and JPEG are the same format, how it compresses photos, and when to choose it over PNG, WebP or AVIF.',
     answer:
       'JPG, or JPEG, is the most widely supported image format, designed in 1992 for photographs. It uses lossy compression to keep files small and opens on every device.',
     body: [
@@ -139,9 +139,9 @@ export const formats: SeoContent['formats'] = {
     updated: UPDATED,
   },
   ico: {
-    title: 'ICO: icon and favicon files explained',
+    title: 'What is an ICO file? favicon.ico explained',
     description:
-      'What an ICO file is, why it holds several sizes, and how to create a favicon.ico from a PNG.',
+      'What an ICO file is, why one favicon.ico holds several sizes, and how to make a favicon from a PNG or JPG for free.',
     answer:
       'ICO is the Windows icon format. One .ico file holds several sizes of the same icon, which is why it is used for website favicons.',
     body: [

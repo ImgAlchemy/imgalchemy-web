@@ -4,7 +4,7 @@ const UPDATED = '2026-11-30';
 
 export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
-    title: 'Convertir HEIC a JPG — gratis y privado',
+    title: 'Convertir HEIC a JPG — gratis y sin subir nada',
     description:
       'Convierte gratis fotos HEIC del iPhone a JPG en el navegador, en Windows, Mac, Android o iPhone. Sin registro y sin subir nada.',
     answer:
@@ -256,7 +256,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'avif-to-jpg': {
-    title: 'Convertir AVIF a JPG — gratis y privado',
+    title: 'Convertir AVIF a JPG — gratis y sin subir nada',
     description:
       'Abre tus imágenes AVIF en cualquier sitio convirtiéndolas a JPG. Gratis, en el navegador, sin registro y sin subir nada. Descarga en ZIP.',
     answer:

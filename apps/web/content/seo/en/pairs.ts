@@ -4,7 +4,7 @@ const UPDATED = '2026-11-30';
 
 export const pairs: SeoContent['pairs'] = {
   'heic-to-jpg': {
-    title: 'HEIC to JPG Converter — Free & Private',
+    title: 'HEIC to JPG Converter — Free, No Upload',
     description:
       'Convert iPhone HEIC photos to JPG for free, right in your browser on Windows, Mac, Android or iPhone. No sign-up, no upload.',
     answer:
@@ -287,7 +287,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: UPDATED,
   },
   'avif-to-png': {
-    title: 'AVIF to PNG Converter — Free & Private',
+    title: 'AVIF to PNG Converter — Free, No Upload',
     description:
       'Convert AVIF to PNG and keep transparency, directly in your browser. Free, no sign-up, nothing uploaded, ZIP for batches.',
     answer:
@@ -1078,7 +1078,7 @@ export const pairs: SeoContent['pairs'] = {
     updated: '2026-12-05',
   },
   'bmp-to-png': {
-    title: 'BMP to PNG Converter — Free & Private',
+    title: 'BMP to PNG Converter — Free, No Upload',
     description:
       'Convert heavy BMP images to lossless PNG files in your browser. Free, unlimited, no upload, batch ZIP download.',
     answer:

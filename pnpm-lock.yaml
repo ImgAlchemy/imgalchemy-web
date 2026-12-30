@@ -256,8 +256,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/config
       '@imgalchemy/formats':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.0.1
+        version: 1.0.1
       '@imgalchemy/types':
         specifier: workspace:*
         version: link:../../packages/types
@@ -274,8 +274,8 @@ importers:
   apps/web:
     dependencies:
       '@imgalchemy/formats':
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.0.1
+        version: 1.0.1
       '@sentry/browser':
         specifier: 11.21.0
         version: 11.21.0
@@ -286,8 +286,8 @@ importers:
         specifier: 2.5.1
         version: 2.5.1
       imgalchemy:
-        specifier: 1.0.0
-        version: 1.0.0
+        specifier: 1.0.1
+        version: 1.0.1
       lucide-react:
         specifier: 1.84.0
         version: 1.84.0(@types/react@19.3.3)(react@19.3.1)
@@ -1016,21 +1016,21 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@imgalchemy/core@1.0.0':
-    resolution: {integrity: sha512-bVWFb7oYcNbMdX1djMAOGTs8y/eFlysIjXBwGjRAbfv67RIPk/UP0legbb+8Dl069qBlIxp6pHMwFC5ceijYCw==}
+  '@imgalchemy/core@1.0.1':
+    resolution: {integrity: sha512-fKipStGRMy74VW2iqOb9POkCSMfxQymf924SGTFqNyMXrsLUuFYXIRUM/zJTU85bXgw7B0fhx72lm2vbdgBYaw==}
 
-  '@imgalchemy/formats@1.0.0':
-    resolution: {integrity: sha512-8SFQfoPjXZUG6V81JipQZOXXWsGKXNvIKzr87rqyGpZx5AP8ITH5KgB6ZbY53d6RyCOyjRJfedjk81Ji4kjzhA==}
+  '@imgalchemy/formats@1.0.1':
+    resolution: {integrity: sha512-kPUQwQ45vxT+tvFqdCSIejk9Fku/cEEca2N9WCVV7RZglF1j+UdysGnZns6gl5mqsfyli6pmeTg+qlJjyDxbVQ==}
 
-  '@imgalchemy/heic@1.0.0':
-    resolution: {integrity: sha512-FcHbNzu0lrpBzSN6cFJ3apB75CJWjUBgeFvnnwWtslsQO+ICMm3u+ChLN/VbeBkx6RlreVwy1fIDPcxhMrqPxg==}
+  '@imgalchemy/heic@1.0.1':
+    resolution: {integrity: sha512-wHkZ+VvSLG5+tC+rjGr1+p4CDAPu3tIJL/A0PMKj2uU904zWUn9U/W+WwXvYJqZrXEo4KN3LX3qiLQHzPgiArA==}
     peerDependencies:
-      '@imgalchemy/core': ^1.0.0
+      '@imgalchemy/core': ^1.0.1
 
-  '@imgalchemy/pdf@1.0.0':
-    resolution: {integrity: sha512-5wTjsazvvAnU9CRg9+dcMmZ8wi3Nj6xYKu68WGhRhMi4WYjWU0UQ3m8NLmFFeZ9A92K0vDh6Uu/lyk7DumbYQw==}
+  '@imgalchemy/pdf@1.0.1':
+    resolution: {integrity: sha512-9N0T9nYeCea0teFJ7tz0nuWMa30ewONyZUMYL16YwWERa86oXX+M5FnJ4EonxfP9aM06RLtni3GCnC9POtftIA==}
     peerDependencies:
-      '@imgalchemy/core': ^1.0.0
+      '@imgalchemy/core': ^1.0.1
 
   '@inquirer/external-editor@1.0.3':
     resolution: {integrity: sha512-RWbSrDiYmO4LbejWY7ttpxczuwQyZLBUyygsA9Nsv95hpzUWwnNTVQmAq3xuh7vNwCp07UTmE5i11XAEExx4RA==}
@@ -3224,8 +3224,8 @@ packages:
   image-ssim@0.2.0:
     resolution: {integrity: sha512-W7+sO6/yhxy83L0G7xR8YAc5Z5QFtYEXXRV6EaE8tuYBZJnA3gVgp3q7X7muhLZVodeb9UfvjSbwt9VJwjIYAg==}
 
-  imgalchemy@1.0.0:
-    resolution: {integrity: sha512-6VP+IkY6Wonta1Mv0WHe+0qPtMERXag4+umuvDd+kxnrfaLZCH+AYVdbnOd9TN2vVkXBWHOoY0KVoWprySX3nw==}
+  imgalchemy@1.0.1:
+    resolution: {integrity: sha512-Y3MziwYM0wuXWKgc9DwWu1kLVM9Noi5a5zsgtYbbB9/9M8jZCfIdrP0cB9CYziJxFAhHxrg9cGRkkbYFlGBG9w==}
 
   import-fresh@3.3.1:
     resolution: {integrity: sha512-TR3KfrTZTYLPB6jUjfx6MF9WcWrHL9su5TObK4ZkYgBdWKPOFoSoQIdEuTuR82pmtxH2spWG9h6etwfr1pLBqQ==}
@@ -5594,9 +5594,9 @@ snapshots:
   '@img/sharp-win32-x64@0.35.6':
     optional: true
 
-  '@imgalchemy/core@1.0.0':
+  '@imgalchemy/core@1.0.1':
     dependencies:
-      '@imgalchemy/formats': 1.0.0
+      '@imgalchemy/formats': 1.0.1
       '@jsquash/avif': 2.1.1
       '@jsquash/jpeg': 1.6.0
       '@jsquash/jxl': 1.3.0
@@ -5606,16 +5606,16 @@ snapshots:
       comlink: 4.4.2
       wasm-feature-detect: 1.10.1
 
-  '@imgalchemy/formats@1.0.0': {}
+  '@imgalchemy/formats@1.0.1': {}
 
-  '@imgalchemy/heic@1.0.0(@imgalchemy/core@1.0.0)':
+  '@imgalchemy/heic@1.0.1(@imgalchemy/core@1.0.1)':
     dependencies:
-      '@imgalchemy/core': 1.0.0
+      '@imgalchemy/core': 1.0.1
       libheif-js: 1.23.7
 
-  '@imgalchemy/pdf@1.0.0(@imgalchemy/core@1.0.0)':
+  '@imgalchemy/pdf@1.0.1(@imgalchemy/core@1.0.1)':
     dependencies:
-      '@imgalchemy/core': 1.0.0
+      '@imgalchemy/core': 1.0.1
       '@pdfbastion/core': 1.2.1
 
   '@inquirer/external-editor@1.0.3(@types/node@24.19.4)':
@@ -7784,11 +7784,11 @@ snapshots:
 
   image-ssim@0.2.0: {}
 
-  imgalchemy@1.0.0:
+  imgalchemy@1.0.1:
     dependencies:
-      '@imgalchemy/core': 1.0.0
-      '@imgalchemy/heic': 1.0.0(@imgalchemy/core@1.0.0)
-      '@imgalchemy/pdf': 1.0.0(@imgalchemy/core@1.0.0)
+      '@imgalchemy/core': 1.0.1
+      '@imgalchemy/heic': 1.0.1(@imgalchemy/core@1.0.1)
+      '@imgalchemy/pdf': 1.0.1(@imgalchemy/core@1.0.1)
 
   import-fresh@3.3.1:
     dependencies:

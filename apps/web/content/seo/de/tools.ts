@@ -39,7 +39,7 @@ export const tools: SeoContent['tools'] = {
     updated: '2026-12-06',
   },
   resize: {
-    title: 'Bildgröße online ändern — kostenlos',
+    title: 'Bildgröße ändern — online und kostenlos',
     description:
       'Fotos im Browser für Instagram, Full HD, 4K oder jede Breite und Höhe verkleinern. Zuschneiden oder einpassen, ZIP-Download. Kostenlos, ohne Upload.',
     h1: 'Bildgröße ändern',
