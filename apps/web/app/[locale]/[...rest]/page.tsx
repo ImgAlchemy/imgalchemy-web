@@ -25,6 +25,7 @@ import {
   isLive,
   relatedPairs,
 } from '@/lib/seo/pairs.ts';
+import { shareMetadata } from '@/lib/seo/share.ts';
 
 /**
  * Pair pages `/[from]-to-[to]` (spec §12.1), static for every language that has their content.
@@ -63,7 +64,6 @@ export async function generateMetadata({
   const live = isLive(pair);
   // v1: a pair only our server converts is noindex and has no language alternates.
   const locales = live ? await localesWith((c) => c.pairs[pair.slug]) : [locale];
-  const image = { url: `/og/${pair.slug}`, width: 1200, height: 630, alt: content.title };
   return {
     title: content.title,
     description: content.description,
@@ -72,16 +72,13 @@ export async function generateMetadata({
       ? alternatesFor(locale, path, locales)
       : { canonical: alternatesFor(locale, path, locales)?.canonical ?? path },
     ...(live ? {} : { robots: { index: false, follow: true } }),
-    openGraph: {
+    ...shareMetadata({
+      locale,
+      path,
       title: content.title,
       description: content.description,
-      type: 'website',
-      siteName: 'ImgAlchemy',
-      locale: getLocaleConfig(locale).intl.replace('-', '_'),
-      url: path,
-      images: [image],
-    },
-    twitter: { card: 'summary_large_image', title: content.title, images: [image.url] },
+      image: `/og/${pair.slug}`,
+    }),
   };
 }
 

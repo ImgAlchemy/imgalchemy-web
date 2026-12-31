@@ -12,6 +12,7 @@ import { alternatesFor } from '@/lib/alternates.ts';
 import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { absoluteUrl, breadcrumbs } from '@/lib/seo/jsonld.ts';
 import { GUIDE_FORMATS, LIVE_HUBS, LIVE_PAIRS } from '@/lib/seo/pairs.ts';
+import { shareMetadata } from '@/lib/seo/share.ts';
 
 /** Format guides `/formats/[format]` (spec §4): what it is, pros and cons, compatibility. */
 /**
@@ -44,7 +45,12 @@ export async function generateMetadata({
     title: page.content.title,
     description: page.content.description,
     alternates: alternatesFor(page.locale, path, locales),
-    openGraph: { title: page.content.title, description: page.content.description, url: path },
+    ...shareMetadata({
+      locale: page.locale,
+      path,
+      title: page.content.title,
+      description: page.content.description,
+    }),
   };
 }
 
