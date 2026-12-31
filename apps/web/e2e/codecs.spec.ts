@@ -55,6 +55,29 @@ test('converts LZW TIFFs, and every page of a multi-page one', async ({ page }) 
   expect(first).not.toBe(second);
 });
 
+test('converts an SVG that only has a viewBox, and not to an empty picture', async ({ page }) => {
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100"><rect width="200" height="100" fill="#f00"/></svg>';
+  await page
+    .getByTestId('file-input')
+    .setInputFiles({ name: 'logo.svg', mimeType: 'image/svg+xml', buffer: Buffer.from(svg) });
+  const link = page.getByRole('link', { name: 'Download logo.webp' });
+  await expect(link).toBeVisible();
+  const picture = await link.evaluate(async (a) => {
+    const file = await (await fetch((a as HTMLAnchorElement).href)).blob();
+    const bitmap = await createImageBitmap(file);
+    const context = new OffscreenCanvas(bitmap.width, bitmap.height).getContext('2d');
+    context?.drawImage(bitmap, 0, 0);
+    const pixel = context?.getImageData(bitmap.width / 2, bitmap.height / 2, 1, 1).data ?? [];
+    return { width: bitmap.width, height: bitmap.height, pixel: [...pixel] };
+  });
+  expect([picture.width, picture.height]).toEqual([1024, 512]);
+  const [red = 0, green = 255, blue = 255, alpha = 0] = picture.pixel;
+  expect(red).toBeGreaterThan(240);
+  expect(Math.max(green, blue)).toBeLessThan(15);
+  expect(alpha).toBe(255);
+});
+
 test('says that a TIFF cut short is damaged', async ({ page }) => {
   const file = await fixture('sunset.tif', 'image/tiff');
   const buffer = file.buffer.subarray(0, file.buffer.length / 2);

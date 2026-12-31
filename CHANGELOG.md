@@ -6,6 +6,11 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Converter
+
+- An SVG that doesn't give its width and its height, as most logos and icons, is no longer converted
+  to an empty picture in Chrome (imgalchemy 1.0.3). With only a viewBox, its longer side is 1024 px.
+
 ### Site
 
 - A shared link to the home page, a tool or a format guide shows a preview with an image. The
