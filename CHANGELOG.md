@@ -6,6 +6,8 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-31
+
 ### Converter
 
 - An SVG that doesn't give its width and its height, as most logos and icons, is no longer converted
@@ -202,7 +204,8 @@ First public release, at https://imgalchemy.com.
 - Static site on Cloudflare Pages; the conversion API (Fastify, sharp, libvips, LibRaw, PDFium,
   ImageMagick) is ready in this repository for v2, behind `NEXT_PUBLIC_CLOUD_ENABLED`.
 
-[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.5.0...develop
+[Unreleased]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.6.0...develop
+[1.6.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.1...v1.5.0
 [1.4.1]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.4.0...v1.4.1
 [1.4.0]: https://github.com/ImgAlchemy/imgalchemy-web/compare/v1.3.1...v1.4.0
