@@ -17,6 +17,7 @@ import { formatDate, localesWith, seoContent } from '@/lib/seo/content.ts';
 import { breadcrumbs, faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 import { CLOUD_ENABLED } from '@/lib/flags.ts';
 import { HUB_FORMATS, LIVE_HUBS, LIVE_PAIRS, isLiveHub, whereFor } from '@/lib/seo/pairs.ts';
+import { shareMetadata } from '@/lib/seo/share.ts';
 
 /** Hub pages `/convert/[format]`: "Convert anything to WebP" (spec §4). */
 /**
@@ -55,7 +56,12 @@ export async function generateMetadata({
       ? alternatesFor(page.locale, path, locales)
       : { canonical: alternatesFor(page.locale, path, locales)?.canonical ?? path },
     ...(live ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title: page.content.title, description: page.content.description, url: path },
+    ...shareMetadata({
+      locale: page.locale,
+      path,
+      title: page.content.title,
+      description: page.content.description,
+    }),
   };
 }
 

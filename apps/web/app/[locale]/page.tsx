@@ -11,10 +11,20 @@ import { alternatesFor } from '@/lib/alternates.ts';
 import { seoContent } from '@/lib/seo/content.ts';
 import { faqPage, webApplication } from '@/lib/seo/jsonld.ts';
 import { LIVE_PAIRS } from '@/lib/seo/pairs.ts';
+import { shareMetadata } from '@/lib/seo/share.ts';
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;
-  return { alternates: alternatesFor(locale as Locale, '/') };
+  const t = await getTranslations({ locale: locale as Locale });
+  return {
+    alternates: alternatesFor(locale as Locale, '/'),
+    ...shareMetadata({
+      locale: locale as Locale,
+      path: '/',
+      title: t('metadata.title'),
+      description: t('metadata.description'),
+    }),
+  };
 }
 
 /** The home page is the tool (section 3, rule 1): headline, drop zone, then the queue. */

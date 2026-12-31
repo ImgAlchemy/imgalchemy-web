@@ -24,6 +24,8 @@ export const LEGAL = {
    */
   site: 'https://imgalchemy.com',
   repository: 'https://github.com/ImgAlchemy/imgalchemy-web',
+  /** The open-source library made from this site's engine. */
+  library: 'https://github.com/ImgAlchemy/imgalchemy',
   /** Privacy requests, legal notices and vulnerability reports (Cloudflare Email Routing). */
   email: 'contact@imgalchemy.com',
   /** Mentions légales: the host of the site, with its address and phone number. */

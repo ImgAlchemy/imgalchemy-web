@@ -229,6 +229,59 @@ test('sitemap, llms.txt and Open Graph images', async ({ request }) => {
   expect((await request.get('/og/foo-to-bar')).status()).toBe(404);
 });
 
+test('a shared link has a preview: title, address and image', async ({ request }) => {
+  for (const [path, locale, image] of [
+    ['/', 'en_US', 'imgalchemy'],
+    ['/fr', 'fr_FR', 'imgalchemy'],
+    ['/es', 'es_ES', 'imgalchemy'],
+    ['/de', 'de_DE', 'imgalchemy'],
+    ['/pt', 'pt_BR', 'imgalchemy'],
+    ['/ar', 'ar', 'imgalchemy'],
+    ['/fr/compress', 'fr_FR', 'imgalchemy'],
+    ['/convert/webp', 'en_US', 'imgalchemy'],
+    ['/formats/heic', 'en_US', 'imgalchemy'],
+    ['/fr/heic-to-jpg', 'fr_FR', 'heic-to-jpg'],
+  ] as const) {
+    const html = await (await request.get(path)).text();
+    const meta = (name: string) =>
+      new RegExp(`<meta (?:property|name)="${name}" content="([^"]+)"`).exec(html)?.[1];
+    expect(meta('og:title'), path).toBeTruthy();
+    expect(meta('og:description'), path).toBeTruthy();
+    expect(meta('og:type'), path).toBe('website');
+    expect(meta('og:site_name'), path).toBe('ImgAlchemy');
+    expect(meta('og:locale'), path).toBe(locale);
+    expect(meta('og:url'), path).toBe(
+      /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1] ?? 'no canonical',
+    );
+    expect(meta('og:image'), path).toMatch(new RegExp(`^https?://[^/]+/og/${image}$`));
+    expect(meta('twitter:card'), path).toBe('summary_large_image');
+    expect(meta('twitter:image'), path).toBe(meta('og:image'));
+  }
+  const image = await request.get('/og/imgalchemy');
+  expect(image.status()).toBe(200);
+  expect(image.headers()['content-type']).toBe('image/png');
+  const png = await image.body();
+  expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([1200, 630]);
+});
+
+test('the footer links to the library, and fits a narrow phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  for (const [path, label] of [
+    ['/', 'Library for developers'],
+    ['/ar', 'مكتبة للمطورين'],
+  ] as const) {
+    await page.goto(path);
+    const link = page.getByRole('contentinfo').getByRole('link', { name: label });
+    await expect(link).toHaveAttribute('href', 'https://github.com/ImgAlchemy/imgalchemy');
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeInViewport({ ratio: 1 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
+      path,
+    ).toBe(true);
+  }
+});
+
 test('the flask logo is served as favicon, touch icon and app icons', async ({ request, page }) => {
   for (const [url, type] of [
     ['/icon.svg', 'image/svg+xml'],

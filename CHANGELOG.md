@@ -6,6 +6,12 @@ All notable changes to ImgAlchemy are documented here. The format follows
 
 ## [Unreleased]
 
+### Site
+
+- A shared link to the home page, a tool or a format guide shows a preview with an image. The
+  previews of translated pages link to the page in the same language.
+- The footer links to the open-source library for developers.
+
 ## [1.5.0] - 2026-12-30
 
 ### Converter
